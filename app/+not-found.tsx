@@ -1,10 +1,11 @@
-import { Text, View } from 'react-native';
+import { Text } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 
 export default function NotFoundScreen() {
   return (
-    <View>
+    <SafeAreaView>
       <Text>Not found</Text>
-    </View>
+    </SafeAreaView>
 
   );
 }
