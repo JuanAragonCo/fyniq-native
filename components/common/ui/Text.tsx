@@ -12,6 +12,7 @@ const Text = forwardRef<TextRef, SlottableTextProps>(
     const Component = asChild ? Slot.Text : RNText;
     return (
       <Component
+        style={{fontFamily: 'Roboto'}}
         className={cn(
           "text-base text-foreground web:select-text",
           textClass,

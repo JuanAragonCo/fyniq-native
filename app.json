@@ -35,6 +35,15 @@
           "resizeMode": "contain",
           "backgroundColor": "#ffffff"
         }
+      ],
+      [
+        "expo-font",
+        {
+          "fonts": [
+            "./assets/fonts/Roboto.ttf",
+            "./assets/fonts/Roboto-Italic.ttf"
+          ]
+        }
       ]
     ],
     "experiments": {
