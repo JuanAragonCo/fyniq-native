@@ -1,14 +1,17 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { authService } from "../../service";
+import { AUTH_Q_KEY } from "../../const";
 
 export function useLoginM() {
-  const qClient = useQueryClient();
+  const queryClient = useQueryClient();
   const { mutateAsync, error, isPending } = useMutation({
     mutationFn: authService.login,
     onSuccess: (data) => {
-      console.log({data})
+      queryClient.setQueryData(AUTH_Q_KEY, data)
     },
-    onError: console.log
+    onError: () => {
+      queryClient.setQueryData(AUTH_Q_KEY, null)
+    }
   });
 
   return {

@@ -1,22 +1,29 @@
-import { useProfileQ } from "@/modules/profile/hooks/query";
+import { Loading } from "@/components/common/loading";
+import { useAuthValidationQ } from "@/modules/auth/hook/queries";
 import { Stack, useRouter } from "expo-router";
 import { useEffect } from "react";
 
 export default function AuthLayout() {
 
-  const { profile, isLoading } = useProfileQ();
+  const { data } = useAuthValidationQ();
   const router = useRouter();
 
   useEffect(() => {
+    if (data === null) {
+      router.replace('/unauth/login');
+    }
 
-    console.log({profile, isLoading})
-    if (isLoading || !!profile) return;
 
-    router.replace('/unauth/login');
-  }, [profile, router, isLoading]);
+  }, [data, router]);
+
+  if (data === undefined) {
+    return (
+      <Loading />
+    );
+  }
 
   return (
-  <Stack initialRouteName="home" screenOptions={{headerShown: false}}>
+    <Stack initialRouteName="home" screenOptions={{ headerShown: false }}>
       <Stack.Screen name="home" />
     </Stack>
   );
