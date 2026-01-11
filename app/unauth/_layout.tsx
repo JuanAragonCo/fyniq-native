@@ -9,7 +9,7 @@ export default function UnauthLayout() {
 
   useEffect(() => {
     if (data && typeof data === 'object') {
-      router.replace('/auth/home');
+      router.replace('/auth/home/dashboard');
     }
 
   }, [router, data]);

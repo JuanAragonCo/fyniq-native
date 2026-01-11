@@ -12,8 +12,6 @@ export default function AuthLayout() {
     if (data === null) {
       router.replace('/unauth/login');
     }
-
-
   }, [data, router]);
 
   if (data === undefined) {

@@ -1,30 +1,34 @@
-import { H1, Muted, P } from "@ui/Typography";
+import { H1, P } from "@ui/Typography";
 import { Button } from "@ui/Button";
-import { Input } from "@ui/Input";
 import { Text } from "@ui/Text";
 import { View } from "react-native";
 import { useMemo, useState } from "react";
 import { useLoginM } from "@/modules/auth/hook/mutations";
-import { Controller, useForm } from 'react-hook-form';
+import { useForm } from 'react-hook-form';
 import { z } from 'zod';
 import { zodResolver } from '@hookform/resolvers/zod';
 import Animated, { useAnimatedStyle } from 'react-native-reanimated';
 import { useReanimatedKeyboardAnimation } from 'react-native-keyboard-controller';
+import { CInput } from "@/components/common/ui/Input";
+import { useTranslation } from "react-i18next";
+import { TFunction } from "i18next";
 
 interface LoginForm {
   email: string;
   password: string;
 }
 
-const schema = z.object({
-  email: z.string().email(),
-  password: z.string().nonempty()
+const getSchema = (t: TFunction) => z.object({
+  email: z.string().email(t('invalidEmailError')),
+  password: z.string().nonempty(t('emptyPasswordError'))
 })
 
 export function LoginPage() {
+  const { t } = useTranslation('common', { keyPrefix: 'login' })
   const { login, isPending } = useLoginM();
   const [error, setError] = useState("");
-  const { handleSubmit, control, formState: { errors } } = useForm<LoginForm>({
+  const schema = useMemo(() => getSchema(t), [t]);
+  const { handleSubmit, control, formState: { errors } } = useForm<LoginForm, unknown, LoginForm>({
     defaultValues: {
       email: '',
       password: ''
@@ -67,36 +71,35 @@ export function LoginPage() {
         console.log("updateState")
       }
     }).catch((err) => {
-      console.log(err)
-      setError("Email or password are incorrect")
+      setError(t('wrongPasswordError'))
     });
   }
 
   return (
-    <View onLayout={e => setCHeight(e.nativeEvent.layout.height)} className="flex-1 bg-white">
+    <View onLayout={e => setCHeight(e.nativeEvent.layout.height)} className="flex-1">
       <View className="flex-col justify-end flex-1">
         <View>
           <View className="flex-col gap-2">
-            <H1 className="text-center">Households</H1>
-            <P className="text-center">Keep control of your <Muted>household&#39;s</Muted> financials</P>
+            <H1 className="text-center">Finiq</H1>
+            <P className="text-center">{t('keepControl')}</P>
           </View>
           <View className="flex-col gap-4 my-8 px-4">
-            <Controller
+            <CInput
+              label={t('email')}
               name="email"
               control={control}
-              render={({ field }) => (
-                <Input placeholder="Email" value={field.value} onChangeText={field.onChange} keyboardType="email-address" />
-              )}
+              placeholder={t('email')}
+              keyboardType="email-address"
             />
-            <Controller
+            <CInput
+              label={t('password')}
               name="password"
               control={control}
-              render={({ field }) => (
-                <Input placeholder="Password" value={field.value} onChangeText={field.onChange} secureTextEntry />
-              )}
+              placeholder={t('password')}
+              secureTextEntry
             />
             <Button disabled={isPending} onPress={handleSubmit(handleLogin)}>
-              <Text>{isPending ? 'Loading...' : 'Log in'}</Text>
+              <Text>{isPending ? t('loading') : t('logIn')}</Text>
             </Button>
             {!!(error || formError) && (
               <P className="text-red-600 text-center">{formError || error}</P>

@@ -1,8 +1,10 @@
+import { Dayjs } from "dayjs";
+
 export interface IProfile {
   id: string;
   firstName: string;
   lastName: string;
   email: string;
-  createdAt: Date;
-  updatedAt: Date;
+  createdAt: Dayjs;
+  updatedAt: Dayjs;
 }

@@ -7,10 +7,8 @@ export function useProfileQ() {
     queryFn: profileRepository.getUser,
     retry: (retries, error) => {
       if (error instanceof HttpError && error.status === 401) {
-        console.log(true, {error})
         return false;
       } else {
-        console.log(false, {error})
         return retries < 3
       }
     }

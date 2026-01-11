@@ -1,29 +1,38 @@
 import { useProfileQ } from "@/modules/profile/hooks/query";
-import { H1, P } from "../common/ui/Typography";
-import { SafeAreaView } from "react-native-safe-area-context";
-import { Button } from "../common/ui/Button";
-import { Text } from "../common/ui/Text";
-import { authService } from "@/modules/auth/service";
-import { useQueryClient } from "@tanstack/react-query";
-import { AUTH_Q_KEY } from "@/modules/auth/const";
+import { H1, H3, P, Small } from "../common/ui/Typography";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useHouseholdsQ } from "@/modules/households/hooks/queries";
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 import { useRouter } from "expo-router";
 import { Loading } from "../common/loading";
+import { Pressable, View } from "react-native";
+import { Header } from "../common/header";
+import { Card } from "../common/card";
+import { useGlobalState } from "@/modules/common/state";
+import { useHouseholdSummaryQ } from "@/modules/households/hooks/queries/use-household-summary";
+import { useTranslation } from "react-i18next";
+import { AddPaymentSheet } from "./add-payment-sheet/add-payment-sheet";
+import BottomSheet from "@gorhom/bottom-sheet";
+import { BigInputFns } from "../common/ui/big-input";
+import { useKeyboard } from "@/modules/common/hooks/use-keyboard";
+import EntypoIcon from '@expo/vector-icons/Entypo';
 
 export function HomePage() {
+  const { t } = useTranslation();
+  const insets = useSafeAreaInsets();
   const { profile } = useProfileQ();
-  const queryClient = useQueryClient();
   const { households } = useHouseholdsQ();
   const router = useRouter();
+  const { selectedHousehold, setHousehold } = useGlobalState()
+  const { summary } = useHouseholdSummaryQ();
+  const addPaymentRef = useRef<BottomSheet>(null);
+  const bigInputRef = useRef<BigInputFns>(null);
+  const { showKeyboard } = useKeyboard();
 
-  const handleLogOut = () => {
-    authService.logOut({
-      cleanState: () => {
-        queryClient.setQueryData(AUTH_Q_KEY, null)
-      }
-    })  
-  }
+  useEffect(() => {
+    if (!households?.length) return;
+    setHousehold(households[0]);
+  }, [households, setHousehold]);
 
   useEffect(() => {
     if (Array.isArray(households) && households.length === 0) {
@@ -31,19 +40,38 @@ export function HomePage() {
     }
   }, [households, router]);
 
-  if (households === undefined) {
-    return <Loading/>
+  if (households === undefined || profile === undefined) {
+    return <Loading />
   }
 
+  const expandPaymentCard = () => {
+    addPaymentRef.current?.expand();
+    bigInputRef.current?.focus();
+    showKeyboard('numeric')
+  }
+
+  const lastPayment = summary?.lastPayment
+
   return (
-    <SafeAreaView className="p-4">
-      <H1 className="text-center">Households home</H1>
-      <P>{JSON.stringify(profile)}</P>
-      <P>{JSON.stringify(households || {})}</P>
-      <Button onPress={handleLogOut}>
-        <Text>log out</Text>
-      </Button>
-    </SafeAreaView>
+    <View className="flex-1">
+      <View style={{ paddingTop: insets.top }}>
+        <Header />
+        <View className="p-4 gap-4">
+          <H3>{t('dashboard.salute', { firstName: profile.firstName })}</H3>
+          <Card className="gap-2">
+            <Small>{selectedHousehold?.name}</Small>
+            <H1>{t('dashboard.totalCount', { count: summary?.totalSpent })}</H1>
+          </Card>
+          {lastPayment && (
+            <Small>{t('dashboard.lastPayment', { name: lastPayment.name, amount: lastPayment.amount })}</Small>
+          )}
+        </View>
+      </View>
+      <Pressable onPress={expandPaymentCard} className="w-16 h-16 rounded-full bg-accent absolute bottom-40 right-2 justify-center items-center">
+        <EntypoIcon color="#ffffff" size={28} name="plus" />
+      </Pressable>
+      <AddPaymentSheet inputRef={bigInputRef} onClose={() => addPaymentRef.current?.close()} ref={addPaymentRef} />
+    </View>
   );
 
 }

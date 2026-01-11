@@ -2,7 +2,7 @@ import { Redirect } from "expo-router";
 
 export default function Entry() {
   return (
-    <Redirect href="/auth/home" />
+    <Redirect href="/auth/home/dashboard" />
   );
 
 }

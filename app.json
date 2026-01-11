@@ -44,7 +44,8 @@
             "./assets/fonts/Roboto-Italic.ttf"
           ]
         }
-      ]
+      ],
+      "expo-web-browser"
     ],
     "experiments": {
       "typedRoutes": true

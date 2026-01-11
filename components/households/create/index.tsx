@@ -1,5 +1,5 @@
 import { Button } from "@/components/common/ui/Button";
-import { Input } from "@/components/common/ui/Input";
+import { Input } from "@/components/common/ui/Input/input";
 import { Controller, useForm } from "react-hook-form";
 import { ActivityIndicator, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
@@ -32,7 +32,7 @@ function Form() {
       name: data.name,
       image: '#ff3382'
     }).then(() => {
-        router.replace('/auth/home')
+        router.replace('/auth/home/dashboard')
     });
   }
 

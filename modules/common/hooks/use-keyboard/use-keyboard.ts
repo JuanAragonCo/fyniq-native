@@ -1,0 +1,24 @@
+import { useEffect } from "react";
+import { useKeyboardState } from "./state";
+import { useKeyboardState as useKeyboardStateController } from "react-native-keyboard-controller";
+
+export function useKeyboard() {
+  const state = useKeyboardState();
+  const controller = useKeyboardStateController();
+  const { setHeight } = state;
+
+  useEffect(() => {
+
+    if (controller.type === 'decimal-pad') {
+      setHeight('numeric', controller.height);
+    } else if (controller.type === 'default') {
+      setHeight('regular', controller.height)
+    }
+
+  }, [controller.height, controller.type, setHeight]);
+
+  return {
+    isVisible: state.isVisible || controller.isVisible,
+    showKeyboard: state.showKeyboard,
+  }
+}
