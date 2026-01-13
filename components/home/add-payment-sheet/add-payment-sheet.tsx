@@ -17,9 +17,10 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { z } from "zod";
 import EntypoIcon from '@expo/vector-icons/Entypo';
 import { Pressable } from "react-native-gesture-handler";
+import dayjs from "dayjs";
 
 const schema = z.object({
-  amount: z.number(),
+  amount: z.number().positive(),
   name: z.string()
 });
 
@@ -33,7 +34,7 @@ export const AddPaymentSheet = forwardRef<BottomSheet, AddPaymentSheetProps>(fun
   const selectedHousehold = useGlobalState(s => s.selectedHousehold);
   const { t } = useTranslation('common', { keyPrefix: 'paymentCard' });
   const { addPayment } = useAddPaymentM();
-  const { control, handleSubmit, reset } = useForm({
+  const { control, handleSubmit, reset, formState: { errors } } = useForm({
     defaultValues: {
       amount: 0,
       name: ''
@@ -41,6 +42,7 @@ export const AddPaymentSheet = forwardRef<BottomSheet, AddPaymentSheetProps>(fun
     resolver: zodResolver(schema)
   });
   const { categories } = useListCategoryQ();
+  console.log({categories})
 
   const onSubmit = (categoryId: ICategory['id']) => (data: z.infer<typeof schema>) => {
     addPayment({
@@ -48,7 +50,8 @@ export const AddPaymentSheet = forwardRef<BottomSheet, AddPaymentSheetProps>(fun
       householdId: selectedHousehold!.id,
       description: 'TODO: description',
       amount: data.amount,
-      categoryId: categoryId
+      categoryId: categoryId,
+      paymentDate: dayjs('2022-11-11T10:23').toDate()
     }).then(() => {
       reset();
       handleClose();
@@ -56,7 +59,7 @@ export const AddPaymentSheet = forwardRef<BottomSheet, AddPaymentSheetProps>(fun
 
   }
 
-  const handleCategoryPress = (categoryId: ICategory['id']) => handleSubmit(onSubmit(categoryId))();
+  const handleCategoryPress = (categoryId: ICategory['id']) => handleSubmit(onSubmit(categoryId), console.log)();
 
   const handleCloseEvent = () => {
     Keyboard.dismiss();
@@ -78,10 +81,10 @@ export const AddPaymentSheet = forwardRef<BottomSheet, AddPaymentSheetProps>(fun
             </View>
           </Pressable>
           <H2 className="text-card-foreground text-center">{t('registerMovement')}</H2>
-          <View className="w-[50]"/>
+          <View className="w-[50]" />
         </View>
         <View className="p-4">
-          <CBigInput placeholder="Amount" ref={inputRef} isNumber control={control} name="amount" />
+          <CBigInput error={errors.amount?.message} placeholder="Amount" ref={inputRef} isNumber control={control} name="amount" />
           <CBigInput placeholder="Name" control={control} name="name" />
         </View>
         <CategoryCarousel onPress={handleCategoryPress} categories={categories || []} />

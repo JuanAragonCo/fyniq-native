@@ -6,11 +6,14 @@ import { categoryRepository } from "../../repositories";
 export function useListCategoryQ() {
   const household = useGlobalState(s => s.selectedHousehold);
   const hhId = household?.id || null
-  const { data } = useQuery({
+  const { data, error } = useQuery({
     queryKey: LIST_CATEGORY_Q_KEY(hhId!),
     queryFn: () => categoryRepository.list(hhId!),
     enabled: !!hhId
   });
+
+  if (error)
+    console.error({category: error})
 
   return {
     categories: data

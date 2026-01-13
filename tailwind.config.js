@@ -10,6 +10,9 @@ module.exports = {
   theme: {
     extend: {
       colors: {
+        danger: {
+          DEFAULT: 'var(--danger)'
+        },
         border: 'hsl(var(--border))',
         input: 'hsl(var(--input))',
         ring: 'hsl(var(--ring))',

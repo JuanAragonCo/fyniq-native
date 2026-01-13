@@ -11,7 +11,7 @@ import { Card } from "../common/card";
 import { useGlobalState } from "@/modules/common/state";
 import { useHouseholdSummaryQ } from "@/modules/households/hooks/queries/use-household-summary";
 import { useTranslation } from "react-i18next";
-import { AddPaymentSheet } from "./add-payment-sheet/add-payment-sheet";
+import { AddPaymentSheet } from "./add-payment-sheet";
 import BottomSheet from "@gorhom/bottom-sheet";
 import { BigInputFns } from "../common/ui/big-input";
 import { useKeyboard } from "@/modules/common/hooks/use-keyboard";

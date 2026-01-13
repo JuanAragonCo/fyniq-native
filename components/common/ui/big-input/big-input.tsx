@@ -1,5 +1,6 @@
 import { View, TextInput } from "react-native";
 import { RefObject, useImperativeHandle, useRef } from "react";
+import { twMerge } from "tailwind-merge";
 
 export interface BigInputFns {
   focus: () => void;
@@ -11,9 +12,10 @@ export interface BigInputProps {
   ref?: RefObject<BigInputFns | null>;
   isNumber?: boolean;
   placeholder?: string;
+  error?: string;
 
 }
-export function BigInput({ value, onChange, ref, isNumber, placeholder }: BigInputProps) {
+export function BigInput({ value, onChange, ref, isNumber, placeholder, error }: BigInputProps) {
   const textRef = useRef<TextInput>(null);
 
   useImperativeHandle(ref, () => ({
@@ -25,7 +27,7 @@ export function BigInput({ value, onChange, ref, isNumber, placeholder }: BigInp
       <TextInput
         cursorColor="#8c70f0"
         placeholder={placeholder}
-        className="text-4xl text-accent font-bold my-2 placeholder:text-[#9d9ba3]"
+        className={twMerge("text-4xl text-accent font-bold my-2 placeholder:text-[#9d9ba3]", error && 'placeholder:text-danger border-b border-danger')}
         keyboardType={isNumber ? "number-pad" : "default"}
         ref={textRef as any}
         value={value}

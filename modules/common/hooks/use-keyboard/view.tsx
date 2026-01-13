@@ -10,6 +10,8 @@ export function KeyboardView({ minHeight = 0 }: KeyboardViewProps) {
   const heightMap = useKeyboardState(s => s.height);
   const type = useKeyboardState(s => s.currentType);
 
+  console.log({isVisible, heightMap, type})
+
   const controller = useKeyboardStateController();
 
   const isRealVisible = isVisible || controller.isVisible;

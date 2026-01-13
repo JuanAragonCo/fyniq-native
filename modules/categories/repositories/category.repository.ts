@@ -5,9 +5,7 @@ import { t } from "@juanaragon-co/transformer";
 import { httpService } from "@/modules/common/services/http.service";
 
 class CategoryRepository {
-  constructor(private readonly rest : IHttpService) {
-
-  }
+  constructor(private readonly rest : IHttpService) {}
 
   list: (householdId: HouseholdId) => Promise<ICategory[]> = async (hhId) => {
     const response = await this.rest.get(`/categories/${hhId}`);
