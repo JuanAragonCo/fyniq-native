@@ -1,5 +1,5 @@
 import { useProfileQ } from "@/modules/profile/hooks/query";
-import { H1, H3, P, Small } from "../common/ui/Typography";
+import { H1, H3, Small } from "../common/ui/Typography";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useHouseholdsQ } from "@/modules/households/hooks/queries";
 import { useEffect, useRef } from "react";
@@ -16,6 +16,8 @@ import BottomSheet from "@gorhom/bottom-sheet";
 import { BigInputFns } from "../common/ui/big-input";
 import { useKeyboard } from "@/modules/common/hooks/use-keyboard";
 import EntypoIcon from '@expo/vector-icons/Entypo';
+import { SummaryCard } from "./summary-card/summary-card";
+import FAIcon from '@expo/vector-icons/FontAwesome6';
 
 export function HomePage() {
   const { t } = useTranslation();
@@ -40,7 +42,7 @@ export function HomePage() {
     }
   }, [households, router]);
 
-  if (households === undefined || profile === undefined) {
+  if (households === undefined || profile === undefined || !summary) {
     return <Loading />
   }
 
@@ -58,12 +60,13 @@ export function HomePage() {
         <Header />
         <View className="p-4 gap-4">
           <H3>{t('dashboard.salute', { firstName: profile.firstName })}</H3>
-          <Card className="gap-2">
-            <Small>{selectedHousehold?.name}</Small>
-            <H1>{t('dashboard.totalCount', { count: summary?.totalSpent })}</H1>
-          </Card>
+          <SummaryCard summary={summary} />
           {lastPayment && (
-            <Small>{t('dashboard.lastPayment', { name: lastPayment.name, amount: lastPayment.amount })}</Small>
+            <View className="flex flex-row items-center gap-2">
+              <FAIcon name="clock-rotate-left" color="white" size={12} />
+
+              <Small>{t('dashboard.lastPayment', { name: lastPayment.name, amount: lastPayment.amount })}</Small>
+            </View>
           )}
         </View>
       </View>

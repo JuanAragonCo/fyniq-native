@@ -173,6 +173,24 @@ const Large = forwardRef<TextRef, SlottableTextProps>(
 
 Large.displayName = "Large";
 
+const ExtraLarge = forwardRef<TextRef, SlottableTextProps>(
+  ({ className, asChild = false, ...props }, ref) => {
+    const Component = asChild ? Slot.Text : RNText;
+    return (
+      <Component
+        className={cn(
+          "web:scroll-m-20 text-[36px] text-foreground font-semibold tracking-tight lg:text-5xl web:select-text",
+          className
+        )}
+        ref={ref}
+        {...props}
+      />
+    );
+  }
+);
+
+ExtraLarge.displayName = "ExtraLarge";
+
 const Small = forwardRef<TextRef, SlottableTextProps>(
   ({ className, asChild = false, ...props }, ref) => {
     const Component = asChild ? Slot.Text : RNText;
@@ -209,4 +227,4 @@ const Muted = forwardRef<TextRef, SlottableTextProps>(
 
 Muted.displayName = "Muted";
 
-export { BlockQuote, Code, H1, H2, H3, H4, Large, Lead, Muted, P, Small };
+export { BlockQuote, Code, H1, H2, H3, H4, Large, Lead, Muted, P, Small, ExtraLarge };

@@ -10,6 +10,9 @@ module.exports = {
   theme: {
     extend: {
       colors: {
+        success: {
+          DEFAULT: 'hsl(var(--success))'
+        },
         danger: {
           DEFAULT: 'var(--danger)'
         },

@@ -42,7 +42,7 @@ class HouseholdRepository {
     const tns = t.object({
       totalSpent: t.number('amountSpent'),
       lastPayment: t.nullableObject({
-        name: t.nullableString('name'),
+        name: t.string('name'),
         amount: t.number('amount'),
       }, {key: 'lastPayment'})
     });

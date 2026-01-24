@@ -42,7 +42,6 @@ export const AddPaymentSheet = forwardRef<BottomSheet, AddPaymentSheetProps>(fun
     resolver: zodResolver(schema)
   });
   const { categories } = useListCategoryQ();
-  console.log({categories})
 
   const onSubmit = (categoryId: ICategory['id']) => (data: z.infer<typeof schema>) => {
     addPayment({
@@ -52,10 +51,9 @@ export const AddPaymentSheet = forwardRef<BottomSheet, AddPaymentSheetProps>(fun
       amount: data.amount,
       categoryId: categoryId,
       paymentDate: dayjs('2022-11-11T10:23').toDate()
-    }).then(() => {
-      reset();
-      handleClose();
-    }).catch(console.log)
+    });
+    reset();
+    handleClose();
 
   }
 

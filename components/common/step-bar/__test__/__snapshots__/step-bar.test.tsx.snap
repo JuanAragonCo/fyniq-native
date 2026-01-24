@@ -1,0 +1,130 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`StepBar component renders correctly when 50% 1`] = `
+<View
+  className="w-full"
+  onLayout={[Function]}
+  style={
+    {
+      "height": 28,
+    }
+  }
+>
+  <View
+    collapsable={false}
+    jestAnimatedProps={
+      {
+        "value": {},
+      }
+    }
+    jestAnimatedStyle={
+      {
+        "value": {
+          "backgroundColor": "rgba(173, 141, 45, 1)",
+          "borderRadius": 6,
+          "height": 12,
+          "width": 6,
+        },
+      }
+    }
+    jestInlineStyle={{}}
+    nativeID="1"
+    style={
+      [
+        {
+          "backgroundColor": "rgba(173, 141, 45, 1)",
+          "borderRadius": 6,
+          "height": 12,
+          "width": 6,
+        },
+      ]
+    }
+  />
+</View>
+`;
+
+exports[`StepBar component renders correctly when empty 1`] = `
+<View
+  className="w-full"
+  onLayout={[Function]}
+  style={
+    {
+      "height": 28,
+    }
+  }
+>
+  <View
+    collapsable={false}
+    jestAnimatedProps={
+      {
+        "value": {},
+      }
+    }
+    jestAnimatedStyle={
+      {
+        "value": {
+          "backgroundColor": "rgba(91, 183, 0, 1)",
+          "borderRadius": 6,
+          "height": 12,
+          "width": 12,
+        },
+      }
+    }
+    jestInlineStyle={{}}
+    nativeID="0"
+    style={
+      [
+        {
+          "backgroundColor": "rgba(91, 183, 0, 1)",
+          "borderRadius": 6,
+          "height": 12,
+          "width": 12,
+        },
+      ]
+    }
+  />
+</View>
+`;
+
+exports[`StepBar component renders correctly when full 1`] = `
+<View
+  className="w-full"
+  onLayout={[Function]}
+  style={
+    {
+      "height": 28,
+    }
+  }
+>
+  <View
+    collapsable={false}
+    jestAnimatedProps={
+      {
+        "value": {},
+      }
+    }
+    jestAnimatedStyle={
+      {
+        "value": {
+          "backgroundColor": "rgba(224, 71, 61, 1)",
+          "borderRadius": 6,
+          "height": 12,
+          "width": 0,
+        },
+      }
+    }
+    jestInlineStyle={{}}
+    nativeID="2"
+    style={
+      [
+        {
+          "backgroundColor": "rgba(224, 71, 61, 1)",
+          "borderRadius": 6,
+          "height": 12,
+          "width": 0,
+        },
+      ]
+    }
+  />
+</View>
+`;
