@@ -4,10 +4,9 @@ import { authRepository } from "../repository";
 import { lStorage } from "@/modules/common/services/storage.service";
 import { IProfile, IProfileRepository } from "@/modules/profile/models";
 import { profileRepository } from "@/modules/profile/repositories/profile.repository";
+import { REFRESH_TOKEN_KEY, TOKEN_KEY } from "@/modules/common/consts";
 
 export class AuthService {
-
-  static TOKEN_KEY = "token-key"
 
   constructor(
     private readonly repo: IAuthRepository,
@@ -16,16 +15,16 @@ export class AuthService {
   ) { }
 
   login: (dto: LoginDTO) => Promise<IProfile> = async (dto) => {
-    const { token } = await this.repo.login(dto);
-    await this.lStorage.setItem(AuthService.TOKEN_KEY, token);
-
+    const { token, refreshToken } = await this.repo.login(dto);
+    await this.lStorage.setItem(TOKEN_KEY, token);
+    await this.lStorage.setItem(REFRESH_TOKEN_KEY, refreshToken)
     const user = await this.profileRepository.getUser();
 
     return user;
   }
 
   validate: () => Promise<IProfile | null> = async () => {
-    const token = await this.lStorage.getItem(AuthService.TOKEN_KEY);
+    const token = await this.lStorage.getItem(TOKEN_KEY);
     if (!token) return null;
 
     try {
@@ -37,7 +36,8 @@ export class AuthService {
   }
 
   logOut: (dto: LogoutDTO) => Promise<void> = async (dto) => {
-    await this.lStorage.setItem(AuthService.TOKEN_KEY, "")
+    await this.lStorage.setItem(TOKEN_KEY, "")
+    await this.lStorage.setItem(REFRESH_TOKEN_KEY, "")
     dto.cleanState();
   }
 }

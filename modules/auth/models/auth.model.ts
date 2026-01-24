@@ -6,7 +6,11 @@ export interface LoginDTO {
   setState: (user: IProfile) => void;
 }
 
-export interface LoginResponse {
+export interface RefreshTokenDTO {
+  refreshToken: string;
+}
+
+export interface TokenResponse {
   token: string;
   refreshToken: string;
 }

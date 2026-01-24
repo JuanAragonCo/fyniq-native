@@ -1,19 +1,17 @@
-import { BASE_URL } from "../consts";
+import { BASE_URL, REFRESH_TOKEN_KEY, TOKEN_KEY } from "../consts";
 import { HttpConfig, IHttpService, IStorage } from "../model";
-import axios, { AxiosInstance } from 'axios';
+import axios, { AxiosInstance, AxiosResponse } from 'axios';
 import { lStorage } from "./storage.service";
-import { HttpError } from "../utils/errors";
+import { t } from "@juanaragon-co/transformer";
 
-function megaPrint(obj : unknown, key: string) {
-
-  if (obj && typeof obj === 'object') {
-    for (const k of Object.keys(obj)) {
-      megaPrint(obj[k as keyof typeof obj], `${key} - ${k}`);
+function testPrint(o: unknown, key: string) {
+  if (o && typeof o === 'object') {
+    for (const [k,v] of Object.entries(o)) {
+      testPrint(v, `${key} -> ${k}`);
     }
   } else {
-    console.log(`${key} -> ${obj}`)
+    console.log(`${key} -> ${o}`)
   }
-  
 }
 
 class HttpService implements IHttpService {
@@ -28,49 +26,70 @@ class HttpService implements IHttpService {
   }
 
   private async buildHeaders() {
-    const token = await this.lStorage.getItem('token-key');
+    const token = await this.lStorage.getItem(TOKEN_KEY);
     return token ? {
       'Authorization': `Bearer ${token}`
     } : {}
   }
 
-  private async handleError<T>(cb: () => Promise<T>): Promise<T> {
+  // eslint-disable-next-line @typescript-eslint/no-empty-object-type
+  private async executeCall<T = any, D = any, H = {}>(callable: (config: HttpConfig) => Promise<AxiosResponse<T,D,H>>, config: HttpConfig, callCount = 0) : Promise<AxiosResponse<T,D,H>> {
     try {
-      return await cb();
-    } catch (err: any) {
-      megaPrint(err, 'axios')
-      const errMessage = err.response?.data?.message;
-      if (errMessage) {
-        throw new HttpError(errMessage, err.response, err.response.status)
-      } else {
-        throw new HttpError("Unknown error", {}, 0)
+      const authHeaders = await this.buildHeaders();
+      return await callable({
+        ...config,
+        headers: {
+          ...authHeaders,
+          ...config.headers
+        },
+      });
+    } catch (error: unknown) {
+      testPrint(error, 'HttpError')
+      if (error && typeof error === 'object' && "status" in error && Number(error.status) === 401 && callCount < 2) {
+        const refreshToken = await this.lStorage.getItem(REFRESH_TOKEN_KEY)
+        if (!refreshToken) throw error;
+
+        const response = await this.axios.post('/auth/refresh', {refreshToken});
+
+        const tns = t.object({
+          token: t.string('token'),
+          refreshToken: t.string('refreshToken'),
+        });
+        const result = tns.transform(response.data);
+
+        this.lStorage.setItem(REFRESH_TOKEN_KEY, result.refreshToken);
+        this.lStorage.setItem(TOKEN_KEY, result.token);
+
+        return this.executeCall(callable, config, callCount + 1);
       }
+      throw error;
     }
+
   }
 
-  get: <R = any>(url: string, config ?: HttpConfig) => Promise<R> = async (url) => {
-    return await this.handleError(async () => {
-      const headers = await this.buildHeaders();
-      const { data } = await this.axios({
-        url,
-        method: 'GET',
-        headers
-      })
-      return data;
-    });
+  get: <R = any>(url: string, config?: Partial<HttpConfig>) => Promise<R> = async (url, initialConf = {}) => {
+
+    const config : HttpConfig = {
+      method: 'get',
+      url: url,
+      headers: {},
+      ...initialConf
+    }
+    const result = await this.executeCall(this.axios.request, config)
+    return result.data;
   };
 
-  post: <R = any, B = any>(url: string, body: B) => Promise<R> = async (url, body) => {
-    return await this.handleError(async () => {
-      const headers = await this.buildHeaders();
-      const { data } = await this.axios({
-        method: 'POST',
-        headers,
-        data: body,
-        url
-      });
-      return data;
-    })
+  post: <R = any, B = any>(url: string, body: B, config?: Partial<HttpConfig<B>>) => Promise<R> = async (url, body, initialConf = {}) => {
+
+    const config : HttpConfig = {
+      method: 'post',
+      url: url,
+      data: body,
+      headers: {},
+      ...initialConf
+    }
+    const result = await this.executeCall(this.axios.request, config)
+    return result.data;
   }
 }
 
