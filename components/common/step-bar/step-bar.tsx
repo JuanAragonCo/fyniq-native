@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { Fragment, useState } from "react";
 import { View } from "react-native";
 import Animated, { interpolate, interpolateColor, SharedValue, useAnimatedStyle } from "react-native-reanimated";
 import { ISection, Label } from "./label";
@@ -45,9 +45,8 @@ export function StepBar(
     <View style={{height: size + 16}} onLayout={e => setMaxSize(e.nativeEvent.layout.width)} className="w-full">
       <Animated.View style={style} />
       {sections.map((section, index) => (
-        <>
+        <Fragment key={index}>
           <View
-            key={index}
             style={{
               width: sectionSize,
               height: sectionSize,
@@ -68,7 +67,7 @@ export function StepBar(
               value={value}
             />
           )}
-        </>
+        </Fragment>
       ))}
     </View>
   );

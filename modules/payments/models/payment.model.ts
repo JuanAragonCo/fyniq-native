@@ -6,8 +6,8 @@ export interface IPayment {
 export interface IAddPaymentDTO {
   amount: number;
   categoryId: string;
-  description: string;
+  description?: string;
   householdId: string;
-  name: string;
+  name?: string;
   paymentDate?: Date;
 }

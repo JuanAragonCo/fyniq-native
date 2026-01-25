@@ -17,7 +17,6 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { z } from "zod";
 import EntypoIcon from '@expo/vector-icons/Entypo';
 import { Pressable } from "react-native-gesture-handler";
-import dayjs from "dayjs";
 
 const schema = z.object({
   amount: z.number().positive(),
@@ -45,12 +44,11 @@ export const AddPaymentSheet = forwardRef<BottomSheet, AddPaymentSheetProps>(fun
 
   const onSubmit = (categoryId: ICategory['id']) => (data: z.infer<typeof schema>) => {
     addPayment({
-      name: data.name || t('paymentName'),
+      name: data.name || undefined,
       householdId: selectedHousehold!.id,
-      description: 'TODO: description',
       amount: data.amount,
       categoryId: categoryId,
-      paymentDate: dayjs('2022-11-11T10:23').toDate()
+      paymentDate: new Date()
     });
     reset();
     handleClose();
