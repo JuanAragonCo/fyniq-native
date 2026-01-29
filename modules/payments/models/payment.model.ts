@@ -10,4 +10,5 @@ export interface IAddPaymentDTO {
   householdId: string;
   name?: string;
   paymentDate?: Date;
+  fixedPaymentId?: string;
 }

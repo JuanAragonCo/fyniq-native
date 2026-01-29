@@ -15,7 +15,8 @@ use(
         dashboard: {
           salute: 'Good morning, {{firstName}}',
           totalCount: '{{count, currency(currency: USD; minimumFractionDigits:0)}}',
-          lastPayment: 'Last payment: {{name}} - {{amount, currency(currency: USD;minimumFractionDigits: 0)}}'
+          lastPayment: 'Last payment: {{name}} - {{amount, currency(currency: USD;minimumFractionDigits: 0)}}',
+          fixedPayments: 'Fixed Payments'
         },
         login: {
             keepControl: 'Keep control of your household\'s financials',
