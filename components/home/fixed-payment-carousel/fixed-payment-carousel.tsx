@@ -1,33 +1,67 @@
-import { H2 } from "@/components/common/ui/Typography";
+import { H3 } from "@/components/common/ui/Typography";
 import { useTranslation } from "react-i18next";
 import { Dimensions, View } from 'react-native';
 import Carousel from "react-native-reanimated-carousel";
-import { FixedPaymentCard } from "./card/card";
+import { CARD_H, CARD_W, FixedPaymentCard } from "./card/card";
 import { useListFixedPaymentsQ } from "@/modules/fixed-payment/hooks/query/list-payments";
+import { memo, useMemo } from "react";
+import { IFixedPaymentCard } from "@/modules/fixed-payment/models";
+import dayjs from "dayjs";
+import CronExpressionParser from "cron-parser";
 
 export const screenWidth = Dimensions.get('screen').width;
 
-export function FixedPaymentCarousel() {
+interface FixedPaymentCarouselProps {
+  onAddPayment: (payment: IFixedPaymentCard) => void;
+}
+function FixedPaymentCarouselComponent({ onAddPayment }: FixedPaymentCarouselProps) {
   const { t } = useTranslation('common', { keyPrefix: 'dashboard' });
   const { fixedPayments } = useListFixedPaymentsQ();
-  console.log({fixedPayments})
+  const carouselHeight = 170
 
+  const fixedPaymentsWithDate = useMemo(() => {
+    if (!fixedPayments) return [];
+
+    return fixedPayments.map((fixedPayment) => {
+      const { lastPaymentDate, cron } = fixedPayment;
+
+      const startDate = lastPaymentDate?.toDate() || dayjs().startOf('month').toDate();
+      const interval = CronExpressionParser.parse(cron, { currentDate: startDate });
+
+      const currentDate = dayjs().startOf('day');
+      const nextDate = dayjs(interval.next().toDate());
+
+      const dayCount = nextDate.diff(currentDate, 'days');
+
+      return {
+        ...fixedPayment,
+        dayCount
+      }
+    }).sort((a, b) => a.dayCount - b.dayCount)
+
+  }, [fixedPayments]);
 
   return (
     <View>
-      <H2 className="px-4">{t('fixedPayments')}</H2>
+      <H3 className="px-4">{t('fixedPayments')}</H3>
       <Carousel
-        style={{width: '100%'}}
-        width={200}
+        key={carouselHeight}
+        style={{ width: '100%' }}
+        width={CARD_W + 16}
+        height={CARD_H}
         windowSize={6}
-        data={fixedPayments || []}
+        data={fixedPaymentsWithDate}
         loop={false}
-        renderItem={({item}) => (
-          <View className="w-[200] p-2">
-            <FixedPaymentCard payment={item}/>
+        renderItem={({ item }) => (
+          <View 
+            className="p-[8px]" 
+          >
+            <FixedPaymentCard onPress={() => onAddPayment(item)} payment={item} />
           </View>
         )}
       />
     </View>
   );
 }
+
+export const FixedPaymentCarousel = memo(FixedPaymentCarouselComponent);

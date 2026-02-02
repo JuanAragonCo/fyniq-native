@@ -5,11 +5,10 @@ import { H2 } from "@/components/common/ui/Typography";
 import { useListCategoryQ } from "@/modules/categories/hooks/query/list-category";
 import { ICategory } from "@/modules/categories/models";
 import { KeyboardView } from "@/modules/common/hooks/use-keyboard/view";
-import { useGlobalState } from "@/modules/common/state";
 import { useAddPaymentM } from "@/modules/payments/hooks/mutations/add-payment";
 import BottomSheet, { BottomSheetView } from "@gorhom/bottom-sheet";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { forwardRef, RefObject } from "react";
+import { forwardRef, RefObject, useEffect } from "react";
 import { useForm } from "react-hook-form";
 import { useTranslation } from "react-i18next";
 import { Keyboard, View } from "react-native";
@@ -17,6 +16,10 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { z } from "zod";
 import EntypoIcon from '@expo/vector-icons/Entypo';
 import { Pressable } from "react-native-gesture-handler";
+import { useAddPaymentState } from "./state";
+import { Button } from "@/components/common/ui/Button";
+import { Text } from "@/components/common/ui/Text";
+import { CategoryChip } from "@/components/common/category-chip";
 
 const schema = z.object({
   amount: z.number().positive(),
@@ -30,10 +33,9 @@ interface AddPaymentSheetProps {
 
 export const AddPaymentSheet = forwardRef<BottomSheet, AddPaymentSheetProps>(function AddPaymentSheet({ onClose, inputRef }, ref) {
   const insets = useSafeAreaInsets();
-  const selectedHousehold = useGlobalState(s => s.selectedHousehold);
   const { t } = useTranslation('common', { keyPrefix: 'paymentCard' });
   const { addPayment } = useAddPaymentM();
-  const { control, handleSubmit, reset, formState: { errors } } = useForm({
+  const { control, handleSubmit, reset, formState: { errors }, setValue } = useForm({
     defaultValues: {
       amount: 0,
       name: ''
@@ -41,14 +43,20 @@ export const AddPaymentSheet = forwardRef<BottomSheet, AddPaymentSheetProps>(fun
     resolver: zodResolver(schema)
   });
   const { categories } = useListCategoryQ();
+  const defaultPayment = useAddPaymentState(s => s.addPayment);
+
+  useEffect(() => {
+    setValue('amount', defaultPayment?.amount || 0)
+    setValue('name', defaultPayment?.name || '')
+  }, [defaultPayment, setValue]);
 
   const onSubmit = (categoryId: ICategory['id']) => (data: z.infer<typeof schema>) => {
     addPayment({
       name: data.name || undefined,
-      householdId: selectedHousehold!.id,
       amount: data.amount,
       categoryId: categoryId,
-      paymentDate: new Date()
+      paymentDate: new Date(),
+      fixedPaymentId: defaultPayment?.id || undefined
     });
     reset();
     handleClose();
@@ -83,7 +91,19 @@ export const AddPaymentSheet = forwardRef<BottomSheet, AddPaymentSheetProps>(fun
           <CBigInput error={errors.amount?.message} placeholder="Amount" ref={inputRef} isNumber control={control} name="amount" />
           <CBigInput placeholder="Name" control={control} name="name" />
         </View>
-        <CategoryCarousel onPress={handleCategoryPress} categories={categories || []} />
+        {!!defaultPayment ? (
+          <View className="flex-row items-center px-4">
+            <View className="flex-1 justify-center items-start">
+              <CategoryChip color={defaultPayment.category.color || "red"}>{defaultPayment.category.name}</CategoryChip>
+            </View>
+            <Button onPress={() => handleCategoryPress(defaultPayment.category.id)}>
+              <Text>Add payment</Text>
+            </Button>
+          </View>
+        ) : (
+
+          <CategoryCarousel onPress={handleCategoryPress} categories={categories || []} />
+        )}
         <KeyboardView minHeight={insets.bottom} />
       </BottomSheetView>
     </BottomSheet>

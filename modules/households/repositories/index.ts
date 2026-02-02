@@ -4,6 +4,7 @@ import { t } from "@juanaragon-co/transformer";
 import { httpService } from "@/modules/common/services/http.service";
 import { IHouseholdSummary } from "../models/household-summary.model";
 import { NoId } from "@/modules/common/utils/types";
+import { paymentTns } from "@/modules/payments/tns";
 
 class HouseholdRepository {
 
@@ -40,11 +41,9 @@ class HouseholdRepository {
     const response = await this.httpService.get(`/households/summary/${householdId}`);
 
     const tns = t.object({
+      nonFixedSpent: t.number('nonFixedSpent'),
       totalSpent: t.number('amountSpent'),
-      lastPayment: t.nullableObject({
-        name: t.nullableString('name'),
-        amount: t.number('amount'),
-      }, {key: 'lastPayment'})
+      lastPayment: t.nullableObject(paymentTns, {key: 'lastPayment'}),
     });
 
     return tns.transform(response)

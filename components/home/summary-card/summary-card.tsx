@@ -13,26 +13,27 @@ import { useSharedValue, withTiming } from "react-native-reanimated";
 
 interface SummaryCardProps {
   summary: IHouseholdSummary;
+  includeFixed: boolean;
 }
 
-export function SummaryCard({ summary }: SummaryCardProps) {
+export function SummaryCard({ summary, includeFixed }: SummaryCardProps) {
   const household = useGlobalState(s => s.selectedHousehold);
   const value = useSharedValue(0);
   const { expendingLimits } = useListExpendingLimitQ();
 
-  const [sections, min, max] = useMemo(() => buildSections(expendingLimits || [], summary.totalSpent), [summary.totalSpent, expendingLimits])
+  const spent = includeFixed ? summary.totalSpent : summary.nonFixedSpent;
+
+  const [sections, min, max] = useMemo(() => buildSections(expendingLimits || [], spent), [spent, expendingLimits])
 
   useEffect(() => {
-
-    value.value = withTiming(summary.totalSpent)
-
-  }, [summary.totalSpent]);
+    value.value = withTiming(spent)
+  }, [spent, value]);
 
 
   return (
     <Card className="flex-col gap-4">
       <Small>{household?.name}</Small>
-      <ExtraLarge className="text-success">{formatPrice(summary.totalSpent)}</ExtraLarge>
+      <ExtraLarge className="text-success">{formatPrice(spent)}</ExtraLarge>
       <StepBar 
         value={value} 
         min={min}

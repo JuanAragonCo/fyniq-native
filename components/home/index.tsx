@@ -1,11 +1,11 @@
 import { useProfileQ } from "@/modules/profile/hooks/query";
-import { H3, Small } from "../common/ui/Typography";
+import { H3, H4, Small } from "../common/ui/Typography";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useHouseholdsQ } from "@/modules/households/hooks/queries";
-import { useEffect, useRef } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { useRouter } from "expo-router";
 import { Loading } from "../common/loading";
-import { Pressable, View } from "react-native";
+import { Pressable, Switch, View } from "react-native";
 import { Header } from "../common/header";
 import { useGlobalState } from "@/modules/common/state";
 import { useHouseholdSummaryQ } from "@/modules/households/hooks/queries/use-household-summary";
@@ -18,6 +18,10 @@ import EntypoIcon from '@expo/vector-icons/Entypo';
 import { SummaryCard } from "./summary-card/summary-card";
 import FAIcon from '@expo/vector-icons/FontAwesome6';
 import { FixedPaymentCarousel } from "./fixed-payment-carousel";
+import { RecentPayments } from "./recent-payments";
+import { IFixedPaymentCard } from "@/modules/fixed-payment/models";
+import { useAddPaymentState } from "./add-payment-sheet/state";
+import Animated, { useAnimatedScrollHandler, useSharedValue } from "react-native-reanimated";
 
 export function HomePage() {
   const { t } = useTranslation();
@@ -30,6 +34,21 @@ export function HomePage() {
   const addPaymentRef = useRef<BottomSheet>(null);
   const bigInputRef = useRef<BigInputFns>(null);
   const { showKeyboard } = useKeyboard();
+  const [includeFixed, setIncludeFixed] = useState(true);
+  const setNewPayment = useAddPaymentState(s => s.setPayment);
+  const scrollProgress = useSharedValue(0);
+  
+  const scrollHandler = useAnimatedScrollHandler((event) => {
+    scrollProgress.value = event.contentOffset.y
+  })
+
+  const handleAddPayment = useCallback((fixedPayment: IFixedPaymentCard | null) => {
+    setNewPayment(fixedPayment);
+    addPaymentRef.current?.expand();
+    addPaymentRef.current?.expand();
+    bigInputRef.current?.focus();
+    showKeyboard('numeric')
+  }, [setNewPayment, showKeyboard]);
 
   useEffect(() => {
     if (!households?.length) return;
@@ -46,31 +65,32 @@ export function HomePage() {
     return <Loading />
   }
 
-  const expandPaymentCard = () => {
-    addPaymentRef.current?.expand();
-    bigInputRef.current?.focus();
-    showKeyboard('numeric')
-  }
-
   const lastPayment = summary?.lastPayment
+
 
   return (
     <View className="flex-1">
-      <View style={{ paddingTop: insets.top }}>
-        <Header />
+      <Animated.ScrollView onScroll={scrollHandler} stickyHeaderIndices={[0]}>
+        <Header progress={scrollProgress} paddingTop={insets.top} />
         <View className="p-4 gap-4">
           <H3>{t('dashboard.salute', { firstName: profile.firstName })}</H3>
-          <SummaryCard summary={summary} />
+          <SummaryCard includeFixed={includeFixed} summary={summary} />
           {lastPayment && (
             <View className="flex flex-row items-center gap-2">
               <FAIcon name="clock-rotate-left" color="white" size={12} />
               <Small>{t('dashboard.lastPayment', { name: lastPayment.name, amount: lastPayment.amount })}</Small>
             </View>
           )}
+          <View className="flex-row items-center">
+            <H4 className="flex-1">{t('dashboard.includeFixed')}</H4>
+            <Switch value={includeFixed} onChange={() => setIncludeFixed(s => !s)} />
+          </View>
         </View>
-        <FixedPaymentCarousel />
-      </View>
-      <Pressable onPress={expandPaymentCard} className="w-16 h-16 rounded-full bg-accent absolute bottom-40 right-2 justify-center items-center">
+        <FixedPaymentCarousel onAddPayment={handleAddPayment} />
+        <RecentPayments includeFixed={includeFixed} />
+        <View style={{height: insets.bottom + 100, width: '100%'}}/>
+      </Animated.ScrollView>
+      <Pressable onPress={() => handleAddPayment(null)} className="w-16 h-16 rounded-full bg-accent absolute bottom-40 right-2 justify-center items-center">
         <EntypoIcon color="#ffffff" size={28} name="plus" />
       </Pressable>
       <AddPaymentSheet inputRef={bigInputRef} onClose={() => addPaymentRef.current?.close()} ref={addPaymentRef} />
