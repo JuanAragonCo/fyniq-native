@@ -27,7 +27,7 @@
 		5AE71EEFE5BEA47BF1928B46 /* libPods-finiq-dev.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = "libPods-finiq-dev.a"; sourceTree = BUILT_PRODUCTS_DIR; };
 		5CFA81E678CD4E7FBAC4D70A /* Roboto-Italic.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "Roboto-Italic.ttf"; path = "../assets/fonts/Roboto-Italic.ttf"; sourceTree = "<group>"; };
 		7428BE876CBE508382D8275C /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xml; name = PrivacyInfo.xcprivacy; path = finiq/PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
-		851FA77097314081A10D2174 /* Roboto.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = Roboto.ttf; path = ../assets/fonts/Roboto.ttf; sourceTree = "<group>"; };
+		851FA77097314081A10D2174 /* Roboto.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = file; name = Roboto.ttf; path = ../assets/fonts/Roboto.ttf; sourceTree = "<group>"; };
 		AA286B85B6C04FC6940260E9 /* SplashScreen.storyboard */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.storyboard; name = SplashScreen.storyboard; path = finiq/SplashScreen.storyboard; sourceTree = "<group>"; };
 		BB2F792C24A3F905000567C9 /* Expo.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = Expo.plist; sourceTree = "<group>"; };
 		C5B281F5D76F707B45E2D313 /* Pods-households.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-households.debug.xcconfig"; path = "Target Support Files/Pods-households/Pods-households.debug.xcconfig"; sourceTree = "<group>"; };
@@ -53,8 +53,8 @@
 		1170D2BC7F0B43B6A5314959 /* Resources */ = {
 			isa = PBXGroup;
 			children = (
-				851FA77097314081A10D2174 /* Roboto.ttf */,
 				5CFA81E678CD4E7FBAC4D70A /* Roboto-Italic.ttf */,
+				851FA77097314081A10D2174 /* Roboto.ttf */,
 			);
 			name = Resources;
 			sourceTree = "<group>";

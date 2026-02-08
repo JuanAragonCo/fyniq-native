@@ -10,6 +10,9 @@ module.exports = {
   theme: {
     extend: {
       colors: {
+        whiteCard: {
+          DEFAULT: 'var(--white-card)'
+        },
         success: {
           DEFAULT: 'hsl(var(--success))'
         },

@@ -5,19 +5,16 @@ import { httpService } from "@/modules/common/services/http.service";
 import { IHouseholdSummary } from "../models/household-summary.model";
 import { NoId } from "@/modules/common/utils/types";
 import { paymentTns } from "@/modules/payments/tns";
+import { householdTns } from "../tns";
 
 class HouseholdRepository {
 
-  constructor(private readonly httpService : IHttpService) {}
+  constructor(private readonly httpService: IHttpService) { }
 
-  list : () => Promise<IHousehold[]>  = async () => {
+  list: () => Promise<IHousehold[]> = async () => {
     const response = await this.httpService.get('/households');
 
-    const transformer = t.array(t.object({
-      id: t.string('id'),
-      name: t.string('name'),
-      image: t.nullableString('image')
-    }))
+    const transformer = t.array(t.object(householdTns))
     return transformer.transform(response);
   }
 
@@ -26,24 +23,20 @@ class HouseholdRepository {
       name: household.name,
       image: household.image
     })
-    const transformer = t.object({
-      id: t.string('id'),
-      name: t.string('name'),
-      image: t.nullableString('image')
-    });
+    const transformer = t.object(householdTns);
 
     return transformer.transform(response);
 
   }
 
-  summary = async (householdId: string) : Promise<IHouseholdSummary> => {
+  summary = async (householdId: string): Promise<IHouseholdSummary> => {
 
     const response = await this.httpService.get(`/households/summary/${householdId}`);
 
     const tns = t.object({
       nonFixedSpent: t.number('nonFixedSpent'),
       totalSpent: t.number('amountSpent'),
-      lastPayment: t.nullableObject(paymentTns, {key: 'lastPayment'}),
+      lastPayment: t.nullableObject(paymentTns, { key: 'lastPayment' }),
     });
 
     return tns.transform(response)

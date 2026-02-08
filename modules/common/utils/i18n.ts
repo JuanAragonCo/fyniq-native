@@ -39,6 +39,25 @@ use(
           amount: '{{amount, currency(USD)}}',
           add: 'Add',
           cancel: 'Cancel'
+        },
+        profile: {
+          editProfile: 'Edit Profile',
+          yourFyniqLevel: 'Your Fyniq Level',
+          youAreClose: 'You are getting close to the next level!',
+          seeDetails: 'See Details',
+          signOut: 'Sign Out',
+          settings: {
+            preferences: 'Preferences',
+            limits: 'Limits',
+            households: 'Households',
+            notifications: 'Notifications',
+            helpAndSupport: 'Help & Support',
+          },
+          households: {
+            nMembers_one: '{{n}} member',
+            nMembers_other: '{{n}} members',
+            lastUpdated: 'Last updated: {{lastUpdated}}'
+          }
         }
       }
     }
