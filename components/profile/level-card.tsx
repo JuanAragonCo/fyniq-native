@@ -4,6 +4,7 @@ import { WhiteCard } from "../common/white-card/white-card";
 import { useTranslation } from "react-i18next";
 import { Button } from "../common/ui/Button";
 import { Text } from "../common/ui/Text";
+import { LevelBar } from "../common/level-bar/level-bar";
 
 export function LevelCard() {
 
@@ -18,6 +19,7 @@ export function LevelCard() {
           <H4 className="flex-1">Nivel 4 — Gestor en crecimiento</H4>
           <Small>1,420/2,000 XP</Small>
         </View>
+        <LevelBar progress={0.6} />
         <View className="flex-row items-center ">
           <Small className="flex-1">{t('youAreClose')}</Small>
           <Button variant="link" size="sm" className="px-0">

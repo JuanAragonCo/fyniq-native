@@ -10,6 +10,7 @@ export interface IFixedPayment {
   name: string;
   cron: string;
   lastPaymentDate: Dayjs | null;
+  isPayed: boolean;
 }
 
 export interface IFixedPaymentCard extends IFixedPayment {

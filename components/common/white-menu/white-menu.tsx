@@ -1,4 +1,4 @@
-import { twJoin } from "tailwind-merge";
+import { twMerge } from "tailwind-merge";
 import { WhiteCard } from "../white-card/white-card";
 import { MenuItem, Item } from "./item";
 
@@ -8,9 +8,9 @@ interface WhiteMenuProps {
 }
 export function WhiteMenu({ items, className }: WhiteMenuProps) {
   return (
-    <WhiteCard className={twJoin('p-0', className)}>
+    <WhiteCard className={twMerge('p-0 overflow-hidden', className)}>
       {items.map((item, index) => (
-        <Item last={index !== items.length - 1} key={index} item={item}/>
+        <Item last={index === (items.length - 1)} key={index} item={item}/>
       ))}
     </WhiteCard>
   );

@@ -1,7 +1,9 @@
 import { View } from "react-native";
-import { isDetailed, MenuItem } from "./types";
+import { isButton, isDetailed, isDisplay, MenuItem } from "./types";
 import { DetailedItem } from "./detailed-item";
 import { BaseItem } from "./base-item";
+import { ButtonItem } from "./button-item";
+import { DisplayItem } from "./display-item";
 
 
 interface ItemProps {
@@ -14,9 +16,13 @@ export function Item({ item, last }: ItemProps) {
   return (
     <>
       {isDetailed(item) ? (
-      <DetailedItem item={item} />
-      ): (
-      <BaseItem item={item} />
+        <DetailedItem item={item} />
+      ) : isButton(item) ? (
+        <ButtonItem item={item} />
+      ) : isDisplay(item) ? (
+        <DisplayItem item={item} />
+      ) : (
+        <BaseItem item={item} />
       )}
       {!last && (
         <View className="w-full border-b border-[#ffffff19]" />

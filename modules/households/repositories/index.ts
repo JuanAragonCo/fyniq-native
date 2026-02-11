@@ -32,6 +32,7 @@ class HouseholdRepository {
   summary = async (householdId: string): Promise<IHouseholdSummary> => {
 
     const response = await this.httpService.get(`/households/summary/${householdId}`);
+    console.log({summary: response})
 
     const tns = t.object({
       nonFixedSpent: t.number('nonFixedSpent'),

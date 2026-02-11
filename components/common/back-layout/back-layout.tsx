@@ -16,7 +16,7 @@ export function BackLayout({ children, ...headerProps }: BackLayoutProps) {
   const scrollProgress = useSharedValue(0)
 
   return (
-    <Animated.ScrollView stickyHeaderIndices={[0, 1]}>
+    <Animated.ScrollView className="flex-1" stickyHeaderIndices={[0, 1]}>
       <Header paddingTop={insets.top} progress={scrollProgress} />
       <BackHeader {...headerProps} />
       {children}

@@ -15,13 +15,14 @@ use(
         dashboard: {
           salute: 'Good morning, {{firstName}}',
           totalCount: '{{count, currency(currency: USD; minimumFractionDigits:0)}}',
-          lastPayment: 'Last payment: {{name}} - {{amount, currency(currency: USD;minimumFractionDigits: 0)}}',
+          lastPayment: 'Last payment',
           fixedPayments: 'Fixed Payments',
           recentPayments: 'Recent Payments',
           includeFixed: 'Include Fixed Payments',
           expiresInDays: 'Expires in {{days}} days',
           expiredDays: 'Expired {{days}} days ago',
-          expiresToday: 'Expires today'
+          expiresToday: 'Expires today',
+          payment: '{{category}} Payment'
         },
         login: {
           keepControl: 'Keep control of your household\'s financials',
@@ -54,9 +55,22 @@ use(
             helpAndSupport: 'Help & Support',
           },
           households: {
-            nMembers_one: '{{n}} member',
-            nMembers_other: '{{n}} members',
-            lastUpdated: 'Last updated: {{lastUpdated}}'
+            nMembers_one: '{{count}} member',
+            nMembers_other: '{{count}} members',
+            lastUpdated: 'Last updated: {{lastUpdated}}',
+            addHousehold: 'Add a new household'
+          },
+          householdDetail: {
+            generalBalance: 'General Balance',
+            detail: 'Details',
+            members: 'Members',
+            member: 'Member',
+            settings: 'Settings',
+            rename: 'Rename',
+            inviteMember: 'Invite Member',
+            cancel: 'Cancel',
+            leaveHousehold: 'Leave Household',
+            deleteHousehold: 'Delete Household'
           }
         }
       }

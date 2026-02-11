@@ -8,7 +8,6 @@ export function useKeyboard() {
   const { setHeight } = state;
 
   useEffect(() => {
-    console.log({type: controller.type, height: controller.height})
 
     if (controller.type === 'decimal-pad' || controller.type === 'number-pad') {
       setHeight('numeric', controller.height);

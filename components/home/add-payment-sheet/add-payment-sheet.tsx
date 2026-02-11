@@ -20,6 +20,7 @@ import { useAddPaymentState } from "./state";
 import { Button } from "@/components/common/ui/Button";
 import { Text } from "@/components/common/ui/Text";
 import { CategoryChip } from "@/components/common/category-chip";
+import { SheetBackground } from "@/components/common/sheet-background";
 
 const schema = z.object({
   amount: z.number().positive(),
@@ -76,7 +77,7 @@ export const AddPaymentSheet = forwardRef<BottomSheet, AddPaymentSheetProps>(fun
   }
 
   return (
-    <BottomSheet onClose={handleCloseEvent} backgroundComponent={() => <View className="bg-card absolute w-full h-full rounded-[15px]" />} index={-1} backdropComponent={SheetBackdrop} ref={ref}>
+    <BottomSheet onClose={handleCloseEvent} backgroundComponent={SheetBackground} index={-1} backdropComponent={SheetBackdrop} ref={ref}>
       <BottomSheetView className="bg-idk py-4">
         <View className="flex-row items-center justify-between px-4">
           <Pressable onPress={handleClose}>
@@ -101,7 +102,6 @@ export const AddPaymentSheet = forwardRef<BottomSheet, AddPaymentSheetProps>(fun
             </Button>
           </View>
         ) : (
-
           <CategoryCarousel onPress={handleCategoryPress} categories={categories || []} />
         )}
         <KeyboardView minHeight={insets.bottom} />

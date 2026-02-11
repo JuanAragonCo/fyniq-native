@@ -1,6 +1,9 @@
 import { Pressable, View } from "react-native";
 import { DetailedMenuItem } from "./types";
-import { P } from "../../ui/Typography";
+import { Large, P } from "../../ui/Typography";
+import Entypo from "@expo/vector-icons/Entypo";
+import { ACCENT_COLOR } from "@/modules/common/consts/colors";
+import { twMerge } from "tailwind-merge";
 
 interface DetailedItemProps {
   item: DetailedMenuItem;
@@ -8,16 +11,19 @@ interface DetailedItemProps {
 export function DetailedItem({ item: { icon: Icon, label, description1, description2, onPress } }: DetailedItemProps) {
   return (
     <Pressable onPress={onPress}>
-      <View className="p-4 flex-row items-center gap-2">
-        {Icon && (
-          <Icon />
-        )}
-        <View>
-          <P className="font-bold">{label}</P>
-          <P>{description1}</P>
-          <P>{description2}</P>
+      {({ pressed }) => (
+        <View className={twMerge("p-4 flex-row items-center", pressed && 'bg-whiteCard')}>
+          {Icon && (
+            <Icon color="#cecece" />
+          )}
+          <View className="flex-1 px-4">
+            <Large className="font-bold">{label}</Large>
+            <P className="text-[#cecece]">{description1}</P>
+            <P className="text-[#cecece]">{description2}</P>
+          </View>
+          <Entypo color={ACCENT_COLOR} name="chevron-right" size={18} />
         </View>
-      </View>
+      )}
     </Pressable>
   );
 

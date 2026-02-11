@@ -22,6 +22,7 @@ import { RecentPayments } from "./recent-payments";
 import { IFixedPaymentCard } from "@/modules/fixed-payment/models";
 import { useAddPaymentState } from "./add-payment-sheet/state";
 import Animated, { useAnimatedScrollHandler, useSharedValue } from "react-native-reanimated";
+import { formatPrice } from "@/modules/common/utils/format";
 
 export function HomePage() {
   const { t } = useTranslation();
@@ -78,7 +79,10 @@ export function HomePage() {
           {lastPayment && (
             <View className="flex flex-row items-center gap-2">
               <FAIcon name="clock-rotate-left" color="white" size={12} />
-              <Small>{t('dashboard.lastPayment', { name: lastPayment.name, amount: lastPayment.amount })}</Small>
+              <View className="flex-row items-center">
+                <Small className="font-bold">{t('dashboard.lastPayment')}: </Small>
+                <Small>{lastPayment.name ? lastPayment.name : t('dashboard.payment', {category: lastPayment.category.name})} - {formatPrice(lastPayment.amount)}</Small>
+              </View>
             </View>
           )}
           <View className="flex-row items-center">
