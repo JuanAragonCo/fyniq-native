@@ -17,7 +17,13 @@ export interface DisplayItem extends BaseMenuItem {
   display: string;
 }
 
-export type MenuItem = DetailedMenuItem | BaseMenuItem | ButtonMenuItem | DisplayItem;
+export interface DisplayColor extends BaseMenuItem {
+  color: string;
+  color2: string;
+  label2: string;
+}
+
+export type MenuItem = DetailedMenuItem | BaseMenuItem | ButtonMenuItem | DisplayItem | DisplayColor;
 
 export function isDetailed(item : MenuItem) : item is DetailedMenuItem {
   return "description1" in item;
@@ -29,4 +35,9 @@ export function isButton(item: MenuItem): item is ButtonMenuItem {
 
 export function isDisplay(item: MenuItem): item is DisplayItem {
   return "display" in item && !!item.display
+}
+
+export function isDisplayColor(item: MenuItem): item is DisplayColor {
+  const labels = ["color", "color2", "label2"];
+  return labels.every(label => label in item && !!item[label as keyof MenuItem])
 }

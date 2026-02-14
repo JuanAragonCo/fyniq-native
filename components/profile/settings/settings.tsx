@@ -29,7 +29,7 @@ export function Settings() {
           {
             label: t('households'),
             icon: HouseIcon,
-            onPress: () => router.navigate('/auth/home/profile/household')
+            onPress: () => router.navigate('/auth/home/profile/household/list')
           },
           {
             label: t('notifications'),

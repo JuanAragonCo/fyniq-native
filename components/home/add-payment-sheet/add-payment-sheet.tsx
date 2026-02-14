@@ -1,7 +1,6 @@
 import { CategoryCarousel } from "@/components/common/category-carousel/category-carousel";
 import { SheetBackdrop } from "@/components/common/sheet-backdrop";
 import { BigInputFns, CBigInput } from "@/components/common/ui/big-input";
-import { H2 } from "@/components/common/ui/Typography";
 import { useListCategoryQ } from "@/modules/categories/hooks/query/list-category";
 import { ICategory } from "@/modules/categories/models";
 import { KeyboardView } from "@/modules/common/hooks/use-keyboard/view";
@@ -14,13 +13,12 @@ import { useTranslation } from "react-i18next";
 import { Keyboard, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { z } from "zod";
-import EntypoIcon from '@expo/vector-icons/Entypo';
-import { Pressable } from "react-native-gesture-handler";
 import { useAddPaymentState } from "./state";
 import { Button } from "@/components/common/ui/Button";
 import { Text } from "@/components/common/ui/Text";
 import { CategoryChip } from "@/components/common/category-chip";
 import { SheetBackground } from "@/components/common/sheet-background";
+import { SheetHeader } from "@/components/common/sheet-header";
 
 const schema = z.object({
   amount: z.number().positive(),
@@ -43,7 +41,7 @@ export const AddPaymentSheet = forwardRef<BottomSheet, AddPaymentSheetProps>(fun
     },
     resolver: zodResolver(schema)
   });
-  const { categories } = useListCategoryQ();
+  const { categories } = useListCategoryQ(null);
   const defaultPayment = useAddPaymentState(s => s.addPayment);
 
   useEffect(() => {
@@ -79,15 +77,10 @@ export const AddPaymentSheet = forwardRef<BottomSheet, AddPaymentSheetProps>(fun
   return (
     <BottomSheet onClose={handleCloseEvent} backgroundComponent={SheetBackground} index={-1} backdropComponent={SheetBackdrop} ref={ref}>
       <BottomSheetView className="bg-idk py-4">
-        <View className="flex-row items-center justify-between px-4">
-          <Pressable onPress={handleClose}>
-            <View className="w-[50] h-[50] rounded-full justify-center items-center bg-[#1a1918]">
-              <EntypoIcon color="white" name="cross" size={26} />
-            </View>
-          </Pressable>
-          <H2 className="text-card-foreground text-center">{t('registerMovement')}</H2>
-          <View className="w-[50]" />
-        </View>
+        <SheetHeader
+          title={t('registerMovement')}
+          onClose={onClose}
+        />
         <View className="p-4">
           <CBigInput error={errors.amount?.message} placeholder="Amount" ref={inputRef} isNumber control={control} name="amount" />
           <CBigInput placeholder="Name" control={control} name="name" />

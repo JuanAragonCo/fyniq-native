@@ -67,10 +67,14 @@ use(
             member: 'Member',
             settings: 'Settings',
             rename: 'Rename',
-            inviteMember: 'Invite Member',
+            inviteMember: 'Invite',
             cancel: 'Cancel',
             leaveHousehold: 'Leave Household',
-            deleteHousehold: 'Delete Household'
+            deleteHousehold: 'Delete Household',
+            categories: 'Categories',
+            createCategory: 'Create',
+            category: 'Category',
+            categoryName: 'Name'
           }
         }
       }

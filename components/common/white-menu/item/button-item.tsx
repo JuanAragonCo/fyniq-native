@@ -7,13 +7,13 @@ import { twMerge } from "tailwind-merge";
 interface ButtonItemProps {
   item: ButtonMenuItem;
 }
-export function ButtonItem({ item: { icon: Icon, label } }: ButtonItemProps) {
+export function ButtonItem({ item: { icon: Icon, label, onPress } }: ButtonItemProps) {
   return (
-    <Pressable>
+    <Pressable onPress={onPress}>
       {({pressed}) => (
-        <View className={twMerge("flex-row items-center p-4", pressed && 'bg-whiteCard')}>
+        <View className={twMerge("flex-row items-center p-4 justify-center", pressed && 'bg-whiteCard')}>
           {Icon && <Icon color={ACCENT_COLOR} />}
-          <Large className="flex-1 text-accent font-bold px-4">
+          <Large className="text-accent font-bold px-2">
             {label}
           </Large>
         </View>

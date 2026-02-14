@@ -16,8 +16,8 @@ export function BackHeader({ title }: BackHeaderProps) {
   }
 
   return (
-    <View className="flex-row items-center px-4">
-      <Pressable onPress={defaultBack} className="bg-accent w-[45] h-[45] rounded-full justify-center items-center">
+    <View className="flex-row items-center px-4 pb-2">
+      <Pressable onPress={defaultBack} className="bg-whiteCard w-[45] h-[45] rounded-full justify-center items-center">
         <Entypo size={18} color="white" name="chevron-left" />
       </Pressable>
       <H2 className="flex-1 text-center align-middle p-0">
