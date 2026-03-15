@@ -9,11 +9,27 @@ import { Text } from "../common/ui/Text";
 import { useTranslation } from "react-i18next";
 import { View } from "react-native";
 import SignOutIcon from "../common/icons/sign-out";
+import { useQueryClient } from "@tanstack/react-query";
+import { authService } from "@/modules/auth/service";
+import { useRouter } from "expo-router";
 
 export function Profile() {
   const { t } = useTranslation('common', { keyPrefix: 'profile' })
   const insets = useSafeAreaInsets();
   const scrollProgress = useSharedValue(0);
+
+  const client = useQueryClient();
+  const router = useRouter();
+
+  const handleLogout = () => {
+    authService.logOut({
+      cleanState: () => {
+        client.clear()
+        router.replace('/unauth/login')
+
+      }
+    });
+  }
 
   const handleScroll = useAnimatedScrollHandler(event => {
     scrollProgress.value = event.contentOffset.y
@@ -26,7 +42,7 @@ export function Profile() {
       <LevelCard />
       <Settings />
       <View className="px-4">
-        <Button className="flex-row items-center gap-2" variant="destructive">
+        <Button onPress={handleLogout} className="flex-row items-center gap-2" variant="destructive">
           <SignOutIcon />
           <Text>{t('signOut')}</Text>
         </Button>

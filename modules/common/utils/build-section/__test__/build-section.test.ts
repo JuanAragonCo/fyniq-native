@@ -7,7 +7,7 @@ describe("Build section", () => {
 
     expect(sections).toStrictEqual([]);
     expect(min).toStrictEqual(0);
-    expect(max).toStrictEqual(100);
+    expect(max).toStrictEqual(10);
   })
 
   it('returns secions for zero limits', () => {
@@ -24,7 +24,7 @@ describe("Build section", () => {
       amount: 30,
       name: 'name',
       color: 'red'
-    }], 90);
+    }], 236);
 
     expect(sections).toStrictEqual([
       {
@@ -34,26 +34,26 @@ describe("Build section", () => {
       }
     ]);
     expect(min).toBe(0);
-    expect(max).toBe(100)
+    expect(max).toBe(1000)
   })
 
   it('returns secions for one limit over spending', () => {
     const [sections, min, max] = buildSections([{
       id: 'id',
-      amount: 90,
+      amount: 270,
       name: 'name',
       color: 'red'
-    }], 30);
+    }], 260);
 
     expect(sections).toStrictEqual([
       {
         color: 'red',
-        value: 90,
+        value: 270,
         label: 'name'
       }
     ]);
     expect(min).toBe(0);
-    expect(max).toBe(100)
+    expect(max).toBe(300)
   });
 
   it('returns sections for multiple limits under spending', () => {
@@ -93,7 +93,7 @@ describe("Build section", () => {
     expect(max).toBe(100)
   })
 
-  it('returns sections for one limit over spending', () => {
+  it('returns sections for multiple limits over spending', () => {
     const [sections, min, max] = buildSections([{
       id: 'id1',
       amount: 90,

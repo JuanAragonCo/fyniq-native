@@ -1,4 +1,4 @@
-import { View } from "react-native";
+import { Linking, View } from "react-native";
 import { H3 } from "../../common/ui/Typography";
 import { useTranslation } from "react-i18next";
 import PiggyBankIcon from "@/components/common/icons/piggy-bank";
@@ -37,7 +37,8 @@ export function Settings() {
           },
           {
             label: t('helpAndSupport'),
-            icon: GearIcon
+            icon: GearIcon,
+            onPress: () => Linking.openURL('https://fyniqapp.com')
           },
         ]}
       />

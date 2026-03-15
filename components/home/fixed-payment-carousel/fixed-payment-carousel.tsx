@@ -48,7 +48,7 @@ function FixedPaymentCarouselComponent({ onAddPayment }: FixedPaymentCarouselPro
         key={carouselHeight}
         style={{ width: '100%' }}
         width={CARD_W + 16}
-        height={CARD_H}
+        height={CARD_H + 16}
         windowSize={6}
         data={fixedPaymentsWithDate}
         loop={false}

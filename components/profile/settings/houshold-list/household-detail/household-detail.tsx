@@ -3,7 +3,7 @@ import { useHouseholdSummaryQ } from "@/modules/households/hooks/queries/use-hou
 import { View } from "react-native";
 import { useLocalSearchParams, useRouter } from "expo-router";
 import { useHouseholdsQ } from "@/modules/households/hooks/queries";
-import { useMemo, useRef } from "react";
+import { RefObject, useCallback, useMemo, useRef } from "react";
 import { Section } from "../section";
 import { formatPrice } from "@/modules/common/utils/format";
 import { MenuItem } from "@/components/common/white-menu/item";
@@ -15,6 +15,9 @@ import { useListCategoryQ } from "@/modules/categories/hooks/query/list-category
 import { doubleList } from "@/modules/common/utils/array/double-list/double-list";
 import { AddCategorySheet } from "./add-category-sheet";
 import BottomSheet from "@gorhom/bottom-sheet";
+import { SetSheetData, useSheetState } from "./state";
+import { useListExpendingLimitQ } from "@/modules/expending-limit/hooks/query/list-expending-limit";
+import { AddLimitSheet } from "./add-limit-sheet";
 
 export function HouseholdDetail() {
   const { id } = useLocalSearchParams<{ id: string }>()
@@ -24,10 +27,25 @@ export function HouseholdDetail() {
   const { t } = useTranslation('common', { keyPrefix: 'profile.householdDetail' })
   const router = useRouter();
   const addCategoryRef = useRef<BottomSheet>(null);
+  const addLimitRef = useRef<BottomSheet>(null);
   const household = useMemo(() => {
     if (!households) return;
     return households.find(hh => hh.id === id)
   }, [households, id]);
+  const setData = useSheetState(s => s.setData);
+  const clear = useSheetState(s => s.clear);
+  const { expendingLimits } = useListExpendingLimitQ();
+
+  const openSheet = useCallback((modal : RefObject<BottomSheet | null>, data?: SetSheetData) => {
+    if (data) {
+      setData(data)
+    } else {
+      clear();
+    }
+
+    modal.current?.expand();
+  }, [clear, setData]);
+
 
   const categoryItems: MenuItem[] = useMemo(() => {
     if (!categories) return [];
@@ -37,15 +55,17 @@ export function HouseholdDetail() {
       color: cat1.color,
       label2: cat2?.name || '--',
       color2: cat2?.color || '#fff',
+      onPress: () => openSheet(addCategoryRef, {}),
+      onPress2: () => cat2 && openSheet(addCategoryRef, cat2),
     })),
     {
       label: t('createCategory'),
       icon: ({ color }: { color?: string }) => <MaterialCommunityIcons color={color} name="plus-circle-outline" size={22} />,
       button: true,
-      onPress: () => addCategoryRef.current?.expand()
+      onPress: () => openSheet(addCategoryRef)
     }];
 
-  }, [categories, t]);
+  }, [categories, t, openSheet]);
 
   const memberItems: MenuItem[] = useMemo(() => {
     if (!household) return [];
@@ -60,6 +80,28 @@ export function HouseholdDetail() {
 
   }, [household, t])
 
+  const limitsItems : MenuItem[] = useMemo(() => {
+
+    const limits = expendingLimits?.map(limit => ({
+      label: limit.name || '--',
+      display: formatPrice(limit.amount),
+      onPress: () => openSheet(addLimitRef, limit)
+    })) || [];
+
+    return [
+      ...limits,
+      {
+        label: t('add'),
+        icon: ({color}: {color?: string}) => <MaterialCommunityIcons color={color} name="plus-circle-outline" size={22} />,
+        button: true,
+        onPress: () => openSheet(addLimitRef)
+      }
+    ]
+
+
+
+  }, [expendingLimits, t, openSheet]);
+
   if (!household) return null;
 
   return (
@@ -73,6 +115,10 @@ export function HouseholdDetail() {
                 label: t('generalBalance'),
                 display: summary ? formatPrice(summary.totalSpent).toString() : '--'
               }]}
+            />
+            <Section
+              title={t('limits')}
+              items={limitsItems}
             />
             <Section
               title={t('categories')}
@@ -105,7 +151,8 @@ export function HouseholdDetail() {
           <View className="min-h-[100px]" />
         </View>
       </BackLayout>
-      <AddCategorySheet onClose={() => addCategoryRef.current?.close()} ref={addCategoryRef} />
+      <AddCategorySheet hhId={id} onClose={() => addCategoryRef.current?.close()} ref={addCategoryRef} />
+      <AddLimitSheet hhId={id} onClose={() => addLimitRef.current?.close()} ref={addLimitRef}/>
     </View>
   );
 }

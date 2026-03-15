@@ -78,11 +78,35 @@ class HttpService implements IHttpService {
     const result = await this.executeCall(this.axios.request, config)
     return result.data;
   };
+  delete: <R = any>(url: string, config?: Partial<HttpConfig>) => Promise<R> = async (url, initialConf = {}) => {
+
+    const config : HttpConfig = {
+      method: 'delete',
+      url: url,
+      headers: {},
+      ...initialConf
+    }
+    const result = await this.executeCall(this.axios.request, config)
+    return result.data;
+  };
 
   post: <R = any, B = any>(url: string, body: B, config?: Partial<HttpConfig<B>>) => Promise<R> = async (url, body, initialConf = {}) => {
 
     const config : HttpConfig = {
       method: 'post',
+      url: url,
+      data: body,
+      headers: {},
+      ...initialConf
+    }
+    const result = await this.executeCall(this.axios.request, config)
+    return result.data;
+  }
+
+  patch: <R = any, B = any>(url: string, body: B, config?: Partial<HttpConfig<B>>) => Promise<R> = async (url, body, initialConf = {}) => {
+
+    const config : HttpConfig = {
+      method: 'patch',
       url: url,
       data: body,
       headers: {},

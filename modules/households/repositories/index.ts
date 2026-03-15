@@ -13,6 +13,7 @@ class HouseholdRepository {
 
   list: () => Promise<IHousehold[]> = async () => {
     const response = await this.httpService.get('/households');
+    console.log({response})
 
     const transformer = t.array(t.object(householdTns))
     return transformer.transform(response);

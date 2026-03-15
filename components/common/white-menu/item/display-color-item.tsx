@@ -1,4 +1,4 @@
-import { View } from "react-native";
+import { Pressable, View } from "react-native";
 import { Large } from "../../ui/Typography";
 import { DisplayColor as DisplayColorType } from "./types";
 
@@ -7,16 +7,20 @@ interface DisplayColorProps {
 }
 export function DisplayColor({ item }: DisplayColorProps) {
   return (
-    <View className="flex-row items-center p-4 gap-3">
-      <View className="flex-1 flex-row items-center">
-        <Large className="flex-1">{item.label}</Large>
-        <View style={{backgroundColor: item.color}} className="w-4 h-4 rounded-full"/>
-      </View>
-      <View className="bg-whiteCard w-[1] h-full"/>
-      <View className="flex-1 flex-row items-center">
-        <Large className="flex-1">{item.label2}</Large>
-        <View style={{backgroundColor: item.color2}} className="w-4 h-4 rounded-full"/>
-      </View>
+    <View className="flex-row items-center">
+      <Pressable className="flex-1 p-4" onPress={item.onPress}>
+        <View className="flex-1 flex-row items-center">
+          <Large className="flex-1">{item.label}</Large>
+          <View style={{ backgroundColor: item.color }} className="w-4 h-4 rounded-full" />
+        </View>
+      </Pressable>
+      <View className="bg-whiteCard w-[1] h-full" />
+      <Pressable className="flex-1 p-4" onPress={item.onPress2}>
+        <View className="flex-row items-center">
+          <Large className="flex-1">{item.label2}</Large>
+          <View style={{ backgroundColor: item.color2 }} className="w-4 h-4 rounded-full" />
+        </View>
+      </Pressable>
     </View>
   );
 }

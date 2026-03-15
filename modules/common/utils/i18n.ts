@@ -61,6 +61,9 @@ use(
             addHousehold: 'Add a new household'
           },
           householdDetail: {
+            create: 'Create',
+            update: 'Update',
+            amount: 'Amount',
             generalBalance: 'General Balance',
             detail: 'Details',
             members: 'Members',
@@ -73,8 +76,12 @@ use(
             deleteHousehold: 'Delete Household',
             categories: 'Categories',
             createCategory: 'Create',
+            deleteCategory: 'Delete',
             category: 'Category',
-            categoryName: 'Name'
+            categoryName: 'Name',
+            limits: 'Limits',
+            add: 'Add',
+            addLimit: 'Add Limit'
           }
         }
       }

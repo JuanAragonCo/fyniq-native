@@ -15,12 +15,16 @@ export interface ButtonMenuItem extends BaseMenuItem {
 
 export interface DisplayItem extends BaseMenuItem {
   display: string;
+  onPress?: () => void;
+  color?: string;
 }
 
 export interface DisplayColor extends BaseMenuItem {
   color: string;
   color2: string;
   label2: string;
+  onPress?: () => void;
+  onPress2?: () => void;
 }
 
 export type MenuItem = DetailedMenuItem | BaseMenuItem | ButtonMenuItem | DisplayItem | DisplayColor;

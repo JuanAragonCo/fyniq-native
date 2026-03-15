@@ -6,13 +6,16 @@ type Max = number;
 
 export function buildSections(limits: IExpendingLimit[], amount: number) : [ISection[], Min, Max] {
   if (!limits.length)
-    return [[], 0, Math.max(amount * 5, 100)];
+    return [[], 0, 10 ** String(amount).length];
 
   const sortedLimits = limits.sort((prev, next) => prev.amount - next.amount);
 
   const lastIndex = sortedLimits.length - 1;
   const lastLimit = sortedLimits[lastIndex];
-  const max = Math.max(lastLimit.amount, amount);
+
+  const maxLimit = lastLimit.amount * (10/9);
+  const maxAmount = 10 ** String(amount).length
+  const max = lastLimit.amount > amount ? maxLimit : maxAmount;
 
   const sections = sortedLimits.map(limit => ({
     value: limit.amount,
@@ -25,7 +28,7 @@ export function buildSections(limits: IExpendingLimit[], amount: number) : [ISec
   return [
     sections,
     0,
-    max * (10/9)
+    max
   ]
 
 
