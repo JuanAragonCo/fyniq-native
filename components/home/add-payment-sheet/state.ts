@@ -1,5 +1,5 @@
 import { ICategory } from "@/modules/categories/models";
-import { IFixedPaymentCard } from "@/modules/fixed-payment/models";
+import { IFixedPayment } from "@/modules/fixed-payment/models";
 import { create } from "zustand";
 
 interface AddPaymentState {
@@ -9,7 +9,7 @@ interface AddPaymentState {
     name: string;
     category: ICategory;
   } | null;
-  setPayment: (fixedPayment: IFixedPaymentCard | null) => void
+  setPayment: (fixedPayment: IFixedPayment | null) => void
 }
 
 export const useAddPaymentState = create<AddPaymentState>(set => ({

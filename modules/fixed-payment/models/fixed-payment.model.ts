@@ -1,7 +1,7 @@
 import { ICategory } from "@/modules/categories/models";
 import { Dayjs } from "dayjs";
 
-export interface IFixedPayment {
+export interface IFixedPaymentSummary {
   id: string;
   amount: number;
   reference: string | null;
@@ -10,9 +10,8 @@ export interface IFixedPayment {
   name: string;
   cron: string;
   lastPaymentDate: Dayjs | null;
-  isPayed: boolean;
 }
 
-export interface IFixedPaymentCard extends IFixedPayment {
+export interface IFixedPayment extends IFixedPaymentSummary {
   isPayed: boolean;
 }

@@ -5,14 +5,14 @@ import Carousel from "react-native-reanimated-carousel";
 import { CARD_H, CARD_W, FixedPaymentCard } from "./card/card";
 import { useListFixedPaymentsQ } from "@/modules/fixed-payment/hooks/query/list-payments";
 import { memo, useMemo } from "react";
-import { IFixedPaymentCard } from "@/modules/fixed-payment/models";
+import { IFixedPayment } from "@/modules/fixed-payment/models";
 import dayjs from "dayjs";
 import CronExpressionParser from "cron-parser";
 
 export const screenWidth = Dimensions.get('screen').width;
 
 interface FixedPaymentCarouselProps {
-  onAddPayment: (payment: IFixedPaymentCard) => void;
+  onAddPayment: (payment: IFixedPayment) => void;
 }
 function FixedPaymentCarouselComponent({ onAddPayment }: FixedPaymentCarouselProps) {
   const { t } = useTranslation('common', { keyPrefix: 'dashboard' });

@@ -18,6 +18,8 @@ import BottomSheet from "@gorhom/bottom-sheet";
 import { SetSheetData, useSheetState } from "./state";
 import { useListExpendingLimitQ } from "@/modules/expending-limit/hooks/query/list-expending-limit";
 import { AddLimitSheet } from "./add-limit-sheet";
+import { RenameSheet } from "./rename-sheet";
+import { InviteSheet } from "./invite-sheet";
 
 export function HouseholdDetail() {
   const { id } = useLocalSearchParams<{ id: string }>()
@@ -28,6 +30,8 @@ export function HouseholdDetail() {
   const router = useRouter();
   const addCategoryRef = useRef<BottomSheet>(null);
   const addLimitRef = useRef<BottomSheet>(null);
+  const renameRef = useRef<BottomSheet>(null);
+  const inviteRef = useRef<BottomSheet>(null);
   const household = useMemo(() => {
     if (!households) return;
     return households.find(hh => hh.id === id)
@@ -36,7 +40,7 @@ export function HouseholdDetail() {
   const clear = useSheetState(s => s.clear);
   const { expendingLimits } = useListExpendingLimitQ();
 
-  const openSheet = useCallback((modal : RefObject<BottomSheet | null>, data?: SetSheetData) => {
+  const openSheet = useCallback((modal: RefObject<BottomSheet | null>, data?: SetSheetData) => {
     if (data) {
       setData(data)
     } else {
@@ -75,12 +79,13 @@ export function HouseholdDetail() {
     })), {
       label: t('inviteMember'),
       icon: ({ color }: { color?: string }) => <MaterialCommunityIcons color={color} name="plus-circle-outline" size={22} />,
-      button: true
+      button: true,
+      onPress: () => openSheet(inviteRef)
     }]
 
-  }, [household, t])
+  }, [household, t, openSheet])
 
-  const limitsItems : MenuItem[] = useMemo(() => {
+  const limitsItems: MenuItem[] = useMemo(() => {
 
     const limits = expendingLimits?.map(limit => ({
       label: limit.name || '--',
@@ -92,7 +97,7 @@ export function HouseholdDetail() {
       ...limits,
       {
         label: t('add'),
-        icon: ({color}: {color?: string}) => <MaterialCommunityIcons color={color} name="plus-circle-outline" size={22} />,
+        icon: ({ color }: { color?: string }) => <MaterialCommunityIcons color={color} name="plus-circle-outline" size={22} />,
         button: true,
         onPress: () => openSheet(addLimitRef)
       }
@@ -133,6 +138,7 @@ export function HouseholdDetail() {
               items={[
                 {
                   label: t('rename'),
+                  onPress: () => openSheet(renameRef, { name: household.name, id: household.id })
                 }
               ]}
             />
@@ -152,7 +158,9 @@ export function HouseholdDetail() {
         </View>
       </BackLayout>
       <AddCategorySheet hhId={id} onClose={() => addCategoryRef.current?.close()} ref={addCategoryRef} />
-      <AddLimitSheet hhId={id} onClose={() => addLimitRef.current?.close()} ref={addLimitRef}/>
+      <AddLimitSheet hhId={id} onClose={() => addLimitRef.current?.close()} ref={addLimitRef} />
+      <RenameSheet ref={renameRef} onClose={() => renameRef.current?.close()} />
+      <InviteSheet ref={inviteRef} onClose={() => inviteRef.current?.close()} />
     </View>
   );
 }

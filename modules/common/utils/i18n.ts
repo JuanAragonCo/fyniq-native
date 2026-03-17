@@ -81,7 +81,8 @@ use(
             categoryName: 'Name',
             limits: 'Limits',
             add: 'Add',
-            addLimit: 'Add Limit'
+            addLimit: 'Add Limit',
+            name: 'Name'
           }
         }
       }

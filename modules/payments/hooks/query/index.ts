@@ -12,7 +12,7 @@ export function useRecentPaymentsQ() {
     enabled: !!hhId
   });
 
-  if (error) console.error({error})
+  if (error) console.error({recentPayments: error})
 
   return {
     recentPayments: data

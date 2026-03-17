@@ -19,7 +19,7 @@ import { SummaryCard } from "./summary-card/summary-card";
 import FAIcon from '@expo/vector-icons/FontAwesome6';
 import { FixedPaymentCarousel } from "./fixed-payment-carousel";
 import { RecentPayments } from "./recent-payments";
-import { IFixedPaymentCard } from "@/modules/fixed-payment/models";
+import { IFixedPayment } from "@/modules/fixed-payment/models";
 import { useAddPaymentState } from "./add-payment-sheet/state";
 import Animated, { useAnimatedScrollHandler, useSharedValue } from "react-native-reanimated";
 import { formatPrice } from "@/modules/common/utils/format";
@@ -43,7 +43,7 @@ export function HomePage() {
     scrollProgress.value = event.contentOffset.y
   })
 
-  const handleAddPayment = useCallback((fixedPayment: IFixedPaymentCard | null) => {
+  const handleAddPayment = useCallback((fixedPayment: IFixedPayment | null) => {
     setNewPayment(fixedPayment);
     addPaymentRef.current?.expand();
     addPaymentRef.current?.expand();

@@ -21,7 +21,7 @@ export function useAddPaymentM() {
       const newCategory : ICategory = queryClient.getQueryData<ICategory[]>(LIST_CATEGORY_Q_KEY(hhId!))?.find(cat => cat.id === categoryId) || {
         id: categoryId,
         name: '',
-        color: null
+        color: ''
       }
 
       const newFixedPayment : IFixedPayment | null = fixedPaymentId ? {

@@ -3,9 +3,9 @@ import { IHousehold } from "../models";
 import { t } from "@juanaragon-co/transformer";
 import { httpService } from "@/modules/common/services/http.service";
 import { IHouseholdSummary } from "../models/household-summary.model";
-import { NoId } from "@/modules/common/utils/types";
 import { paymentTns } from "@/modules/payments/tns";
 import { householdTns } from "../tns";
+import { CreateHouseholdDTO, ModifyHouseholdDTO } from "../models/household.dto";
 
 class HouseholdRepository {
 
@@ -19,7 +19,7 @@ class HouseholdRepository {
     return transformer.transform(response);
   }
 
-  create: (household: NoId<IHousehold>) => Promise<IHousehold> = async (household) => {
+  create: (household: CreateHouseholdDTO) => Promise<IHousehold> = async (household) => {
     const response = await this.httpService.post('/households', {
       name: household.name,
       image: household.image
@@ -33,7 +33,6 @@ class HouseholdRepository {
   summary = async (householdId: string): Promise<IHouseholdSummary> => {
 
     const response = await this.httpService.get(`/households/summary/${householdId}`);
-    console.log({summary: response})
 
     const tns = t.object({
       nonFixedSpent: t.number('nonFixedSpent'),
@@ -42,6 +41,11 @@ class HouseholdRepository {
     });
 
     return tns.transform(response)
+  }
+
+  modify : (dto: ModifyHouseholdDTO) => Promise<void> = async ({id, name}) => {
+    await this.httpService.patch(`/households/${id}`, {name});
+
   }
 
 }

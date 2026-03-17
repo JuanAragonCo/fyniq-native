@@ -1,7 +1,7 @@
 import { Card } from "@/components/common/card";
 import { H3, P } from "@/components/common/ui/Typography";
 import { formatPrice } from "@/modules/common/utils/format";
-import { IFixedPaymentCard } from "@/modules/fixed-payment/models";
+import { IFixedPayment } from "@/modules/fixed-payment/models";
 import Entypo from "@expo/vector-icons/Entypo";
 import { Pressable, View } from "react-native";
 import { CardToggle } from "./toggle";
@@ -12,7 +12,7 @@ export const CARD_W = 168;
 export const CARD_H = 170;
 
 interface FixedPaymentCardProps {
-  payment: IFixedPaymentCard & {dayCount: number};
+  payment: IFixedPayment & {dayCount: number};
   onPress: () => void;
 }
 export function FixedPaymentCard({
