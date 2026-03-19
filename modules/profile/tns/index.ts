@@ -6,5 +6,5 @@ export const profileTns = {
   lastName: t.string('lastName'),
   email: t.string('email'),
   createdAt: t.date('createdAt'),
-  updatedAt: t.date('updatedAt')
+  updatedAt: t.date('updatedAt'),
 }

@@ -74,7 +74,7 @@ export function HouseholdDetail() {
   const memberItems: MenuItem[] = useMemo(() => {
     if (!household) return [];
     return [...household.members.map(member => ({
-      label: member.firstName,
+      label: member.profile.firstName,
       display: t('member')
     })), {
       label: t('inviteMember'),

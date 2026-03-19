@@ -82,7 +82,10 @@ use(
             limits: 'Limits',
             add: 'Add',
             addLimit: 'Add Limit',
-            name: 'Name'
+            name: 'Name',
+            invite: 'Invite',
+            share: 'Share',
+            copy: 'Copy',
           }
         }
       }

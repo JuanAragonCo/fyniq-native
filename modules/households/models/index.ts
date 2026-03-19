@@ -6,5 +6,10 @@ export interface IHousehold {
   name: string;
   image: string | null;
   updatedAt: Dayjs;
-  members: IProfile[];
+  members: IHouseholdMember[];
+}
+
+export interface IHouseholdMember {
+  profile: IProfile;
+  inviteCode: string;
 }
