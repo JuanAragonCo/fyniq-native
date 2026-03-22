@@ -12,7 +12,7 @@ export function CardButton({ label, icon, description, onPress }: CardButtonProp
   const Icon = icon;
 
   return (
-    <TouchableOpacity onPress={onPress} activeOpacity={0.8} className="w-full h-80 flex-col justify-center items-center border border-input bg-neutral-50 rounded-2xl gap-4">
+    <TouchableOpacity onPress={onPress} activeOpacity={0.8} className="w-full h-80 flex-col justify-center items-center border border-input bg-card rounded-2xl gap-4">
       <Icon />
       <View>
         <H2 className="text-center">{label}</H2>

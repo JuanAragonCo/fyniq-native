@@ -12,4 +12,5 @@ export interface IHousehold {
 export interface IHouseholdMember {
   profile: IProfile;
   inviteCode: string;
+  isOwner: boolean;
 }

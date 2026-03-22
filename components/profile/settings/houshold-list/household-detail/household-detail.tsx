@@ -20,6 +20,8 @@ import { useListExpendingLimitQ } from "@/modules/expending-limit/hooks/query/li
 import { AddLimitSheet } from "./add-limit-sheet";
 import { RenameSheet } from "./rename-sheet";
 import { InviteSheet } from "./invite-sheet";
+import { ConfirmSheet } from "@/components/common/confirm-sheet";
+import { useHouseholdDeleteM } from "@/modules/households/hooks/mutations/delete";
 
 export function HouseholdDetail() {
   const { id } = useLocalSearchParams<{ id: string }>()
@@ -32,13 +34,23 @@ export function HouseholdDetail() {
   const addLimitRef = useRef<BottomSheet>(null);
   const renameRef = useRef<BottomSheet>(null);
   const inviteRef = useRef<BottomSheet>(null);
+  const deleteRef = useRef<BottomSheet>(null);
   const household = useMemo(() => {
     if (!households) return;
     return households.find(hh => hh.id === id)
   }, [households, id]);
   const setData = useSheetState(s => s.setData);
   const clear = useSheetState(s => s.clear);
-  const { expendingLimits } = useListExpendingLimitQ();
+  const { expendingLimits } = useListExpendingLimitQ(id);
+  const { deleteHousehold, isDeleting } = useHouseholdDeleteM();
+
+  const handleDelete = () => {
+
+    deleteHousehold({id}).then(() => {
+      router.dismissTo('/auth/home/profile/profile-home')
+    }).catch(console.error)
+    
+  }
 
   const openSheet = useCallback((modal: RefObject<BottomSheet | null>, data?: SetSheetData) => {
     if (data) {
@@ -59,7 +71,7 @@ export function HouseholdDetail() {
       color: cat1.color,
       label2: cat2?.name || '--',
       color2: cat2?.color || '#fff',
-      onPress: () => openSheet(addCategoryRef, {}),
+      onPress: () => openSheet(addCategoryRef, cat1),
       onPress2: () => cat2 && openSheet(addCategoryRef, cat2),
     })),
     {
@@ -75,7 +87,7 @@ export function HouseholdDetail() {
     if (!household) return [];
     return [...household.members.map(member => ({
       label: member.profile.firstName,
-      display: t('member')
+      display: member.isOwner ? t('owner') : t('member')
     })), {
       label: t('inviteMember'),
       icon: ({ color }: { color?: string }) => <MaterialCommunityIcons color={color} name="plus-circle-outline" size={22} />,
@@ -147,7 +159,7 @@ export function HouseholdDetail() {
             <Button variant="destructive-fill">
               <Text>{t('leaveHousehold')}</Text>
             </Button>
-            <Button variant="destructive">
+            <Button onPress={() => deleteRef.current?.expand()} variant="destructive">
               <Text>{t('deleteHousehold')}</Text>
             </Button>
             <Button onPress={() => router.back()} variant="secondary">
@@ -161,6 +173,15 @@ export function HouseholdDetail() {
       <AddLimitSheet hhId={id} onClose={() => addLimitRef.current?.close()} ref={addLimitRef} />
       <RenameSheet ref={renameRef} onClose={() => renameRef.current?.close()} />
       <InviteSheet ref={inviteRef} onClose={() => inviteRef.current?.close()} />
+      <ConfirmSheet
+        title={t('deleteHouseholdTitle', {household: household.name})}
+        description={t('thisWillPermanently', {household: household.name})}
+        onConfirm={handleDelete} 
+        ref={deleteRef} 
+        onCancel={() => deleteRef.current?.close()}
+        destructive
+        isLoading={isDeleting}
+      />
     </View>
   );
 }

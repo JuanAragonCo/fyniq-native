@@ -3,9 +3,9 @@ import { useQuery } from "@tanstack/react-query";
 import { LIST_EXPENDING_LIMIT_QK } from "../../const";
 import { expendingLimitRepo } from "../../repository";
 
-export function useListExpendingLimitQ() {
+export function useListExpendingLimitQ(householdId: string | null) {
   const hh = useGlobalState(s => s.selectedHousehold);
-  const hhId = hh?.id;
+  const hhId = householdId || hh?.id || null;
 
   const { data, error } = useQuery({
     queryKey: LIST_EXPENDING_LIMIT_QK(hhId!),

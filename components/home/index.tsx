@@ -57,7 +57,6 @@ export function HomePage() {
   }, [households, setHousehold]);
 
   useEffect(() => {
-    console.log({households})
     if (Array.isArray(households) && households.length === 0) {
       router.push('/auth/quick-start')
     }

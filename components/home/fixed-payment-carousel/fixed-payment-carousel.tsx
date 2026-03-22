@@ -41,6 +41,8 @@ function FixedPaymentCarouselComponent({ onAddPayment }: FixedPaymentCarouselPro
 
   }, [fixedPayments]);
 
+  if (!fixedPayments?.length) return null;
+
   return (
     <View>
       <H3 className="px-4">{t('fixedPayments')}</H3>

@@ -12,6 +12,26 @@ use(
   resources: {
     en: {
       common: {
+        common: {
+          confirm: 'Confirm',
+          cancel: 'Cancel',
+          loading:'Loading'
+        },
+        createHousehold: {
+            createHousehold: 'Create Household',
+            chooseOne: 'Choose how you wish to start',
+            createNew: 'Create',
+            createANewHousehold: 'Lead a brand new household',
+            joinExisting: 'Join',
+            joinExistingHousehold: 'Became a member of a existing household',
+            selectPicture: 'Select a household picture',
+            tellUsAbout: 'Track what you spent together, in one place',
+            uploadAPicture: 'Upload a picture of maximum 100MB',
+            name: 'Name',
+            lattesHousehold: 'Latte\'s household',
+            pleaseSelect: 'Please select which days of the month you need to reset your household',
+            resetDays: 'Reset Days'
+        },
         dashboard: {
           salute: 'Good morning, {{firstName}}',
           totalCount: '{{count, currency(currency: USD; minimumFractionDigits:0)}}',
@@ -86,6 +106,9 @@ use(
             invite: 'Invite',
             share: 'Share',
             copy: 'Copy',
+            deleteHouseholdTitle: 'Delete "{{household}}"?',
+            thisWillPermanently: 'This will permanently delete "{{household}}"',
+            owner: 'Owner'
           }
         }
       }

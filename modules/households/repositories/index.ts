@@ -5,7 +5,7 @@ import { httpService } from "@/modules/common/services/http.service";
 import { IHouseholdSummary } from "../models/household-summary.model";
 import { paymentTns } from "@/modules/payments/tns";
 import { householdTns } from "../tns";
-import { CreateHouseholdDTO, ModifyHouseholdDTO } from "../models/household.dto";
+import { CreateHouseholdDTO, DeleteHouseholdDTO, ModifyHouseholdDTO } from "../models/household.dto";
 
 class HouseholdRepository {
 
@@ -21,7 +21,8 @@ class HouseholdRepository {
   create: (household: CreateHouseholdDTO) => Promise<IHousehold> = async (household) => {
     const response = await this.httpService.post('/households', {
       name: household.name,
-      image: household.image
+      image: household.image,
+      cron: household.cron
     })
     const transformer = t.object(householdTns);
 
@@ -45,6 +46,10 @@ class HouseholdRepository {
   modify : (dto: ModifyHouseholdDTO) => Promise<void> = async ({id, name}) => {
     await this.httpService.patch(`/households/${id}`, {name});
 
+  }
+
+  delete: (dto: DeleteHouseholdDTO) => Promise<void> = async ({id}) => {
+    await this.httpService.delete(`/households/${id}`);
   }
 
 }

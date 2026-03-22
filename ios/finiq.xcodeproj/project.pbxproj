@@ -13,6 +13,8 @@
 		75085AED7C4AFC6AB084B0FF /* ExpoModulesProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = 419910684298D41CEEAE43C3 /* ExpoModulesProvider.swift */; };
 		9D283514BD51BB8897550638 /* libPods-finiq-dev.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 5AE71EEFE5BEA47BF1928B46 /* libPods-finiq-dev.a */; };
 		A8A0304B8BB2D8FD05404E33 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 7428BE876CBE508382D8275C /* PrivacyInfo.xcprivacy */; };
+		B02BA4F92F6B9BDF000FF0D6 /* Pods-finiq-dev.debug.xcconfig in Resources */ = {isa = PBXBuildFile; fileRef = CC875BB8CC69B447552C0F24 /* Pods-finiq-dev.debug.xcconfig */; };
+		B02BA4FA2F6B9BE4000FF0D6 /* Pods-finiq-dev.release.xcconfig in Resources */ = {isa = PBXBuildFile; fileRef = CC3E6E98A072FEC602A884BC /* Pods-finiq-dev.release.xcconfig */; };
 		BB2F792D24A3F905000567C9 /* Expo.plist in Resources */ = {isa = PBXBuildFile; fileRef = BB2F792C24A3F905000567C9 /* Expo.plist */; };
 		D6FB2A252B544056A6156D25 /* Roboto-Italic.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 5CFA81E678CD4E7FBAC4D70A /* Roboto-Italic.ttf */; };
 		F11748422D0307B40044C1D9 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = F11748412D0307B40044C1D9 /* AppDelegate.swift */; };
@@ -22,7 +24,6 @@
 		13B07F961A680F5B00A75B9A /* Finiq.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Finiq.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		13B07FB51A68108700A75B9A /* Images.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; name = Images.xcassets; path = finiq/Images.xcassets; sourceTree = "<group>"; };
 		13B07FB61A68108700A75B9A /* Info.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; name = Info.plist; path = finiq/Info.plist; sourceTree = "<group>"; };
-		14F3CACC628B5DA7ED1E6FEA /* Pods-households.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-households.release.xcconfig"; path = "Target Support Files/Pods-households/Pods-households.release.xcconfig"; sourceTree = "<group>"; };
 		419910684298D41CEEAE43C3 /* ExpoModulesProvider.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = ExpoModulesProvider.swift; path = "Pods/Target Support Files/Pods-finiq-dev/ExpoModulesProvider.swift"; sourceTree = "<group>"; };
 		5AE71EEFE5BEA47BF1928B46 /* libPods-finiq-dev.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = "libPods-finiq-dev.a"; sourceTree = BUILT_PRODUCTS_DIR; };
 		5CFA81E678CD4E7FBAC4D70A /* Roboto-Italic.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "Roboto-Italic.ttf"; path = "../assets/fonts/Roboto-Italic.ttf"; sourceTree = "<group>"; };
@@ -30,7 +31,6 @@
 		851FA77097314081A10D2174 /* Roboto.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = file; name = Roboto.ttf; path = ../assets/fonts/Roboto.ttf; sourceTree = "<group>"; };
 		AA286B85B6C04FC6940260E9 /* SplashScreen.storyboard */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.storyboard; name = SplashScreen.storyboard; path = finiq/SplashScreen.storyboard; sourceTree = "<group>"; };
 		BB2F792C24A3F905000567C9 /* Expo.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = Expo.plist; sourceTree = "<group>"; };
-		C5B281F5D76F707B45E2D313 /* Pods-households.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-households.debug.xcconfig"; path = "Target Support Files/Pods-households/Pods-households.debug.xcconfig"; sourceTree = "<group>"; };
 		CC3E6E98A072FEC602A884BC /* Pods-finiq-dev.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-finiq-dev.release.xcconfig"; path = "Target Support Files/Pods-finiq-dev/Pods-finiq-dev.release.xcconfig"; sourceTree = "<group>"; };
 		CC875BB8CC69B447552C0F24 /* Pods-finiq-dev.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-finiq-dev.debug.xcconfig"; path = "Target Support Files/Pods-finiq-dev/Pods-finiq-dev.debug.xcconfig"; sourceTree = "<group>"; };
 		ED297162215061F000B7C4FE /* JavaScriptCore.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = JavaScriptCore.framework; path = System/Library/Frameworks/JavaScriptCore.framework; sourceTree = SDKROOT; };
@@ -101,8 +101,6 @@
 		76834D96042B2A82981AAE62 /* Pods */ = {
 			isa = PBXGroup;
 			children = (
-				C5B281F5D76F707B45E2D313 /* Pods-households.debug.xcconfig */,
-				14F3CACC628B5DA7ED1E6FEA /* Pods-households.release.xcconfig */,
 				CC875BB8CC69B447552C0F24 /* Pods-finiq-dev.debug.xcconfig */,
 				CC3E6E98A072FEC602A884BC /* Pods-finiq-dev.release.xcconfig */,
 			);
@@ -213,9 +211,11 @@
 				BB2F792D24A3F905000567C9 /* Expo.plist in Resources */,
 				13B07FBF1A68108700A75B9A /* Images.xcassets in Resources */,
 				3E461D99554A48A4959DE609 /* SplashScreen.storyboard in Resources */,
+				B02BA4FA2F6B9BE4000FF0D6 /* Pods-finiq-dev.release.xcconfig in Resources */,
 				A8A0304B8BB2D8FD05404E33 /* PrivacyInfo.xcprivacy in Resources */,
 				50C3B4A1E5D7414A96A79BBD /* Roboto.ttf in Resources */,
 				D6FB2A252B544056A6156D25 /* Roboto-Italic.ttf in Resources */,
+				B02BA4F92F6B9BDF000FF0D6 /* Pods-finiq-dev.debug.xcconfig in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

@@ -19,7 +19,7 @@ interface SummaryCardProps {
 export function SummaryCard({ summary, includeFixed }: SummaryCardProps) {
   const household = useGlobalState(s => s.selectedHousehold);
   const value = useSharedValue(0);
-  const { expendingLimits } = useListExpendingLimitQ();
+  const { expendingLimits } = useListExpendingLimitQ(null);
 
   const spent = includeFixed ? summary.totalSpent : summary.nonFixedSpent;
 

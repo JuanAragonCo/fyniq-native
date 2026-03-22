@@ -6,4 +6,9 @@ export interface ModifyHouseholdDTO {
 export interface CreateHouseholdDTO {
   name: string;
   image: string;
+  cron?: string;
+}
+
+export interface DeleteHouseholdDTO {
+  id: string;
 }

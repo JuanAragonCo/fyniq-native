@@ -3,7 +3,8 @@ import { t } from "@juanaragon-co/transformer";
 
 export const memberTns = {
   profile: t.object(profileTns, {key: 'user'}),
-  inviteCode: t.string('inviteCode')
+  inviteCode: t.string('inviteCode'),
+  isOwner: t.boolean('isOwner')
 }
 
 export const householdTns = {
@@ -12,7 +13,8 @@ export const householdTns = {
   image: t.nullableString('image'),
   updatedAt: t.date('updatedAt'),
   members: t.array(t.object(memberTns), {
-    key: 'householdToUser'
+    key: 'householdToUser',
+    defaultValue: []
   })
 }
 
