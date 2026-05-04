@@ -1,4 +1,4 @@
-import { formatPrice } from "../format-price"
+import { formatPrice, InvalidPriceError, numberFromPrice } from "../format-price"
 
 describe("format price", () => {
   it('formats single digit', () => {
@@ -24,5 +24,19 @@ describe("format price", () => {
   it('formats zero', () => {
     const result = formatPrice(0);
     expect(result).toBe('$0');
+  })
+
+  describe('Number from price', () => {
+
+    it('returns value from price', () => {
+      expect(numberFromPrice('$5.000')).toBe(5000)
+    })
+
+    it('throws an error when it\'s not a valid price', () => {
+      expect(() => {
+        numberFromPrice('test')
+      }).toThrow(InvalidPriceError)
+    })
+
   })
 })

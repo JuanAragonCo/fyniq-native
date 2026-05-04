@@ -1,6 +1,6 @@
 import { Fragment, useState } from "react";
 import { View } from "react-native";
-import Animated, { interpolate, interpolateColor, SharedValue, useAnimatedStyle } from "react-native-reanimated";
+import Animated, { Extrapolation, interpolate, interpolateColor, SharedValue, useAnimatedStyle } from "react-native-reanimated";
 import { ISection, Label } from "./label";
 
 interface StepBarProps {
@@ -32,7 +32,7 @@ export function StepBar(
 
   const style = useAnimatedStyle(() => ({
     height: size,
-    width: interpolate(value.value, [min, max], [size, maxSize]),
+    width: interpolate(value.value, [min, max], [size, maxSize], Extrapolation.CLAMP),
     backgroundColor: interpolateColor(
       value.value,
       sectionValues,

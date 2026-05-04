@@ -3,7 +3,7 @@ import { SheetBackground } from "@/components/common/sheet-background";
 import { SheetHeader } from "@/components/common/sheet-header";
 import { Button } from "@/components/common/ui/Button";
 import { CColorPicker } from "@/components/common/ui/color-picker";
-import { CInput } from "@/components/common/ui/Input";
+import { CInput, NInput } from "@/components/common/ui/Input";
 import { Text } from "@/components/common/ui/Text";
 import BottomSheet, { BottomSheetScrollView } from "@gorhom/bottom-sheet";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -19,11 +19,12 @@ import { useSheetState } from "../state";
 import { useCreateLimitM } from "@/modules/expending-limit/hooks/mutation";
 import { useUpdateLimitM } from "@/modules/expending-limit/hooks/mutation/update";
 import { useDeleteLimitM } from "@/modules/expending-limit/hooks/mutation/delete";
+import { formatPrice, numberFromPrice } from "@/modules/common/utils/format";
 
 
 const scheme = z.object({
   name: z.string().trim(),
-  amount: z.string().regex(/\d+/),
+  amount: z.string().regex(/^\$[\d\.]+$/),
   color: z.string().nonempty().trim()
 })
 
@@ -34,7 +35,7 @@ interface AddLimitSheetProps {
 export const AddLimitSheet = forwardRef<BottomSheet, AddLimitSheetProps>(function AddLimitSheet({ onClose, hhId }, ref) {
 
   const { t } = useTranslation('common', { keyPrefix: 'profile.householdDetail' })
-  const { control, handleSubmit, setValue, reset } = useForm({
+  const { control, handleSubmit, setValue, reset, formState: {errors} } = useForm({
     defaultValues: {
       name: '',
       amount: '',
@@ -62,7 +63,7 @@ export const AddLimitSheet = forwardRef<BottomSheet, AddLimitSheetProps>(functio
   useEffect(() => {
     setValue('name', name || '')
     setValue('color', color || '#ff0000')
-    setValue('amount', amount ? String(amount) : '')
+    setValue('amount', amount ? formatPrice(amount) : '')
 
   }, [name, color, amount, setValue]);
 
@@ -70,15 +71,16 @@ export const AddLimitSheet = forwardRef<BottomSheet, AddLimitSheetProps>(functio
     (async () => {
       if (id) {
         await update({
+          householdId: hhId,
           id,
           name: data.name,
-          amount: Number(data.amount),
+          amount: numberFromPrice(data.amount),
           color: data.color
         })
       } else {
         await create({
           name: data.name,
-          amount: Number(data.amount),
+          amount: numberFromPrice(data.amount),
           color: data.color,
           householdId: hhId
         })
@@ -108,8 +110,8 @@ export const AddLimitSheet = forwardRef<BottomSheet, AddLimitSheetProps>(functio
       <BottomSheetScrollView ref={scrollRef} keyboardShouldPersistTaps="handled">
         <SheetHeader title={t('addLimit')} onClose={onClose} />
         <View className="px-4 mt-4 gap-4">
-          <CInput onFocus={() => showKeyboard('regular')} control={control} name="name" label={t('categoryName')} />
-          <CInput onFocus={() => showKeyboard('numeric')} control={control} name="amount" label={t('amount')} />
+          <CInput error={errors.name?.message} onFocus={() => showKeyboard('regular')} control={control} name="name" label={t('categoryName')} />
+          <NInput error={errors.amount?.message} onFocus={() => showKeyboard('numeric')} control={control} name="amount" label={t('amount')} />
           <CColorPicker control={control} name="color" />
         </View>
         <View className="my-4 px-4 gap-3">

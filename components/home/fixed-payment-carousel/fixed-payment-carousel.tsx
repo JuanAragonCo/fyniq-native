@@ -16,7 +16,7 @@ interface FixedPaymentCarouselProps {
 }
 function FixedPaymentCarouselComponent({ onAddPayment }: FixedPaymentCarouselProps) {
   const { t } = useTranslation('common', { keyPrefix: 'dashboard' });
-  const { fixedPayments } = useListFixedPaymentsQ();
+  const { fixedPayments } = useListFixedPaymentsQ(null);
   const carouselHeight = 170
 
   const fixedPaymentsWithDate = useMemo(() => {

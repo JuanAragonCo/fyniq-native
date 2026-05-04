@@ -8,3 +8,11 @@ export const profileTns = {
   createdAt: t.date('createdAt'),
   updatedAt: t.date('updatedAt'),
 }
+
+export const experienceProfileTns = {
+  user: t.object(profileTns, {key: 'user'}),
+  experience: t.number('experience'),
+  level: t.number('level'),
+  experienceToNextLevel: t.number('experienceToNextLevel'),
+  progress: t.number('progress')
+}

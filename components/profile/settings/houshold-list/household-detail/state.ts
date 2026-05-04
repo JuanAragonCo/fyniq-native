@@ -1,3 +1,4 @@
+import { ICategory } from "@/modules/categories/models";
 import { create } from "zustand";
 
 
@@ -6,6 +7,10 @@ interface BaseSheetState {
   name: string | null;
   color: string | null;
   amount: number | null;
+  url: string | null;
+  reference: string | null;
+  category: ICategory | null;
+  cron: string | null;
 }
 export type SetSheetData = Partial<BaseSheetState>
 
@@ -19,6 +24,10 @@ export const useSheetState = create<SheetState>(set => ({
   name: null,
   color: null,
   amount: null,
+  url: null,
+  reference: null,
+  category: null,
+  cron: null,
   setData(data) {
     set(data)
   },
@@ -27,7 +36,11 @@ export const useSheetState = create<SheetState>(set => ({
       name: null, 
       color: null, 
       amount: null,
-      id: null
+      id: null,
+      url: null,
+      reference: null,
+      category: null,
+      cron: null
     })
   }
 }))

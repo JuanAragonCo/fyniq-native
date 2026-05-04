@@ -15,8 +15,9 @@ interface LevelBarProps {
   height?: number;
   padding?: number;
   progress: number;
+  level: number
 }
-export function LevelBar({ height = DEFAULT_HEIGHT, padding = DEFAULT_PADDING, progress }: LevelBarProps) {
+export function LevelBar({ height = DEFAULT_HEIGHT, padding = DEFAULT_PADDING, progress, level }: LevelBarProps) {
 
   const [w, setW] = useState(0);
 
@@ -31,12 +32,12 @@ export function LevelBar({ height = DEFAULT_HEIGHT, padding = DEFAULT_PADDING, p
       <View
         style={{ left: padding * 2, width: height - 4 * padding, height: height - 4 * padding, top: padding * 2 }}
         className='bg-[#ffffff60] rounded-full absolute justify-center items-center'>
-        <P style={{color: COLORS2[0]}} className='font-bold'>4</P>
+        <P style={{color: COLORS2[0]}} className='font-bold'>{level}</P>
       </View>
       <View
         style={{ right: padding * 2, width: height - 4 * padding, height: height - 4 * padding, top: padding * 2 }}
         className='rounded-full border border-[#3086FF] absolute justify-center items-center'>
-        <P className='font-bold'>5</P>
+        <P className='font-bold'>{level + 1}</P>
       </View>
     </LinearGradient>
   );

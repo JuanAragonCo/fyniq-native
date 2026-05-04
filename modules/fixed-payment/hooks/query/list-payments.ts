@@ -3,9 +3,9 @@ import { LIST_FIXED_PAYMENTS_QK } from "../../const";
 import { useGlobalState } from "@/modules/common/state";
 import { fixedPaymentRepository } from "../../repository";
 
-export function useListFixedPaymentsQ() {
+export function useListFixedPaymentsQ(householdId: string | null) {
   const hh = useGlobalState(s => s.selectedHousehold);
-  const hhId = hh?.id;
+  const hhId = householdId || hh?.id || null;
 
   const { data, error } = useQuery({
     queryKey: LIST_FIXED_PAYMENTS_QK(hhId!),

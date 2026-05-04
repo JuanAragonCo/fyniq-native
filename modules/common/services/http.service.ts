@@ -3,6 +3,7 @@ import { HttpConfig, IHttpService, IStorage } from "../model";
 import axios, { AxiosInstance, AxiosResponse } from 'axios';
 import { lStorage } from "./storage.service";
 import { t } from "@juanaragon-co/transformer";
+import { logger } from "./logger.service";
 
 function testPrint(o: unknown, key: string) {
   if (o && typeof o === 'object') {
@@ -49,7 +50,10 @@ class HttpService implements IHttpService {
         const refreshToken = await this.lStorage.getItem(REFRESH_TOKEN_KEY)
         if (!refreshToken) throw error;
 
+        logger.debug("regreshTOken")
         const response = await this.axios.post('/auth/refresh', {refreshToken});
+        logger.debug({refreshToken})
+
 
         const tns = t.object({
           token: t.string('token'),
@@ -90,7 +94,7 @@ class HttpService implements IHttpService {
     return result.data;
   };
 
-  post: <R = any, B = any>(url: string, body: B, config?: Partial<HttpConfig<B>>) => Promise<R> = async (url, body, initialConf = {}) => {
+  post: <R = any, B = any>(url: string, body?: B, config?: Partial<HttpConfig<B>>) => Promise<R> = async (url, body, initialConf = {}) => {
 
     const config : HttpConfig = {
       method: 'post',

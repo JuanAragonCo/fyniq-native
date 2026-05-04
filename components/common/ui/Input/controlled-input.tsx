@@ -7,8 +7,9 @@ interface CInputProps<TFieldValues extends FieldValues = FieldValues, TName exte
   control: Control<TFieldValues, any, TTransformedValues>;
   name: TName;
   label?: string;
+  error?: string;
 }
-export function CInput<TFieldValues extends FieldValues = FieldValues, TName extends FieldPath<TFieldValues> = FieldPath<TFieldValues>, TTransformedValues = TFieldValues>({ control, name, label, ...props }: CInputProps<TFieldValues, TName, TTransformedValues>) {
+export function CInput<TFieldValues extends FieldValues = FieldValues, TName extends FieldPath<TFieldValues> = FieldPath<TFieldValues>, TTransformedValues = TFieldValues>({ control, name, label, error, ...props }: CInputProps<TFieldValues, TName, TTransformedValues>) {
   return (
     <Controller
       name={name}
@@ -16,9 +17,12 @@ export function CInput<TFieldValues extends FieldValues = FieldValues, TName ext
       render={({ field: { onChange, value } }) => (
         <View className="flex-col gap-2">
           {!!label && (
-            <Small className="ml-4 text-muted-foreground">{label}</Small>
+            <Small className="ml-4">{label}</Small>
           )}
           <Input value={value} onChangeText={onChange} {...props} />
+          {!!error && (
+            <Small className="text-destructive ml-4">{error}</Small>
+          )}
         </View>
       )}
     />

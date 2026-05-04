@@ -15,22 +15,22 @@ use(
         common: {
           confirm: 'Confirm',
           cancel: 'Cancel',
-          loading:'Loading'
+          loading: 'Loading'
         },
         createHousehold: {
-            createHousehold: 'Create Household',
-            chooseOne: 'Choose how you wish to start',
-            createNew: 'Create',
-            createANewHousehold: 'Lead a brand new household',
-            joinExisting: 'Join',
-            joinExistingHousehold: 'Became a member of a existing household',
-            selectPicture: 'Select a household picture',
-            tellUsAbout: 'Track what you spent together, in one place',
-            uploadAPicture: 'Upload a picture of maximum 100MB',
-            name: 'Name',
-            lattesHousehold: 'Latte\'s household',
-            pleaseSelect: 'Please select which days of the month you need to reset your household',
-            resetDays: 'Reset Days'
+          createHousehold: 'Create Household',
+          chooseOne: 'Choose how you wish to start',
+          createNew: 'Create',
+          createANewHousehold: 'Lead a brand new household',
+          joinExisting: 'Join',
+          joinExistingHousehold: 'Became a member of a existing household',
+          selectPicture: 'Select a household picture',
+          tellUsAbout: 'Track what you spent together, in one place',
+          uploadAPicture: 'Upload a picture of maximum 100MB',
+          name: 'Name',
+          lattesHousehold: 'Latte\'s household',
+          pleaseSelect: 'Please select which days of the month you need to reset your household',
+          resetDays: 'Reset Days'
         },
         dashboard: {
           salute: 'Good morning, {{firstName}}',
@@ -42,7 +42,9 @@ use(
           expiresInDays: 'Expires in {{days}} days',
           expiredDays: 'Expired {{days}} days ago',
           expiresToday: 'Expires today',
-          payment: '{{category}} Payment'
+          payment: '{{category}} Payment',
+          selectHousehold: 'Select Household',
+          noRecentPayments: 'You don\'t have any recent payments'
         },
         login: {
           keepControl: 'Keep control of your household\'s financials',
@@ -81,6 +83,11 @@ use(
             addHousehold: 'Add a new household'
           },
           householdDetail: {
+            selectAtLeastOneDay: 'Select at least one day to continue',
+            selectACategory: 'Select a which category the payment will use by default',
+            url: 'URL',
+            reference: 'Reference',
+            save: 'Save',
             create: 'Create',
             update: 'Update',
             amount: 'Amount',
@@ -108,8 +115,25 @@ use(
             copy: 'Copy',
             deleteHouseholdTitle: 'Delete "{{household}}"?',
             thisWillPermanently: 'This will permanently delete "{{household}}"',
-            owner: 'Owner'
-          }
+            owner: 'Owner',
+            fixedPayments: 'Fixed Payments',
+            selectResetDays: 'Select payment days',
+            selectOnWhichDays: 'Select which days you need to pay this again',
+            leaveHouseholdTitle: 'Leave {{- household}}',
+            leaveHouseholdDescription: 'If you leave this household, you will no longer have access to its records, are you sure to leave it now?',
+            thereWasAnErrorLeaving: 'It was not possible to leave this household? Is this a kidnapping?'
+
+          },
+        },
+        join: {
+          join: 'I want to join {{- household}}',
+          joining: 'Joining...',
+          youWereInvited: 'You\'ve got an invitation to join {{- household}}.',
+          youCanStart: 'You can start managing your financials with your family and friends.',
+          invalidCode: 'Oops, you followed in invalid link!',
+          backToSafety: 'Back to safety!',
+          cancel: 'Cancel, I\'ll do it later',
+          thereWasAnError: 'There was an error while joining the household'
         }
       }
     }

@@ -32,13 +32,17 @@ export const InviteSheet = forwardRef<BottomSheet, InviteSheetProps>(function In
     return member.inviteCode;
   }, [currentHousehold, profile]);
 
+  const inviteUrl = useMemo(() => inviteCode &&  genInviteCode(inviteCode), [inviteCode])
+
+  if (!inviteUrl) return null;
+
   return (
     <BottomSheet index={-1} backdropComponent={SheetBackdrop} backgroundComponent={SheetBackground} ref={ref}>
       <BottomSheetView className="pb-32">
         <SheetHeader onClose={onClose} title={t('invite')} />
         <View className="p-4 gap-4">
           <QRCode
-            value={inviteCode ? genInviteCode(inviteCode) : ''}
+            value={inviteUrl}
             size={size}
             shapeOptions={{
               shape: "rounded",
@@ -60,7 +64,7 @@ export const InviteSheet = forwardRef<BottomSheet, InviteSheetProps>(function In
           >
             <RadialGradient c={{ x: 100, y: 100 }} r={100} colors={["#FF6363", "#733434"]} />
           </QRCode>
-          <Buttons size={size} />
+          <Buttons url={inviteUrl} size={size} />
         </View>
       </BottomSheetView>
     </BottomSheet>

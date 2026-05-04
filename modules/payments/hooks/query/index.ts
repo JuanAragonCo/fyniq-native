@@ -9,7 +9,7 @@ export function useRecentPaymentsQ() {
   const { data, error } = useQuery({
     queryKey: RECENT_PAYMENTS_QK(hhId!),
     queryFn: () => paymentRepository.recentPayments(hhId!),
-    enabled: !!hhId
+    enabled: !!hhId,
   });
 
   if (error) console.error({recentPayments: error})

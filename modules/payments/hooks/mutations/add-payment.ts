@@ -10,6 +10,7 @@ import { RECENT_PAYMENTS_QK } from "../../const/query";
 import dayjs from "dayjs";
 import { ICategory } from "@/modules/categories/models";
 import { LIST_CATEGORY_Q_KEY } from "@/modules/categories/const";
+import { EXP_PROFILE_Q_KEY } from "@/modules/profile/const";
 
 export function useAddPaymentM() {
   const household = useGlobalState(s => s.selectedHousehold);
@@ -18,31 +19,23 @@ export function useAddPaymentM() {
   const { mutateAsync } = useMutation({
     mutationFn: (dto: Omit<IAddPaymentDTO, 'householdId'>) => paymentRepository.addPayment({ ...dto, householdId: hhId! }),
     onMutate({ amount, name, fixedPaymentId, paymentDate, categoryId }) {
-      const newCategory : ICategory = queryClient.getQueryData<ICategory[]>(LIST_CATEGORY_Q_KEY(hhId!))?.find(cat => cat.id === categoryId) || {
+      if (!hhId) return;
+      const newCategory: ICategory = queryClient.getQueryData<ICategory[]>(LIST_CATEGORY_Q_KEY(hhId))?.find(cat => cat.id === categoryId) || {
         id: categoryId,
         name: '',
         color: ''
       }
 
-      const newFixedPayment : IFixedPayment | null = fixedPaymentId ? {
-        id: fixedPaymentId,
-        amount: 0,
-        reference: null,
-        url: null,
-        category: newCategory,
-        name: '',
-        cron: '',
-        lastPaymentDate: null,
-        isPayed: true
-      } : null
+      const fixedPayments = fixedPaymentId ? queryClient.getQueryData<IFixedPayment[]>(LIST_FIXED_PAYMENTS_QK(hhId)) : null;
+      const newFixedPayment = fixedPayments?.find(fp => fp.id === fixedPaymentId);
 
 
-      const newPayment : IPayment = {
+      const newPayment: IPayment = {
         id: 'mock-id',
         name: name || null,
         amount,
         paymentDate: dayjs(paymentDate) || null,
-        fixedPayment: newFixedPayment,
+        fixedPayment: newFixedPayment || null,
         category: newCategory
 
       }
@@ -56,11 +49,9 @@ export function useAddPaymentM() {
         });
       }
 
-      const cFixedPayments: IFixedPayment[] | undefined = queryClient.getQueryData(LIST_FIXED_PAYMENTS_QK(hhId!))
+      if (fixedPayments?.length && fixedPaymentId) {
 
-      if (cFixedPayments?.length && fixedPaymentId) {
-
-        const newFixedPayments = cFixedPayments.map(payment => ({
+        const newFixedPayments = fixedPayments.map(payment => ({
           ...newFixedPayment,
           isPayed: payment.id === fixedPaymentId || payment.isPayed
         }));
@@ -87,6 +78,7 @@ export function useAddPaymentM() {
       queryClient.invalidateQueries({ queryKey: HOUSEHOLD_SUMMARY_Q_KEY(hhId!) })
       queryClient.invalidateQueries({ queryKey: LIST_FIXED_PAYMENTS_QK(hhId!) })
       queryClient.invalidateQueries({ queryKey: RECENT_PAYMENTS_QK(hhId!) })
+      queryClient.invalidateQueries({ queryKey: EXP_PROFILE_Q_KEY })
     }
   });
 

@@ -1,7 +1,7 @@
 import { Button } from "@/components/common/ui/Button";
 import { useForm } from "react-hook-form";
-import { ActivityIndicator, Pressable, View } from "react-native";
-import { SafeAreaView } from "react-native-safe-area-context";
+import { ActivityIndicator, Pressable, ScrollView, View } from "react-native";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { Text } from "@/components/common/ui/Text";
 import { useCreateHouseholdM } from "@/modules/households/hooks/mutations";
 import { useRouter } from "expo-router";
@@ -15,6 +15,7 @@ import { ExtraLarge, P } from "@/components/common/ui/Typography";
 import { useTranslation } from "react-i18next";
 import { CInput } from "@/components/common/ui/Input";
 import { DaySelector } from "@/components/common/day-selector";
+import { KeyboardView } from "@/modules/common/hooks/use-keyboard/view";
 
 interface HouseholdForm {
   name: string;
@@ -87,6 +88,7 @@ export function CreateHousehold() {
 
   const [imageUri, setImageUri] = useState<string | null>(null);
   const { t } = useTranslation('common', { keyPrefix: 'createHousehold' });
+  const inset = useSafeAreaInsets();
 
   const handleImage = () => {
     ImagePicker.launchImageLibraryAsync().then(img => {
@@ -96,7 +98,7 @@ export function CreateHousehold() {
   }
 
   return (
-    <SafeAreaView className="flex-1 items-stretch p-4 flex-col gap-4 bg-background">
+    <ScrollView style={{paddingTop: inset.top + 14, paddingBottom: inset.bottom + 14}} className="bg-background p-4">
       <ExtraLarge className="text-center">{t('createHousehold')}</ExtraLarge>
       <P>{t('tellUsAbout')}</P>
       <View className="pt-4">
@@ -116,6 +118,7 @@ export function CreateHousehold() {
         </View>
         <Form />
       </View>
-    </SafeAreaView>
+      <KeyboardView />
+    </ScrollView>
   );
 }

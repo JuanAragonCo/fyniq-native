@@ -7,16 +7,18 @@ import { formatPrice } from "@/modules/common/utils/format";
 import { useListExpendingLimitQ } from "@/modules/expending-limit/hooks/query/list-expending-limit";
 import { IHouseholdSummary } from "@/modules/households/models/household-summary.model";
 import AntIcon from "@expo/vector-icons/AntDesign";
+import Entypo from "@expo/vector-icons/Entypo";
 import { useEffect, useMemo } from "react";
-import { View } from "react-native";
+import { Pressable, View } from "react-native";
 import { useSharedValue, withTiming } from "react-native-reanimated";
 
 interface SummaryCardProps {
   summary: IHouseholdSummary;
   includeFixed: boolean;
+  onHHChange: () => void;
 }
 
-export function SummaryCard({ summary, includeFixed }: SummaryCardProps) {
+export function SummaryCard({ summary, includeFixed, onHHChange }: SummaryCardProps) {
   const household = useGlobalState(s => s.selectedHousehold);
   const value = useSharedValue(0);
   const { expendingLimits } = useListExpendingLimitQ(null);
@@ -32,7 +34,12 @@ export function SummaryCard({ summary, includeFixed }: SummaryCardProps) {
 
   return (
     <Card className="flex-col gap-4">
-      <Small>{household?.name}</Small>
+      <Pressable onPress={onHHChange}>
+        <View className="flex-row items-center gap-1">
+          <P>{household?.name}</P>
+          <Entypo name="chevron-down" color="white" size={16} />
+        </View>
+      </Pressable>
       <ExtraLarge className="text-success">{formatPrice(spent)}</ExtraLarge>
       <StepBar 
         value={value} 

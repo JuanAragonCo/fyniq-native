@@ -5,6 +5,7 @@ import { lStorage } from "@/modules/common/services/storage.service";
 import { IProfile, IProfileRepository } from "@/modules/profile/models";
 import { profileRepository } from "@/modules/profile/repositories/profile.repository";
 import { REFRESH_TOKEN_KEY, TOKEN_KEY } from "@/modules/common/consts";
+import { logger } from "@/modules/common/services/logger.service";
 
 export class AuthService {
 
@@ -30,7 +31,8 @@ export class AuthService {
     try {
       const user = await this.profileRepository.getUser();
       return user;
-    } catch {
+    } catch(err) {
+      logger.error({authError: err})
       return null;
     }
   }

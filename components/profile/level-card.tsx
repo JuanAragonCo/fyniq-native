@@ -5,10 +5,14 @@ import { useTranslation } from "react-i18next";
 import { Button } from "../common/ui/Button";
 import { Text } from "../common/ui/Text";
 import { LevelBar } from "../common/level-bar/level-bar";
+import { useExpProfileQ } from "@/modules/profile/hooks/query/experience-profile";
 
 export function LevelCard() {
 
   const { t } = useTranslation('common', { keyPrefix: 'profile' });
+  const {profileExp} = useExpProfileQ();
+
+  if (!profileExp) return null;
 
 
   return (
@@ -16,10 +20,10 @@ export function LevelCard() {
       <H3 className="px-4">{t('yourFyniqLevel')}</H3>
       <WhiteCard>
         <View className="flex-row items-center justify-between">
-          <H4 className="flex-1">Nivel 4 — Gestor en crecimiento</H4>
-          <Small>1,420/2,000 XP</Small>
+          <H4 className="flex-1">Nivel {profileExp.level}</H4>
+          <Small>{profileExp.experience}/{profileExp.experienceToNextLevel} XP</Small>
         </View>
-        <LevelBar progress={0.6} />
+        <LevelBar level={profileExp.level} progress={profileExp.progress} />
         <View className="flex-row items-center ">
           <Small className="flex-1">{t('youAreClose')}</Small>
           <Button variant="link" size="sm" className="px-0">

@@ -3,6 +3,7 @@ import { IFixedPayment } from "../models";
 import { httpService } from "@/modules/common/services/http.service";
 import { t } from "@juanaragon-co/transformer";
 import { fixedPaymentCardTns } from "../tns";
+import { CreateFPaymentDTO, DeleteFPaymentDTO, UpdateFPaymentDTO } from "../models/fixed-payment.dto";
 
 class FixedPaymentRepository {
   constructor(
@@ -16,6 +17,18 @@ class FixedPaymentRepository {
 
     return tns.transform(res);
 
+  }
+
+  create: (dto: CreateFPaymentDTO) => Promise<void> = async (dto) => {
+    await this.http.post('/fixed-payment', dto)
+  }
+
+  update: (dto: UpdateFPaymentDTO) => Promise<void> = async (dto) => {
+    await this.http.patch(`/fixed-payment/${dto.id}`, dto);
+  }
+
+  remove: (dto: DeleteFPaymentDTO) => Promise<void> = async (dto) => {
+    await this.http.delete(`/fixed-payment/${dto.id}`)
   }
 }
 

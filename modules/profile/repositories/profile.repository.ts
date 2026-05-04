@@ -1,8 +1,8 @@
 import { IHttpService } from "@/modules/common/model";
-import { IProfile, IProfileRepository } from "../models";
+import { IExperienceProfile, IProfile, IProfileRepository } from "../models";
 import { httpService } from "@/modules/common/services/http.service";
 import { t } from '@juanaragon-co/transformer';
-import { profileTns } from "../tns";
+import { experienceProfileTns, profileTns } from "../tns";
 
 class ProfileRepository implements IProfileRepository {
 
@@ -12,7 +12,12 @@ class ProfileRepository implements IProfileRepository {
     const response = await this.httpService.get('/users/me')
     const tns = t.object(profileTns)
     return tns.transform(response);
+  }
 
+  getProfile: () => Promise<IExperienceProfile> = async () => {
+    const response = await this.httpService.get('/profile');
+    const tns = t.object(experienceProfileTns);
+    return tns.transform(response)
   }
 
 }

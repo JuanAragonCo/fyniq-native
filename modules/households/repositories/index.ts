@@ -1,15 +1,20 @@
 import { IHttpService } from "@/modules/common/model";
-import { IHousehold } from "../models";
+import { IHousehold, IShortHousehold } from "../models";
 import { t } from "@juanaragon-co/transformer";
 import { httpService } from "@/modules/common/services/http.service";
 import { IHouseholdSummary } from "../models/household-summary.model";
 import { paymentTns } from "@/modules/payments/tns";
-import { householdTns } from "../tns";
-import { CreateHouseholdDTO, DeleteHouseholdDTO, ModifyHouseholdDTO } from "../models/household.dto";
+import { householdTns, shortHouseholdTns } from "../tns";
+import { CreateHouseholdDTO, DeleteHouseholdDTO, HouseholdByCodeDTO, JoinHouseholdDTO, LeaveHouseholdDTO, ModifyHouseholdDTO } from "../models/household.dto";
 
 class HouseholdRepository {
 
   constructor(private readonly httpService: IHttpService) { }
+
+  leave: (dto: LeaveHouseholdDTO) => Promise<void> = async ({id}) => {
+    await this.httpService.post(`/households/leave/${id}`)
+
+  }
 
   list: () => Promise<IHousehold[]> = async () => {
     const response = await this.httpService.get('/households');
@@ -50,6 +55,18 @@ class HouseholdRepository {
 
   delete: (dto: DeleteHouseholdDTO) => Promise<void> = async ({id}) => {
     await this.httpService.delete(`/households/${id}`);
+  }
+
+  detailByCode: (dto: HouseholdByCodeDTO) => Promise<IShortHousehold> = async ({code}) => {
+    const response = await this.httpService.get(`/households/by-code/${code}`);
+
+    const tns = t.object(shortHouseholdTns);
+
+    return tns.transform(response);
+  }
+
+  join: (dto: JoinHouseholdDTO) => Promise<void> = async ({code}) => {
+    await this.httpService.post(`/households/join/${code}`)
   }
 
 }

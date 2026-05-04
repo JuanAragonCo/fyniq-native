@@ -23,6 +23,7 @@ import { IFixedPayment } from "@/modules/fixed-payment/models";
 import { useAddPaymentState } from "./add-payment-sheet/state";
 import Animated, { useAnimatedScrollHandler, useSharedValue } from "react-native-reanimated";
 import { formatPrice } from "@/modules/common/utils/format";
+import { HouseholdSelect } from "./household-select/household-select";
 
 export function HomePage() {
   const { t } = useTranslation();
@@ -30,15 +31,16 @@ export function HomePage() {
   const { profile } = useProfileQ();
   const { households } = useHouseholdsQ();
   const router = useRouter();
-  const { setHousehold } = useGlobalState()
+  const { setHousehold, selectedHousehold } = useGlobalState()
   const { summary } = useHouseholdSummaryQ();
   const addPaymentRef = useRef<BottomSheet>(null);
+  const hhSelectRef = useRef<BottomSheet>(null);
   const bigInputRef = useRef<BigInputFns>(null);
   const { showKeyboard } = useKeyboard();
   const [includeFixed, setIncludeFixed] = useState(true);
   const setNewPayment = useAddPaymentState(s => s.setPayment);
   const scrollProgress = useSharedValue(0);
-  
+
   const scrollHandler = useAnimatedScrollHandler((event) => {
     scrollProgress.value = event.contentOffset.y
   })
@@ -53,8 +55,12 @@ export function HomePage() {
 
   useEffect(() => {
     if (!households?.length) return;
+    
+    const foundHousehold = selectedHousehold ? households.find(hh => hh.id === selectedHousehold.id) : null
+    if (foundHousehold) return;
+  
     setHousehold(households[0]);
-  }, [households, setHousehold]);
+  }, [households, setHousehold, selectedHousehold]);
 
   useEffect(() => {
     if (Array.isArray(households) && households.length === 0) {
@@ -75,13 +81,13 @@ export function HomePage() {
         <Header progress={scrollProgress} paddingTop={insets.top} />
         <View className="p-4 gap-4">
           <H3>{t('dashboard.salute', { firstName: profile.firstName })}</H3>
-          <SummaryCard includeFixed={includeFixed} summary={summary} />
+          <SummaryCard onHHChange={() => hhSelectRef.current?.expand()} includeFixed={includeFixed} summary={summary} />
           {lastPayment && (
             <View className="flex flex-row items-center gap-2">
               <FAIcon name="clock-rotate-left" color="white" size={12} />
               <View className="flex-row items-center">
                 <Small className="font-bold">{t('dashboard.lastPayment')}: </Small>
-                <Small>{lastPayment.name ? lastPayment.name : t('dashboard.payment', {category: lastPayment.category.name})} - {formatPrice(lastPayment.amount)}</Small>
+                <Small>{lastPayment.name ? lastPayment.name : t('dashboard.payment', { category: lastPayment.category.name })} - {formatPrice(lastPayment.amount)}</Small>
               </View>
             </View>
           )}
@@ -92,12 +98,13 @@ export function HomePage() {
         </View>
         <FixedPaymentCarousel onAddPayment={handleAddPayment} />
         <RecentPayments includeFixed={includeFixed} />
-        <View style={{height: insets.bottom + 100, width: '100%'}}/>
+        <View style={{ height: insets.bottom + 100, width: '100%' }} />
       </Animated.ScrollView>
       <Pressable onPress={() => handleAddPayment(null)} className="w-16 h-16 rounded-full bg-accent absolute bottom-40 right-2 justify-center items-center">
         <EntypoIcon color="#ffffff" size={28} name="plus" />
       </Pressable>
       <AddPaymentSheet inputRef={bigInputRef} onClose={() => addPaymentRef.current?.close()} ref={addPaymentRef} />
+      <HouseholdSelect ref={hhSelectRef} onClose={() => hhSelectRef.current?.close()} />
     </View>
   );
 

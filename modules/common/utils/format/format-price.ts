@@ -19,3 +19,17 @@ export function formatPrice(value: number) {
 
   return "$" + parts.join('.');
 }
+
+export const PRICE_REGEX = /^\$[\d\.]+$/
+
+export class InvalidPriceError extends Error {
+  constructor() {
+    super('Invalid price error')
+  }
+}
+
+export function numberFromPrice(value: string) {
+  if (!PRICE_REGEX.test(value)) throw new InvalidPriceError();
+  const onlyNumbers = value.replace(/\D/g, '')
+  return Number(onlyNumbers)
+}
