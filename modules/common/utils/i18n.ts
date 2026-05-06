@@ -134,6 +134,11 @@ use(
           backToSafety: 'Back to safety!',
           cancel: 'Cancel, I\'ll do it later',
           thereWasAnError: 'There was an error while joining the household'
+        },
+        levelDescription: {
+          experience: 'Experience',
+          youGainExperience: 'Every action you take--registering payments, adding frinds--earns you Experience Points (XP). As you collect XP, you\'ll progress towards the next level.',
+          accept: 'Accept'
         }
       }
     }

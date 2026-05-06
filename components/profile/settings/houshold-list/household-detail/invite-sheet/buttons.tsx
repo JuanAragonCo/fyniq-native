@@ -6,6 +6,7 @@ import { Large } from '@/components/common/ui/Typography';
 import { useTranslation } from 'react-i18next';
 import { twMerge } from 'tailwind-merge';
 import Clipboard from '@react-native-clipboard/clipboard';
+import Share from 'react-native-share';
 
 interface ButtonProps {
   icon: React.FunctionComponent;
@@ -40,11 +41,15 @@ export function Buttons({ size, url }: ButtonsProps) {
     Alert.alert("Link copied to clipboard!")
   }
 
+  const handleShare = () => {
+    Share.open({url})
+  }
+
 
   return (
     <View style={{ width: size }} className="mx-auto flex flex-row gap-4 justify-center">
       <Button onPress={handleCopyLink} icon={() => <OctIcons color="white" size={26} name="link" />} label={t('copy')} />
-      <Button icon={() => <FeatherIcon name="share" color="white" size={26} />} label={t('share')} />
+      <Button onPress={handleShare} icon={() => <FeatherIcon name="share" color="white" size={26} />} label={t('share')} />
     </View>
   );
 }

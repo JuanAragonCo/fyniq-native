@@ -7,7 +7,10 @@ import { Text } from "../common/ui/Text";
 import { LevelBar } from "../common/level-bar/level-bar";
 import { useExpProfileQ } from "@/modules/profile/hooks/query/experience-profile";
 
-export function LevelCard() {
+interface LevelCardProps{
+  showDetails: () => void;
+}
+export function LevelCard({showDetails}: LevelCardProps) {
 
   const { t } = useTranslation('common', { keyPrefix: 'profile' });
   const {profileExp} = useExpProfileQ();
@@ -26,7 +29,7 @@ export function LevelCard() {
         <LevelBar level={profileExp.level} progress={profileExp.progress} />
         <View className="flex-row items-center ">
           <Small className="flex-1">{t('youAreClose')}</Small>
-          <Button variant="link" size="sm" className="px-0">
+          <Button onPress={showDetails} variant="link" size="sm" className="px-0">
             <Text className="underline">{t('seeDetails')}</Text>
           </Button>
         </View>
