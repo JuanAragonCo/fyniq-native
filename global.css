@@ -5,7 +5,7 @@
 @layer base {
     :root {
         --white-card: #ffffff1c;
-        --background: 266 23% 6%;
+        --background: 252 46% 15%;
         --foreground: 0 0% 98%;
         --card: 342 3.7% 10%;
         --card-foreground: 0 0% 98%;
@@ -17,7 +17,7 @@
         --secondary-foreground: 0 0% 98%;
         --muted: 240 3.7% 15.9%;
         --muted-foreground: 240 5% 64.9%;
-        --accent: 253 81% 69%;
+        --accent: 225 81% 63%;
         --accent-foreground: 0 0% 98%;
         --destructive: 0 72% 51%;
         --destructive-foreground: 0 0% 98%;
@@ -30,7 +30,7 @@
 
     .dark:root {
         --white-card: #ffffff1c;
-        --background: 266 23% 6%;
+        --background: 252 46% 15%;
         --foreground: 0 0% 98%;
         --card: 342 3.7% 15.9%;
         --card-foreground: 0 0% 98%;
@@ -42,7 +42,7 @@
         --secondary-foreground: 0 0% 98%;
         --muted: 240 3.7% 15.9%;
         --muted-foreground: 240 5% 64.9%;
-        --accent: 253 81% 69%;
+        --accent: 225 81% 63%;
         --accent-foreground: 0 0% 98%;
         --destructive: 0 72% 51%;
         --destructive-foreground: 0 0% 98%;

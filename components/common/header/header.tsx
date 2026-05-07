@@ -1,6 +1,5 @@
 import Animated, { Extrapolation, interpolate, interpolateColor, SharedValue, useAnimatedStyle } from "react-native-reanimated";
 import { Logo } from "../logo";
-import { View } from 'react-native';
 
 const HEADER_SIZE = 64;
 
@@ -12,9 +11,9 @@ interface HeaderProps {
 export function Header({ paddingTop, progress, subComponent: SubComponent }: HeaderProps) {
 
   const containerStyle = useAnimatedStyle(() => ({
-    backgroundColor: interpolateColor(progress.value, [0, paddingTop + HEADER_SIZE], ['#25143f00', '#25143fef']),
+    backgroundColor: interpolateColor(progress.value, [0, paddingTop + HEADER_SIZE], ['#00000000', '#06001aef']),
     borderBottomWidth: 1,
-    borderBottomColor: interpolateColor(progress.value, [0, paddingTop + HEADER_SIZE], ['#0f071c00', '#0f071cff'])
+    borderBottomColor: interpolateColor(progress.value, [0, paddingTop + HEADER_SIZE], ['#00000000', '#06001aef'])
   }))
 
   const style = useAnimatedStyle(() => ({

@@ -2,7 +2,7 @@ import { Pressable, View } from "react-native";
 import { DetailedMenuItem } from "./types";
 import { Large, P } from "../../ui/Typography";
 import Entypo from "@expo/vector-icons/Entypo";
-import { ACCENT_COLOR } from "@/modules/common/consts/colors";
+import { ACCENT_LIGHT_COLOR } from "@/modules/common/consts/colors";
 import { twMerge } from "tailwind-merge";
 
 interface DetailedItemProps {
@@ -21,7 +21,7 @@ export function DetailedItem({ item: { icon: Icon, label, description1, descript
             <P className="text-[#cecece]">{description1}</P>
             <P className="text-[#cecece]">{description2}</P>
           </View>
-          <Entypo color={ACCENT_COLOR} name="chevron-right" size={18} />
+          <Entypo color={ACCENT_LIGHT_COLOR} name="chevron-right" size={18} />
         </View>
       )}
     </Pressable>

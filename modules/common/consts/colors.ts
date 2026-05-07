@@ -1,1 +1,1 @@
-export const ACCENT_COLOR = "#8c70f0";
+export const ACCENT_LIGHT_COLOR = "#547aed";

@@ -16,7 +16,7 @@ export function BaseItem({ item: { onPress, label, icon: Icon } }: BaseItemProps
             <Icon />
           }
           <H4 className={twMerge("flex-1", Icon && "px-5")}>{label}</H4>
-          <Entypo size={18} color="#8B6FF0" name="chevron-right" />
+          <Entypo size={18} color="#547aed" name="chevron-right" />
         </View>
       )}
     </Pressable>

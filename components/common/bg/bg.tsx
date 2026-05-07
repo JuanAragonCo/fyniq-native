@@ -1,5 +1,4 @@
-import { ImageBackground } from 'react-native';
-import PurpleBackground from '../../../assets/images/purple_bg.png';
+import { View } from 'react-native';
 import { twMerge } from 'tailwind-merge';
 
 interface BgProps {
@@ -13,8 +12,8 @@ interface BgProps {
  */
 export function Bg({children, className}: BgProps) {
   return (
-    <ImageBackground resizeMode='cover' source={PurpleBackground} className={twMerge(className, 'flex-1')}>
+    <View style={{backgroundColor: '#09021f'}} className={twMerge(['flex-1', className])}>
       {children}
-    </ImageBackground>
+    </View>
   );
 }
