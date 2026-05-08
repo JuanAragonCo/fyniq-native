@@ -21,10 +21,12 @@ export function LevelBar({ height = DEFAULT_HEIGHT, padding = DEFAULT_PADDING, p
 
   const [w, setW] = useState(0);
 
+  const barWidth = Math.max(w * progress, 28);
+
   return (
     <LinearGradient onLayout={e => setW(e.nativeEvent.layout.width)} style={{ borderRadius: height / 2, height, padding, width }} start={[0, 0.5]} end={[1, 0.5]} colors={COLORS}>
       <LinearGradient
-        style={{ width: w * progress, height: height - 2 * padding, borderRadius: (height - 2 * padding) / 2 }}
+        style={{ width: barWidth, height: height - 2 * padding, borderRadius: (height - 2 * padding) / 2 }}
         colors={COLORS2}
         start={[0, 0.5]}
         end={[1, 0.5]}

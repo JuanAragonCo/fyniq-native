@@ -83,6 +83,7 @@ use(
             addHousehold: 'Add a new household'
           },
           householdDetail: {
+            youCannotLeave: 'You cannot leave a household you own',
             selectAtLeastOneDay: 'Select at least one day to continue',
             selectACategory: 'Select a which category the payment will use by default',
             url: 'URL',
@@ -137,8 +138,12 @@ use(
         },
         levelDescription: {
           experience: 'Experience',
-          youGainExperience: 'Every action you take--registering payments, adding frinds--earns you Experience Points (XP). As you collect XP, you\'ll progress towards the next level.',
+          youGainExperience: 'Every action you take--registering payments, adding friends--earns you Experience Points (XP). As you collect XP, you\'ll progress towards the next level.',
           accept: 'Accept'
+        },
+        editProfile: {
+          profile: 'Profile',
+          save: 'Save'
         }
       }
     }

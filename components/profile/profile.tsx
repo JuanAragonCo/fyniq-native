@@ -15,12 +15,14 @@ import { useRouter } from "expo-router";
 import { LevelDescription } from "./level-description";
 import { useRef } from "react";
 import BottomSheet from "@gorhom/bottom-sheet";
+import { EditProfileSheet } from "./edit-profile-sheet";
 
 export function Profile() {
   const { t } = useTranslation('common', { keyPrefix: 'profile' })
   const insets = useSafeAreaInsets();
   const scrollProgress = useSharedValue(0);
   const levelRef = useRef<BottomSheet>(null);
+  const editProfileRef = useRef<BottomSheet>(null);
 
   const client = useQueryClient();
   const router = useRouter();
@@ -41,10 +43,9 @@ export function Profile() {
 
   return (
     <>
-
       <Animated.ScrollView onScroll={handleScroll} contentContainerClassName="gap-4" stickyHeaderIndices={[0]}>
         <Header progress={scrollProgress} paddingTop={insets.top} />
-        <ProfilePicture />
+        <ProfilePicture onEdit={() => editProfileRef.current?.expand()} />
         <LevelCard showDetails={() => levelRef.current?.expand()} />
         <Settings />
         <View className="px-4">
@@ -56,6 +57,7 @@ export function Profile() {
         <View className="w-full h-[150]" />
       </Animated.ScrollView>
       <LevelDescription onClose={() => levelRef.current?.close()} ref={levelRef} />
+      <EditProfileSheet ref={editProfileRef} onClose={() => editProfileRef.current?.close()} />
     </>
   )
 }

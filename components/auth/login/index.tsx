@@ -12,6 +12,7 @@ import { useReanimatedKeyboardAnimation } from 'react-native-keyboard-controller
 import { CInput } from "@/components/common/ui/Input";
 import { useTranslation } from "react-i18next";
 import { TFunction } from "i18next";
+import { Card } from "@/components/common/card";
 
 interface LoginForm {
   email: string;
@@ -77,13 +78,13 @@ export function LoginPage() {
 
   return (
     <View onLayout={e => setCHeight(e.nativeEvent.layout.height)} className="flex-1">
-      <View className="flex-col justify-end flex-1">
-        <View>
-          <View className="flex-col gap-2">
-            <H1 className="text-center">Finiq</H1>
-            <P className="text-center">{t('keepControl')}</P>
-          </View>
-          <View className="flex-col gap-4 my-8 px-4">
+      <View className="flex-col justify-end flex-1 p-4 gap-4">
+        <View className="flex-col gap-2">
+          <H1 className="text-center">Fyniq</H1>
+          <P className="text-center">{t('keepControl')}</P>
+        </View>
+        <Card>
+          <View className="flex-col gap-4 py-4 px-4">
             <CInput
               label={t('email')}
               name="email"
@@ -98,13 +99,16 @@ export function LoginPage() {
               placeholder={t('password')}
               secureTextEntry
             />
-            <Button disabled={isPending} onPress={handleSubmit(handleLogin)}>
-              <Text>{isPending ? t('loading') : t('logIn')}</Text>
-            </Button>
             {!!(error || formError) && (
               <P className="text-red-600 text-center">{formError || error}</P>
             )}
           </View>
+        </Card>
+        <View className="top-8 gap-3">
+          <Button disabled={isPending} onPress={handleSubmit(handleLogin)}>
+            <Text>{isPending ? t('loading') : t('logIn')}</Text>
+          </Button>
+          <P className="text-center">or <Text>Request Access</Text></P>
         </View>
       </View>
       <Animated.View style={phStyles} />

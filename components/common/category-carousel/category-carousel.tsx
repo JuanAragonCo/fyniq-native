@@ -15,6 +15,7 @@ export function CategoryCarousel({ categories, onPress }: CategoryCarouselProps)
       style={{width: '100%'}}
       width={CATEGORY_WIDTH}
       height={47}
+      windowSize={-1}
       data={categories}
       renderItem={({ item }) => (
         <View className="pr-2" style={{width: CATEGORY_WIDTH}}>

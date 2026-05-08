@@ -1,4 +1,3 @@
-import { useProfileQ } from "@/modules/profile/hooks/query";
 import { H3, H4, Small } from "../common/ui/Typography";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useHouseholdsQ } from "@/modules/households/hooks/queries";
@@ -24,11 +23,12 @@ import { useAddPaymentState } from "./add-payment-sheet/state";
 import Animated, { useAnimatedScrollHandler, useSharedValue } from "react-native-reanimated";
 import { formatPrice } from "@/modules/common/utils/format";
 import { HouseholdSelect } from "./household-select/household-select";
+import { useExpProfileQ } from "@/modules/profile/hooks/query/experience-profile";
 
 export function HomePage() {
   const { t } = useTranslation();
   const insets = useSafeAreaInsets();
-  const { profile } = useProfileQ();
+  const { profileExp:profile } = useExpProfileQ();
   const { households } = useHouseholdsQ();
   const router = useRouter();
   const { setHousehold, selectedHousehold } = useGlobalState()
@@ -80,7 +80,7 @@ export function HomePage() {
       <Animated.ScrollView onScroll={scrollHandler} stickyHeaderIndices={[0]}>
         <Header progress={scrollProgress} paddingTop={insets.top} />
         <View className="p-4 gap-4">
-          <H3>{t('dashboard.salute', { firstName: profile.firstName })}</H3>
+          <H3>{t('dashboard.salute', { firstName: profile.user.firstName })}</H3>
           <SummaryCard onHHChange={() => hhSelectRef.current?.expand()} includeFixed={includeFixed} summary={summary} />
           {lastPayment && (
             <View className="flex flex-row items-center gap-2">

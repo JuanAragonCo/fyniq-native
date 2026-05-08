@@ -26,6 +26,7 @@ import { useListFixedPaymentsQ } from "@/modules/fixed-payment/hooks/query/list-
 import { AddFixedPayment } from "./add-fixed-payment/add-fixed-payment";
 import { useLeaveHouseholdM } from "@/modules/households/hooks/mutations/leave";
 import _ from "lodash";
+import { useExpProfileQ } from "@/modules/profile/hooks/query/experience-profile";
 
 export function HouseholdDetail() {
   const { id } = useLocalSearchParams<{ id: string }>()
@@ -51,8 +52,16 @@ export function HouseholdDetail() {
   const { deleteHousehold, isDeleting } = useHouseholdDeleteM();
   const { fixedPayments } = useListFixedPaymentsQ(id);
   const { leaveHousehold, isLeaving } = useLeaveHouseholdM();
+  const { profileExp } = useExpProfileQ();
+
+  const member = useMemo(() => {
+    if (!household || !profileExp) return null;
+
+    return household.members.find(member => member.profile.id === profileExp.user.id) || null
+  }, [profileExp, household])
 
   const handleDelete = () => {
+
 
     deleteHousehold({ id }).then(() => {
       router.dismissTo('/auth/home/profile/profile-home')
@@ -61,6 +70,7 @@ export function HouseholdDetail() {
   }
 
   const handleLeave = () => {
+
     leaveHousehold({ id }).then(() => {
       router.dismissTo('/auth/home/dashboard')
     }).catch(err => {
@@ -75,168 +85,175 @@ export function HouseholdDetail() {
   }
 
   const openSheet = useCallback((modal: RefObject<BottomSheet | null>, data?: SetSheetData) => {
-      if (data) {
-        setData(data)
-      } else {
-        clear();
-      }
+    if (data) {
+      setData(data)
+    } else {
+      clear();
+    }
 
-      modal.current?.expand();
-    }, [clear, setData]);
+    modal.current?.expand();
+  }, [clear, setData]);
 
-    const fixedPaymentsItems: MenuItem[] = useMemo(() => {
-      if (!fixedPayments) return [];
-      const items = fixedPayments.map(payment => ({
-        label: payment.name,
-        onPress: () => openSheet(fixedPaymentRef, payment)
-      }));
+  const fixedPaymentsItems: MenuItem[] = useMemo(() => {
+    if (!fixedPayments) return [];
+    const items = fixedPayments.map(payment => ({
+      label: payment.name,
+      onPress: () => openSheet(fixedPaymentRef, payment)
+    }));
 
-      return [
-        ...items,
-        {
-          button: true,
-          label: t('add'),
-          icon: ({ color }: { color?: string }) => <MaterialCommunityIcons color={color} name="plus-circle-outline" size={22} />,
-          onPress: () => openSheet(fixedPaymentRef)
-        }
-      ]
-
-    }, [fixedPayments, t, openSheet])
-
-
-    const categoryItems: MenuItem[] = useMemo(() => {
-      if (!categories) return [];
-
-      return [...doubleList(categories).map(([cat1, cat2]) => ({
-        label: cat1.name,
-        color: cat1.color,
-        label2: cat2?.name || '--',
-        color2: cat2?.color || '#fff',
-        onPress: () => openSheet(addCategoryRef, cat1),
-        onPress2: () => cat2 && openSheet(addCategoryRef, cat2),
-      })),
+    return [
+      ...items,
       {
-        label: t('createCategory'),
+        button: true,
+        label: t('add'),
+        icon: ({ color }: { color?: string }) => <MaterialCommunityIcons color={color} name="plus-circle-outline" size={22} />,
+        onPress: () => openSheet(fixedPaymentRef)
+      }
+    ]
+
+  }, [fixedPayments, t, openSheet])
+
+
+  const categoryItems: MenuItem[] = useMemo(() => {
+    if (!categories) return [];
+
+    return [...doubleList(categories).map(([cat1, cat2]) => ({
+      label: cat1.name,
+      color: cat1.color,
+      label2: cat2?.name || '--',
+      color2: cat2?.color || '#fff',
+      onPress: () => openSheet(addCategoryRef, cat1),
+      onPress2: () => cat2 && openSheet(addCategoryRef, cat2),
+    })),
+    {
+      label: t('createCategory'),
+      icon: ({ color }: { color?: string }) => <MaterialCommunityIcons color={color} name="plus-circle-outline" size={22} />,
+      button: true,
+      onPress: () => openSheet(addCategoryRef)
+    }];
+
+  }, [categories, t, openSheet]);
+
+  const memberItems: MenuItem[] = useMemo(() => {
+    if (!household) return [];
+    return [...household.members.map(member => ({
+      label: member.profile.firstName,
+      display: member.isOwner ? t('owner') : t('member')
+    })), {
+      label: t('inviteMember'),
+      icon: ({ color }: { color?: string }) => <MaterialCommunityIcons color={color} name="plus-circle-outline" size={22} />,
+      button: true,
+      onPress: () => openSheet(inviteRef)
+    }]
+
+  }, [household, t, openSheet])
+
+  const limitsItems: MenuItem[] = useMemo(() => {
+
+    const limits = expendingLimits?.map(limit => ({
+      label: limit.name || '--',
+      display: formatPrice(limit.amount),
+      onPress: () => openSheet(addLimitRef, limit)
+    })) || [];
+
+    return [
+      ...limits,
+      {
+        label: t('add'),
         icon: ({ color }: { color?: string }) => <MaterialCommunityIcons color={color} name="plus-circle-outline" size={22} />,
         button: true,
-        onPress: () => openSheet(addCategoryRef)
-      }];
-
-    }, [categories, t, openSheet]);
-
-    const memberItems: MenuItem[] = useMemo(() => {
-      if (!household) return [];
-      return [...household.members.map(member => ({
-        label: member.profile.firstName,
-        display: member.isOwner ? t('owner') : t('member')
-      })), {
-        label: t('inviteMember'),
-        icon: ({ color }: { color?: string }) => <MaterialCommunityIcons color={color} name="plus-circle-outline" size={22} />,
-        button: true,
-        onPress: () => openSheet(inviteRef)
-      }]
-
-    }, [household, t, openSheet])
-
-    const limitsItems: MenuItem[] = useMemo(() => {
-
-      const limits = expendingLimits?.map(limit => ({
-        label: limit.name || '--',
-        display: formatPrice(limit.amount),
-        onPress: () => openSheet(addLimitRef, limit)
-      })) || [];
-
-      return [
-        ...limits,
-        {
-          label: t('add'),
-          icon: ({ color }: { color?: string }) => <MaterialCommunityIcons color={color} name="plus-circle-outline" size={22} />,
-          button: true,
-          onPress: () => openSheet(addLimitRef)
-        }
-      ]
+        onPress: () => openSheet(addLimitRef)
+      }
+    ]
 
 
 
-    }, [expendingLimits, t, openSheet]);
+  }, [expendingLimits, t, openSheet]);
 
-    if (!household) return null;
+  if (!household) return null;
 
-    return (
-      <View className="flex-1">
-        <BackLayout title={household.name}>
-          <View className="py-4">
-            <View className="flex-col gap-4">
-              <Section
-                title={t('detail')}
-                items={[{
-                  label: t('generalBalance'),
-                  display: summary ? formatPrice(summary.totalSpent).toString() : '--'
-                }]}
-              />
-              <Section
-                title={t('limits')}
-                items={limitsItems}
-              />
-              <Section
-                title={t('categories')}
-                items={categoryItems}
-              />
-              <Section
-                title={t('members')}
-                items={memberItems}
-              />
-              <Section
-                title={t('fixedPayments')}
-                items={fixedPaymentsItems}
-              />
-              <Section
-                title={t('settings')}
-                items={[
-                  {
-                    label: t('rename'),
-                    onPress: () => openSheet(renameRef, { name: household.name, id: household.id })
-                  }
-                ]}
-              />
-            </View>
-            <View className="p-4 mt-8 gap-3">
-              <Button onPress={() => leaveConfirmRef.current?.expand()} variant="destructive-fill">
-                <Text>{t('leaveHousehold')}</Text>
-              </Button>
-              <Button onPress={() => deleteRef.current?.expand()} variant="destructive">
-                <Text>{t('deleteHousehold')}</Text>
-              </Button>
-              <Button onPress={() => router.back()} variant="secondary">
-                <Text>{t('cancel')}</Text>
-              </Button>
-            </View>
-            <View className="min-h-[100px]" />
+  return (
+    <View className="flex-1">
+      <BackLayout title={household.name}>
+        <View className="py-4">
+          <View className="flex-col gap-4">
+            <Section
+              title={t('detail')}
+              items={[{
+                label: t('generalBalance'),
+                display: summary ? formatPrice(summary.totalSpent).toString() : '--'
+              }]}
+            />
+            <Section
+              title={t('limits')}
+              items={limitsItems}
+            />
+            <Section
+              title={t('categories')}
+              items={categoryItems}
+            />
+            <Section
+              title={t('members')}
+              items={memberItems}
+            />
+            <Section
+              title={t('fixedPayments')}
+              items={fixedPaymentsItems}
+            />
+            <Section
+              title={t('settings')}
+              items={[
+                {
+                  label: t('rename'),
+                  onPress: () => openSheet(renameRef, { name: household.name, id: household.id })
+                }
+              ]}
+            />
           </View>
-        </BackLayout>
-        <AddCategorySheet hhId={id} onClose={() => addCategoryRef.current?.close()} ref={addCategoryRef} />
-        <AddLimitSheet hhId={id} onClose={() => addLimitRef.current?.close()} ref={addLimitRef} />
-        <RenameSheet ref={renameRef} onClose={() => renameRef.current?.close()} />
-        <InviteSheet ref={inviteRef} onClose={() => inviteRef.current?.close()} />
-        <ConfirmSheet
-          title={t('deleteHouseholdTitle', { household: household.name })}
-          description={t('thisWillPermanently', { household: household.name })}
-          onConfirm={handleDelete}
-          ref={deleteRef}
-          onCancel={() => deleteRef.current?.close()}
-          destructive
-          isLoading={isDeleting}
-        />
-        <ConfirmSheet
-          title={t('leaveHouseholdTitle', { household: household.name })}
-          description={t('leaveHouseholdDescription')}
-          onConfirm={handleLeave}
-          ref={leaveConfirmRef}
-          onCancel={() => leaveConfirmRef.current?.close()}
-          destructive
-          isLoading={isLeaving}
-        />
-        <AddFixedPayment hhId={id} ref={fixedPaymentRef} onClose={() => fixedPaymentRef.current?.close()} />
-      </View>
-    );
-  }
+          <View className="p-4 mt-8 gap-3">
+            <Button onPress={() => {
+              if (member?.isOwner) {
+                Alert.alert(t('youCannotLeave'))
+                return;
+              }
+              leaveConfirmRef.current?.expand()
+
+            }} variant="destructive-fill">
+              <Text>{t('leaveHousehold')}</Text>
+            </Button>
+            <Button onPress={() => deleteRef.current?.expand()} variant="destructive">
+              <Text>{t('deleteHousehold')}</Text>
+            </Button>
+            <Button onPress={() => router.back()} variant="secondary">
+              <Text>{t('cancel')}</Text>
+            </Button>
+          </View>
+          <View className="min-h-[100px]" />
+        </View>
+      </BackLayout>
+      <AddCategorySheet hhId={id} onClose={() => addCategoryRef.current?.close()} ref={addCategoryRef} />
+      <AddLimitSheet hhId={id} onClose={() => addLimitRef.current?.close()} ref={addLimitRef} />
+      <RenameSheet ref={renameRef} onClose={() => renameRef.current?.close()} />
+      <InviteSheet ref={inviteRef} onClose={() => inviteRef.current?.close()} />
+      <ConfirmSheet
+        title={t('deleteHouseholdTitle', { household: household.name })}
+        description={t('thisWillPermanently', { household: household.name })}
+        onConfirm={handleDelete}
+        ref={deleteRef}
+        onCancel={() => deleteRef.current?.close()}
+        destructive
+        isLoading={isDeleting}
+      />
+      <ConfirmSheet
+        title={t('leaveHouseholdTitle', { household: household.name })}
+        description={t('leaveHouseholdDescription')}
+        onConfirm={handleLeave}
+        ref={leaveConfirmRef}
+        onCancel={() => leaveConfirmRef.current?.close()}
+        destructive
+        isLoading={isLeaving}
+      />
+      <AddFixedPayment hhId={id} ref={fixedPaymentRef} onClose={() => fixedPaymentRef.current?.close()} />
+    </View>
+  );
+}
