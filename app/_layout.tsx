@@ -4,7 +4,8 @@ import { KeyboardProvider } from 'react-native-keyboard-controller';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import '../modules/common/utils/i18n';
 import "../global.css";
-import { View } from 'react-native';
+import Toast from 'react-native-toast-message';
+import { toastConfig } from '@/components/common/toast';
 
 const queryClient = new QueryClient();
 
@@ -19,6 +20,7 @@ export default function RootLayout() {
             <Stack.Screen name="auth" />
             <Stack.Screen name="+not-found" />
           </Stack>
+          <Toast position="bottom" config={toastConfig} />
         </QueryClientProvider>
       </KeyboardProvider>
     </GestureHandlerRootView>

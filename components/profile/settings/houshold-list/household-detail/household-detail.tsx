@@ -27,6 +27,7 @@ import { AddFixedPayment } from "./add-fixed-payment/add-fixed-payment";
 import { useLeaveHouseholdM } from "@/modules/households/hooks/mutations/leave";
 import _ from "lodash";
 import { useExpProfileQ } from "@/modules/profile/hooks/query/experience-profile";
+import { notificationService } from "@/modules/common/services/notification.service";
 
 export function HouseholdDetail() {
   const { id } = useLocalSearchParams<{ id: string }>()
@@ -213,7 +214,7 @@ export function HouseholdDetail() {
           <View className="p-4 mt-8 gap-3">
             <Button onPress={() => {
               if (member?.isOwner) {
-                Alert.alert(t('youCannotLeave'))
+                notificationService.error({text1: t('youCannotLeave')})
                 return;
               }
               leaveConfirmRef.current?.expand()
