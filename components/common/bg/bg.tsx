@@ -1,3 +1,4 @@
+import { BG_DARK } from '@/modules/common/consts/colors';
 import { View } from 'react-native';
 import { twMerge } from 'tailwind-merge';
 
@@ -12,7 +13,7 @@ interface BgProps {
  */
 export function Bg({children, className}: BgProps) {
   return (
-    <View style={{backgroundColor: '#09021f'}} className={twMerge(['flex-1', className])}>
+    <View style={{backgroundColor: BG_DARK}} className={twMerge(['flex-1', className])}>
       {children}
     </View>
   );

@@ -5,9 +5,10 @@
 @layer base {
     :root {
         --white-card: #ffffff1c;
-        --background: 252 46% 15%;
+        --background: 248 22% 14%;
+        --background-dark: 248 29% 10%;
         --foreground: 0 0% 98%;
-        --input-background: 250 34% 21%;
+        --input-background: 247 18% 19%;
         --card: 342 3.7% 10%;
         --card-foreground: 0 0% 98%;
         --popover: 252 24% 20%;
@@ -31,9 +32,10 @@
 
     .dark:root {
         --white-card: #ffffff1c;
-        --background: 252 46% 15%;
+        --background: 248 22% 14%;
+        --background-dark: 248 29% 10%;
         --foreground: 0 0% 98%;
-        --input-background: 250 34% 21%;
+        --input-background: 247 18% 19%;
         --card: 342 3.7% 15.9%;
         --card-foreground: 0 0% 98%;
         --popover: 252 24% 20%;
