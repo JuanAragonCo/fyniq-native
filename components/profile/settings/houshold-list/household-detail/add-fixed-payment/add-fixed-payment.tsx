@@ -145,6 +145,7 @@ export const AddFixedPayment = forwardRef<BottomSheet, AddFixedPaymentProps>(fun
             error={errors.amount?.message}
           />
           <CInput
+            keyboardType="url"
             name="url"
             control={control}
             label={t('url')}
