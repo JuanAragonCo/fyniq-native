@@ -33,7 +33,8 @@ export function Label({ section, min, max, maxSize, size, value }: LabelProps) {
     backgroundColor: value.value > section.value ? BG_INPUT : BG_DARK,
     borderRadius: 8,
     alignItems: 'center',
-    justifyContent: 'center'
+    justifyContent: 'center',
+    paddingHorizontal: 2
 
   }))
 
@@ -41,6 +42,7 @@ export function Label({ section, min, max, maxSize, size, value }: LabelProps) {
     <Animated.View style={containerStyle}>
       <AnimatedText
         style={style}
+        numberOfLines={1}
       >
         {section.label}
       </AnimatedText>

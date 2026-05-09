@@ -6,6 +6,7 @@ import '../modules/common/utils/i18n';
 import "../global.css";
 import Toast from 'react-native-toast-message';
 import { toastConfig } from '@/components/common/toast';
+import { ContextMenuProvider } from '@/components/common/context-menu/provider';
 
 const queryClient = new QueryClient();
 
@@ -15,11 +16,13 @@ export default function RootLayout() {
     <GestureHandlerRootView>
       <KeyboardProvider>
         <QueryClientProvider client={queryClient}>
-          <Stack initialRouteName='unauth' screenOptions={{ headerShown: false }}>
-            <Stack.Screen name="unauth" />
-            <Stack.Screen name="auth" />
-            <Stack.Screen name="+not-found" />
-          </Stack>
+          <ContextMenuProvider>
+            <Stack initialRouteName='unauth' screenOptions={{ headerShown: false }}>
+              <Stack.Screen name="unauth" />
+              <Stack.Screen name="auth" />
+              <Stack.Screen name="+not-found" />
+            </Stack>
+          </ContextMenuProvider>
           <Toast position="bottom" config={toastConfig} />
         </QueryClientProvider>
       </KeyboardProvider>

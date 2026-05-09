@@ -44,7 +44,12 @@ use(
           expiresToday: 'Expires today',
           payment: '{{category}} Payment',
           selectHousehold: 'Select Household',
-          noRecentPayments: 'You don\'t have any recent payments'
+          noRecentPayments: 'You don\'t have any recent payments',
+          goToWebsite: 'Go to website',
+          copyReference: 'Copy reference',
+          refCopied: "Reference copied",
+          copiedReference: 'Copied: {{reference}}',
+          markAsPaid: "Mark as paid"
         },
         login: {
           keepControl: 'Keep control of your household\'s financials',
