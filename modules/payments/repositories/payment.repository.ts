@@ -3,6 +3,7 @@ import { IAddPaymentDTO, IPayment } from "../models";
 import { IHttpService } from "@/modules/common/model";
 import { t } from "@juanaragon-co/transformer";
 import { paymentTns } from "../tns";
+import { DeletePaymentDTO } from "../models/payment.dto";
 
 class PaymentRepository {
 
@@ -18,6 +19,10 @@ class PaymentRepository {
     const tns = t.array(t.object(paymentTns));
 
     return tns.transform(res);
+  }
+
+  deletePayment: (dto: DeletePaymentDTO) => Promise<void> = async ({id, hhId}) => {
+    await this.rest.delete(`/payments/${hhId}/${id}`)
   }
 }
 

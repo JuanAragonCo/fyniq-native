@@ -4,6 +4,7 @@ import { httpService } from "@/modules/common/services/http.service";
 import { t } from "@juanaragon-co/transformer";
 import { fixedPaymentCardTns } from "../tns";
 import { CreateFPaymentDTO, DeleteFPaymentDTO, UpdateFPaymentDTO } from "../models/fixed-payment.dto";
+import { sortFixedPayments } from "../utils/sort";
 
 class FixedPaymentRepository {
   constructor(
@@ -15,7 +16,7 @@ class FixedPaymentRepository {
 
     const tns = t.array(t.object(fixedPaymentCardTns));
 
-    return tns.transform(res);
+    return tns.transform(res).sort(sortFixedPayments);
 
   }
 

@@ -3,20 +3,23 @@ import { useRecentPaymentsQ } from "@/modules/payments/hooks/query";
 import { useTranslation } from "react-i18next";
 import { View } from "react-native";
 import { Payment } from "./payment";
+import { useDeletePaymentM } from "@/modules/payments/hooks/mutations/del-payment";
 
 interface RecentPaymentsProps {
   includeFixed: boolean;
+  hhId: string;
 }
-export function RecentPayments({ includeFixed }: RecentPaymentsProps) {
+export function RecentPayments({ includeFixed, hhId }: RecentPaymentsProps) {
   const { t } = useTranslation('common', { keyPrefix: 'dashboard' })
   const { recentPayments } = useRecentPaymentsQ();
+  const { deletePayment } = useDeletePaymentM();
 
   return (
     <View className="px-4">
       <H3>{t('recentPayments')}</H3>
-      <View className="flex flex-col gap-4 mt-2">
+      <View className="flex flex-col mt-2">
         {recentPayments?.length ? recentPayments.filter(payment => includeFixed ? true : payment.fixedPayment === null).map(payment => (
-          <Payment payment={payment} key={payment.id} />
+          <Payment onDelete={() => deletePayment({id: payment.id, hhId})} payment={payment} key={payment.id} />
         )) : (
           <P className="text-center p-4">
             {t('noRecentPayments')}

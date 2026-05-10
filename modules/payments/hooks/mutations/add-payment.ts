@@ -11,6 +11,7 @@ import dayjs from "dayjs";
 import { ICategory } from "@/modules/categories/models";
 import { LIST_CATEGORY_Q_KEY } from "@/modules/categories/const";
 import { EXP_PROFILE_Q_KEY } from "@/modules/profile/const";
+import { sortFixedPayments } from "@/modules/fixed-payment/utils/sort";
 
 export function useAddPaymentM() {
   const household = useGlobalState(s => s.selectedHousehold);
@@ -53,9 +54,9 @@ export function useAddPaymentM() {
       if (fixedPayments?.length && fixedPaymentId) {
 
         const newFixedPayments = fixedPayments.map(payment => ({
-          ...newFixedPayment,
+          ...payment,
           isPayed: payment.id === fixedPaymentId || payment.isPayed
-        }));
+        } as IFixedPayment)).sort(sortFixedPayments);
 
         queryClient.setQueryData(LIST_FIXED_PAYMENTS_QK(hhId!), newFixedPayments);
 

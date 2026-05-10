@@ -97,7 +97,7 @@ export function HomePage() {
           </View>
         </View>
         <FixedPaymentCarousel onAddPayment={handleAddPayment} />
-        <RecentPayments includeFixed={includeFixed} />
+        <RecentPayments hhId={selectedHousehold?.id || ''} includeFixed={includeFixed} />
         <View style={{ height: insets.bottom + 100, width: '100%' }} />
       </Animated.ScrollView>
       <Pressable onPress={() => handleAddPayment(null)} className="w-16 h-16 rounded-full bg-accent absolute bottom-40 right-2 justify-center items-center">
