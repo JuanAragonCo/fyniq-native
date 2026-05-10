@@ -1,4 +1,4 @@
-import { Alert, View } from 'react-native';
+import { View } from 'react-native';
 import { Pressable } from 'react-native-gesture-handler';
 import OctIcons from '@expo/vector-icons/Octicons';
 import FeatherIcon from '@expo/vector-icons/Feather';
@@ -7,6 +7,7 @@ import { useTranslation } from 'react-i18next';
 import { twMerge } from 'tailwind-merge';
 import Clipboard from '@react-native-clipboard/clipboard';
 import Share from 'react-native-share';
+import { notificationService } from '@/modules/common/services/notification.service';
 
 interface ButtonProps {
   icon: React.FunctionComponent;
@@ -38,7 +39,10 @@ export function Buttons({ size, url }: ButtonsProps) {
   const handleCopyLink = () => {
     console.log({url})
     Clipboard.setString(url);
-    Alert.alert("Link copied to clipboard!")
+    notificationService.success({
+      text1: t('urlCopied'),
+      text2: t('invitationCopied')
+    })
   }
 
   const handleShare = () => {

@@ -12,6 +12,10 @@ use(
   resources: {
     en: {
       common: {
+        listPayments: {
+          listPayments: "List Payments",
+          fetching: 'Fetching...'
+        },
         common: {
           confirm: 'Confirm',
           cancel: 'Cancel',
@@ -76,7 +80,7 @@ use(
           signOut: 'Sign Out',
           settings: {
             preferences: 'Preferences',
-            limits: 'Limits',
+            payments: 'Payments',
             households: 'Households',
             notifications: 'Notifications',
             helpAndSupport: 'Help & Support',
@@ -127,8 +131,9 @@ use(
             selectOnWhichDays: 'Select which days you need to pay this again',
             leaveHouseholdTitle: 'Leave {{- household}}',
             leaveHouseholdDescription: 'If you leave this household, you will no longer have access to its records, are you sure to leave it now?',
-            thereWasAnErrorLeaving: 'It was not possible to leave this household? Is this a kidnapping?'
-
+            thereWasAnErrorLeaving: 'It was not possible to leave this household? Is this a kidnapping?',
+            urlCopied: "URL Copied!",
+            invitationCopied: "Invitation copied to your clipboard"
           },
         },
         join: {

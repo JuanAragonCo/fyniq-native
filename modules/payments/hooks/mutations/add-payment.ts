@@ -6,7 +6,7 @@ import { IHouseholdSummary } from "@/modules/households/models/household-summary
 import { IAddPaymentDTO, IPayment } from "../../models";
 import { LIST_FIXED_PAYMENTS_QK } from "@/modules/fixed-payment/const";
 import { IFixedPayment } from "@/modules/fixed-payment/models";
-import { RECENT_PAYMENTS_QK } from "../../const/query";
+import { ALL_PAYMENTS_QK, RECENT_PAYMENTS_QK } from "../../const/query";
 import dayjs from "dayjs";
 import { ICategory } from "@/modules/categories/models";
 import { LIST_CATEGORY_Q_KEY } from "@/modules/categories/const";
@@ -81,6 +81,7 @@ export function useAddPaymentM() {
       queryClient.invalidateQueries({ queryKey: LIST_FIXED_PAYMENTS_QK(hhId!) })
       queryClient.invalidateQueries({ queryKey: RECENT_PAYMENTS_QK(hhId!) })
       queryClient.invalidateQueries({ queryKey: EXP_PROFILE_Q_KEY })
+      queryClient.invalidateQueries({ queryKey: ALL_PAYMENTS_QK(hhId!) })
     }
   });
 

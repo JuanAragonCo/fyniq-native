@@ -1,6 +1,6 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { paymentRepository } from "../../repositories/payment.repository";
-import { RECENT_PAYMENTS_QK } from "../../const/query";
+import { ALL_PAYMENTS_QK, RECENT_PAYMENTS_QK } from "../../const/query";
 import { IPayment } from "../../models";
 import { HOUSEHOLD_SUMMARY_Q_KEY } from "@/modules/households/const";
 import { IHouseholdSummary } from "@/modules/households/models/household-summary.model";
@@ -33,6 +33,7 @@ export function useDeletePaymentM() {
       queryClient.invalidateQueries({ queryKey: RECENT_PAYMENTS_QK(hhId) })
       queryClient.invalidateQueries({ queryKey: HOUSEHOLD_SUMMARY_Q_KEY(hhId) })
       queryClient.invalidateQueries({queryKey: LIST_FIXED_PAYMENTS_QK(hhId)})
+      queryClient.invalidateQueries({queryKey: ALL_PAYMENTS_QK(hhId)})
     }
   });
 
