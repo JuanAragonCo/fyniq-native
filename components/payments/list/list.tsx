@@ -1,9 +1,11 @@
+import { BackButton } from "@/components/common/back-layout/back-button";
 import { H2, H3, P } from "@/components/common/ui/Typography";
 import { Payment } from "@/components/home/recent-payments/payment";
 import { useGlobalState } from "@/modules/common/state";
 import { useDeletePaymentM } from "@/modules/payments/hooks/mutations/del-payment";
 import { useListAllPaymentsQ } from "@/modules/payments/hooks/query/list-all";
 import { IPayment } from "@/modules/payments/models";
+import { useRouter } from "expo-router";
 import { useMemo } from "react";
 import { useTranslation } from "react-i18next";
 import { SectionList, View } from "react-native";
@@ -16,6 +18,7 @@ export function ListPaymentsScreen() {
   const { paymentsPage, fetchNextPage, isFetching } = useListAllPaymentsQ(null);
   const { deletePayment } = useDeletePaymentM();
   const hhId = useGlobalState(s => s.selectedHousehold);
+  const router = useRouter();
 
   const handleDelete = (id: string) => () => {
     deletePayment({
@@ -47,8 +50,11 @@ export function ListPaymentsScreen() {
 
   return (
     <View className="flex-1 bg-background">
-      <View className="p-4 bg-background-dark" style={{ paddingTop: insets.top }}>
-        <H2 className="text-center">{t('listPayments')}</H2>
+      <View className="bg-background-dark" style={{ paddingTop: insets.top }}>
+        <View className="items-center justify-center w-full p-2">
+          <BackButton onPress={() => router.back()} className="absolute top-1/2 -translate-y-1/2 left-2" />
+          <H2 className="text-center">{t('listPayments')}</H2>
+        </View>
       </View>
       <SectionList
         onEndReached={() => fetchNextPage()}
