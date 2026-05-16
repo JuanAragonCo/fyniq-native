@@ -21,7 +21,17 @@ use(
           cancel: 'Cancel',
           loading: 'Loading'
         },
+        quickstart: {
+            welcomeToFyniq: 'Welcome to Fyniq!',
+            fyniqWillHelpYou: "Track your spending together with family, friends, or roommates.",
+            toUseFyniq: "To get started, create your first Household.",
+            householdsAre: "Households help you and your favorite people stay on top of shared spending.",
+            getStarted: "Get started!"
+        },
         createHousehold: {
+          householdCreated: "Created!",
+          householdCreatedDescription: "Your household was created successfully!",
+          errorCreating: "Error creating a houshold",
           createHousehold: 'Create Household',
           chooseOne: 'Choose how you wish to start',
           createNew: 'Create',

@@ -1,21 +1,26 @@
 import { Button } from "@/components/common/ui/Button";
 import { useForm } from "react-hook-form";
-import { ActivityIndicator, Pressable, ScrollView, View } from "react-native";
+import { ActivityIndicator, Pressable, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { Text } from "@/components/common/ui/Text";
 import { useCreateHouseholdM } from "@/modules/households/hooks/mutations";
-import { useRouter } from "expo-router";
+import { useLocalSearchParams, useRouter } from "expo-router";
 import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useReducer, useState } from "react";
 import { Image } from "expo-image";
 import * as ImagePicker from 'expo-image-picker';
 import HousePlaceholder from '../../../assets/images/house-placeholder.png';
-import { ExtraLarge, P } from "@/components/common/ui/Typography";
+import { P } from "@/components/common/ui/Typography";
 import { useTranslation } from "react-i18next";
 import { CInput } from "@/components/common/ui/Input";
 import { DaySelector } from "@/components/common/day-selector";
 import { KeyboardView } from "@/modules/common/hooks/use-keyboard/view";
+import { Bg } from "@/components/common/bg";
+import { Header } from "@/components/common/header";
+import { BackHeader } from "@/components/common/back-layout/header";
+import Animated, { useAnimatedScrollHandler, useSharedValue } from "react-native-reanimated";
+import { notificationService } from "@/modules/common/services/notification.service";
 
 interface HouseholdForm {
   name: string;
@@ -34,14 +39,16 @@ function Form() {
   });
   const { create: createHousehold, isLoading } = useCreateHouseholdM();
   const router = useRouter();
-  const { t } = useTranslation('common', {keyPrefix: 'createHousehold'})
-  const [days, toggleDay] = useReducer((state: number[], value : number) => {
+  const { t } = useTranslation('common', { keyPrefix: 'createHousehold' })
+  const [days, toggleDay] = useReducer((state: number[], value: number) => {
     if (state.includes(value)) {
       return state.filter(v => v !== value);
     } else {
       return [...state, value];
     }
-  }, [])
+  }, []);
+  const params = useLocalSearchParams<{quickstart?: string}>();
+
 
   const onSubmit = (data: HouseholdForm) => {
     const cronDays = days.join(',')
@@ -51,10 +58,17 @@ function Form() {
     createHousehold({
       name: data.name,
       image: '#ff3382',
-      cron
+      cron,
     }).then(() => {
-      router.replace('/auth/home/dashboard')
-    }).catch(console.error);
+      if (params['quickstart'] === "true") {
+        router.replace('/auth/home/dashboard/main')
+      } else {
+        router.back()
+      }
+      notificationService.success({ text1: t('householdCreated'), text2: t('householdCreatedDescription') })
+    }).catch(err => {
+      notificationService.error({ text1: t('errorCreating'), text2: err.message })
+    });
   }
 
 
@@ -90,6 +104,11 @@ export function CreateHousehold() {
   const { t } = useTranslation('common', { keyPrefix: 'createHousehold' });
   const inset = useSafeAreaInsets();
 
+  const offsetY = useSharedValue(0);
+  const scrollHandler = useAnimatedScrollHandler(event => {
+    offsetY.value = event.contentOffset.y;
+  });
+
   const handleImage = () => {
     ImagePicker.launchImageLibraryAsync().then(img => {
       setImageUri(img.assets?.[0].uri || null)
@@ -98,27 +117,33 @@ export function CreateHousehold() {
   }
 
   return (
-    <ScrollView style={{paddingTop: inset.top + 14, paddingBottom: inset.bottom + 14}} className="bg-background p-4">
-      <ExtraLarge className="text-center">{t('createHousehold')}</ExtraLarge>
-      <P>{t('tellUsAbout')}</P>
-      <View className="pt-4">
-        <View className="flex-row gap-4">
-          <Pressable onPress={handleImage}>
-            <Image
-              style={{ width: 100, height: 100, borderRadius: '50%' }}
-              source={imageUri}
-              placeholder={HousePlaceholder}
-              contentFit="cover"
-            />
-          </Pressable>
-          <View className="justify-center items-center">
-            <P className="text-muted-foreground">{t('selectPicture')}</P>
-            <P className="text-muted-foreground">{t('uploadAPicture')}</P>
+    <Bg>
+      <Header
+        paddingTop={inset.top}
+        progress={offsetY}
+        subComponent={() => <BackHeader title={t('createHousehold')} />}
+      />
+      <Animated.ScrollView onScroll={scrollHandler}>
+        <P className="p-4">{t('tellUsAbout')}</P>
+        <View className="p-4">
+          <View className="flex-row gap-4">
+            <Pressable onPress={handleImage}>
+              <Image
+                style={{ width: 100, height: 100, borderRadius: '50%' }}
+                source={imageUri}
+                placeholder={HousePlaceholder}
+                contentFit="cover"
+              />
+            </Pressable>
+            <View className="justify-center items-center">
+              <P className="text-muted-foreground">{t('selectPicture')}</P>
+              <P className="text-muted-foreground">{t('uploadAPicture')}</P>
+            </View>
           </View>
+          <Form />
         </View>
-        <Form />
-      </View>
-      <KeyboardView />
-    </ScrollView>
+        <KeyboardView />
+      </Animated.ScrollView>
+    </Bg>
   );
 }

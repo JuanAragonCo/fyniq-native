@@ -44,7 +44,7 @@ export function Payment({ payment, onDelete }: PaymentProps) {
 
 
   const panGesture = Gesture.Pan()
-    .activeOffsetX([-10, 0])
+    .activeOffsetX([-10, 10])
     .failOffsetY([-10, 10])
     .simultaneousWithExternalGesture(Gesture.Native())
     .onStart(() => {

@@ -73,7 +73,7 @@ export function HouseholdDetail() {
   const handleLeave = () => {
 
     leaveHousehold({ id }).then(() => {
-      router.dismissTo('/auth/home/dashboard')
+      router.dismissTo('/auth/home/dashboard/main')
     }).catch(err => {
       const message = _.at(err, 'response.data.message')[0];
       if (message) {

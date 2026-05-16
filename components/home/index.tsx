@@ -64,7 +64,7 @@ export function HomePage() {
 
   useEffect(() => {
     if (Array.isArray(households) && households.length === 0) {
-      router.push('/auth/quick-start')
+      router.replace('/auth/quick-start')
     }
   }, [households, router]);
 

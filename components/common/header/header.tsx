@@ -21,7 +21,7 @@ export function Header({ paddingTop, progress, subComponent: SubComponent }: Hea
   }));
 
   const logoStyle = useAnimatedStyle(() => ({
-    opacity: interpolate(progress.value, [0, paddingTop + HEADER_SIZE], [1, 0])
+    opacity: interpolate(progress.value, [0, paddingTop + HEADER_SIZE], [1, 0], Extrapolation.CLAMP)
   }));
 
   return (

@@ -1,15 +1,20 @@
-import { BackButton } from "@/components/common/back-layout/back-button";
-import { H2, H3, P } from "@/components/common/ui/Typography";
+import { H3, P } from "@/components/common/ui/Typography";
 import { Payment } from "@/components/home/recent-payments/payment";
 import { useGlobalState } from "@/modules/common/state";
 import { useDeletePaymentM } from "@/modules/payments/hooks/mutations/del-payment";
 import { useListAllPaymentsQ } from "@/modules/payments/hooks/query/list-all";
 import { IPayment } from "@/modules/payments/models";
-import { useRouter } from "expo-router";
+import { LinearGradient as RNLinearGradient } from "expo-linear-gradient";
 import { useMemo } from "react";
 import { useTranslation } from "react-i18next";
-import { SectionList, View } from "react-native";
+import { SectionList as RNSectionList, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
+import Reanimated, { Extrapolation, interpolate, useAnimatedScrollHandler, useAnimatedStyle, useSharedValue } from 'react-native-reanimated';
+import { Header } from "@/components/common/header";
+import { BackHeader } from "@/components/common/back-layout/header";
+
+const LinearGradient = Reanimated.createAnimatedComponent(RNLinearGradient)
+const SectionList = Reanimated.createAnimatedComponent(RNSectionList) as unknown as typeof RNSectionList
 
 
 export function ListPaymentsScreen() {
@@ -18,7 +23,14 @@ export function ListPaymentsScreen() {
   const { paymentsPage, fetchNextPage, isFetching } = useListAllPaymentsQ(null);
   const { deletePayment } = useDeletePaymentM();
   const hhId = useGlobalState(s => s.selectedHousehold);
-  const router = useRouter();
+
+  const offsetY = useSharedValue(0);
+  const scrollHandler = useAnimatedScrollHandler(event => {
+    offsetY.value = event.contentOffset.y;
+  });
+  const shadowStyle = useAnimatedStyle(() => ({
+    opacity: interpolate(offsetY.value, [0, 10], [0, 1], Extrapolation.CLAMP)
+  }))
 
   const handleDelete = (id: string) => () => {
     deletePayment({
@@ -44,38 +56,41 @@ export function ListPaymentsScreen() {
       });
     });
 
-    return Array.from(sectionMap.entries()).map(([formatDate, data]) => ({ formatDate, data }));
+    return Array.from(sectionMap.entries()).map(([formatDate, data]) => ({ formatDate, data })) as {formatDate: string, data: IPayment[]}[];
   }, [paymentsPage])
 
 
   return (
-    <View className="flex-1 bg-background">
-      <View className="bg-background-dark" style={{ paddingTop: insets.top }}>
-        <View className="items-center justify-center w-full p-2">
-          <BackButton onPress={() => router.back()} className="absolute top-1/2 -translate-y-1/2 left-2" />
-          <H2 className="text-center">{t('listPayments')}</H2>
-        </View>
-      </View>
-      <SectionList
-        onEndReached={() => fetchNextPage()}
-        className="flex-1"
-        ListFooterComponent={() =>
-          isFetching ? (
-            <View className='p-4'>
-              <P className='text-center'>{t('fetching')}</P>
-            </View>
-          ) : null
+    <View className="flex-1 bg-background-dark">
+        <Header
+          progress={offsetY}
+          paddingTop={insets.top}
+          subComponent={() => <BackHeader title={t('listPayments')}/>}
+        />
+      <View className="flex-1">
+        <LinearGradient style={[shadowStyle, { width: '100%', height: 32, position: 'absolute', left: 0, top: 0 }]} colors={["#060411", "#141221", "#141221"]} start={{ x: 0.5, y: 0 }} end={{ x: 0.5, y: 1 }} />
+        <SectionList
+          onScroll={scrollHandler}
+          onEndReached={() => fetchNextPage()}
+          className="flex-1"
+          ListFooterComponent={() =>
+            isFetching ? (
+              <View className='p-4'>
+                <P className='text-center'>{t('fetching')}</P>
+              </View>
+            ) : null
 
-        }
-        contentContainerStyle={{ paddingBottom: 120 }}
-        renderSectionHeader={({ section: { formatDate } }) => <H3 className="py-2 px-4">{formatDate}</H3>}
-        renderItem={({ item }) => (
-          <View className="px-2">
-            <Payment payment={item} onDelete={handleDelete(item.id)} />
-          </View>
-        )}
-        sections={sections}
-      />
+          }
+          contentContainerStyle={{ paddingBottom: 120 }}
+          renderSectionHeader={({ section: { formatDate } }) => <H3 className="py-2 px-4">{formatDate}</H3>}
+          renderItem={({ item }) => (
+            <View className="px-2">
+              <Payment payment={item} onDelete={handleDelete(item.id)} />
+            </View>
+          )}
+          sections={sections}
+        />
+      </View>
     </View>
   );
 }

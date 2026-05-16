@@ -1,7 +1,7 @@
 import { BackHeader, BackHeaderProps } from './header';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Header } from '../header';
-import Animated, { useAnimatedReaction, useAnimatedScrollHandler, useSharedValue } from 'react-native-reanimated';
+import Animated, { useAnimatedScrollHandler, useSharedValue } from 'react-native-reanimated';
 
 interface BackLayoutProps extends BackHeaderProps {
   children?: React.ReactNode;

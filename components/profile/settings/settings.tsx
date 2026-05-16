@@ -2,7 +2,6 @@ import { Linking, View } from "react-native";
 import { H3 } from "../../common/ui/Typography";
 import { useTranslation } from "react-i18next";
 import HouseIcon from "@/components/common/icons/house";
-import BellIcon from "@/components/common/icons/bell";
 import GearIcon from "@/components/common/icons/gear";
 import InvoiceIcon from "@/components/common/icons/invoice";
 import { useRouter } from "expo-router";
@@ -40,10 +39,11 @@ export function Settings() {
             icon: HouseIcon,
             onPress: () => router.navigate('/auth/home/profile/household/list')
           },
-          {
-            label: t('notifications'),
-            icon: BellIcon
-          },
+          // {
+          //   label: t('notifications'),
+          //   icon: BellIcon
+          //   disabled: true
+          // },
           {
             label: t('helpAndSupport'),
             icon: GearIcon,

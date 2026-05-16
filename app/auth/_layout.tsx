@@ -1,5 +1,6 @@
 import { Loading } from "@/components/common/loading";
 import { useAuthValidationQ } from "@/modules/auth/hook/queries";
+import { getMessaging } from "@react-native-firebase/messaging";
 import { Stack, useRouter } from "expo-router";
 import { useEffect } from "react";
 
@@ -7,6 +8,12 @@ export default function AuthLayout() {
 
   const { data } = useAuthValidationQ();
   const router = useRouter();
+
+  useEffect(() => {
+    const messaging = getMessaging();
+    messaging.requestPermission();
+
+  }, []);
 
   useEffect(() => {
     if (data === null) {

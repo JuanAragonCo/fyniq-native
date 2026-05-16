@@ -38,7 +38,7 @@ export function HouseholdList() {
         label: t('addHousehold'),
         icon: ({ color }: { color: string }) => <MaterialCommunityIcons color={color} name='plus-circle-outline' size={22} />,
         button: true,
-        onPress: () => router.replace('/auth/quick-start')
+        onPress: () => router.push('./create')
       }
     ]
 

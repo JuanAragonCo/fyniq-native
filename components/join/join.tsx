@@ -20,12 +20,12 @@ export function JoinScreen() {
   const { t } = useTranslation('common', { keyPrefix: 'join' })
   const router = useRouter();
 
-  const onCancel = () => router.replace('/auth/home/dashboard');
+  const onCancel = () => router.replace('/auth/home/dashboard/main');
 
   const handleJoin = () => {
     if (typeof code !== 'string') throw new Error('Invalid code');
     join({ code }).then(() => {
-      router.replace('/auth/home/dashboard')
+      router.replace('/auth/home/dashboard/main')
     }).catch(err => {
         const message = _.at(err, 'response.data.message')
         if (message[0]) {

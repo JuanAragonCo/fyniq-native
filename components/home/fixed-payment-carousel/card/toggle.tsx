@@ -21,7 +21,7 @@ export function CardToggle({ value }: CardToggleProps) {
       progress.value = withTiming(0);
     }
 
-  }, [value]);
+  }, [value, progress]);
 
   const onStyle = useAnimatedStyle(() => ({
     opacity: progress.value
