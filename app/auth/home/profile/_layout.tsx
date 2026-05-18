@@ -2,6 +2,6 @@ import { Stack } from "expo-router";
 
 export default function ProfileLayout() {
   return (
-    <Stack screenOptions={{headerShown: false}} initialRouteName="profile-home" />
+    <Stack screenOptions={{ headerShown: false }} initialRouteName="profile-home" />
   );
 }

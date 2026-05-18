@@ -10,10 +10,12 @@ export default function AuthLayout() {
   const router = useRouter();
 
   useEffect(() => {
+    if (!data) return;
+
     const messaging = getMessaging();
     messaging.requestPermission();
 
-  }, []);
+  }, [data]);
 
   useEffect(() => {
     if (data === null) {
