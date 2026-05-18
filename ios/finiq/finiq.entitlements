@@ -6,8 +6,8 @@
 	<string>development</string>
 	<key>com.apple.developer.associated-domains</key>
 	<array>
-		<string>webcredentials:fyniq.mssnapps.com</string>
-		<string>applinks:fyniq.mssnapps.com</string>
+		<string>webcredentials:fyniqapp.com</string>
+		<string>applinks:fyniqapp.com</string>
 	</array>
 </dict>
 </plist>
