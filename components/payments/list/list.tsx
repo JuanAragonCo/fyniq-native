@@ -12,6 +12,7 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 import Reanimated, { Extrapolation, interpolate, useAnimatedScrollHandler, useAnimatedStyle, useSharedValue } from 'react-native-reanimated';
 import { Header } from "@/components/common/header";
 import { BackHeader } from "@/components/common/back-layout/header";
+import { ScrollShadow } from "@/components/common/scroll-shadow";
 
 const LinearGradient = Reanimated.createAnimatedComponent(RNLinearGradient)
 const SectionList = Reanimated.createAnimatedComponent(RNSectionList) as unknown as typeof RNSectionList
@@ -68,7 +69,7 @@ export function ListPaymentsScreen() {
           subComponent={() => <BackHeader title={t('listPayments')}/>}
         />
       <View className="flex-1">
-        <LinearGradient style={[shadowStyle, { width: '100%', height: 32, position: 'absolute', left: 0, top: 0 }]} colors={["#060411", "#141221", "#141221"]} start={{ x: 0.5, y: 0 }} end={{ x: 0.5, y: 1 }} />
+        <ScrollShadow progress={offsetY} />
         <SectionList
           onScroll={scrollHandler}
           onEndReached={() => fetchNextPage()}

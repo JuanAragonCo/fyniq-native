@@ -24,11 +24,12 @@ import Animated, { useAnimatedScrollHandler, useSharedValue } from "react-native
 import { formatPrice } from "@/modules/common/utils/format";
 import { HouseholdSelect } from "./household-select/household-select";
 import { useExpProfileQ } from "@/modules/profile/hooks/query/experience-profile";
+import { ScrollShadow } from "../common/scroll-shadow";
 
 export function HomePage() {
   const { t } = useTranslation();
   const insets = useSafeAreaInsets();
-  const { profileExp:profile } = useExpProfileQ();
+  const { profileExp: profile } = useExpProfileQ();
   const { households } = useHouseholdsQ();
   const router = useRouter();
   const { setHousehold, selectedHousehold } = useGlobalState()
@@ -55,10 +56,10 @@ export function HomePage() {
 
   useEffect(() => {
     if (!households?.length) return;
-    
+
     const foundHousehold = selectedHousehold ? households.find(hh => hh.id === selectedHousehold.id) : null
     if (foundHousehold) return;
-  
+
     setHousehold(households[0]);
   }, [households, setHousehold, selectedHousehold]);
 
@@ -77,29 +78,32 @@ export function HomePage() {
 
   return (
     <View className="flex-1">
-      <Animated.ScrollView onScroll={scrollHandler} stickyHeaderIndices={[0]}>
-        <Header progress={scrollProgress} paddingTop={insets.top} />
-        <View className="p-4 gap-4">
-          <H3>{t('dashboard.salute', { firstName: profile.user.firstName })}</H3>
-          <SummaryCard onHHChange={() => hhSelectRef.current?.expand()} includeFixed={includeFixed} summary={summary} />
-          {lastPayment && (
-            <View className="flex flex-row items-center gap-2">
-              <FAIcon name="clock-rotate-left" color="white" size={12} />
-              <View className="flex-row items-center">
-                <Small className="font-bold">{t('dashboard.lastPayment')}: </Small>
-                <Small>{lastPayment.name ? lastPayment.name : t('dashboard.payment', { category: lastPayment.category.name })} - {formatPrice(lastPayment.amount)}</Small>
+      <Header progress={scrollProgress} paddingTop={insets.top} />
+      <View className="flex-1">
+        <ScrollShadow progress={scrollProgress} />
+        <Animated.ScrollView style={{ flex: 1 }} onScroll={scrollHandler}>
+          <View className="p-4 gap-4">
+            <H3>{t('dashboard.salute', { firstName: profile.user.firstName })}</H3>
+            <SummaryCard onHHChange={() => hhSelectRef.current?.expand()} includeFixed={includeFixed} summary={summary} />
+            {lastPayment && (
+              <View className="flex flex-row items-center gap-2">
+                <FAIcon name="clock-rotate-left" color="white" size={12} />
+                <View className="flex-row items-center">
+                  <Small className="font-bold">{t('dashboard.lastPayment')}: </Small>
+                  <Small>{lastPayment.name ? lastPayment.name : t('dashboard.payment', { category: lastPayment.category.name })} - {formatPrice(lastPayment.amount)}</Small>
+                </View>
               </View>
+            )}
+            <View className="flex-row items-center">
+              <H4 className="flex-1">{t('dashboard.includeFixed')}</H4>
+              <Switch value={includeFixed} onChange={() => setIncludeFixed(s => !s)} />
             </View>
-          )}
-          <View className="flex-row items-center">
-            <H4 className="flex-1">{t('dashboard.includeFixed')}</H4>
-            <Switch value={includeFixed} onChange={() => setIncludeFixed(s => !s)} />
           </View>
-        </View>
-        <FixedPaymentCarousel onAddPayment={handleAddPayment} />
-        <RecentPayments hhId={selectedHousehold?.id || ''} includeFixed={includeFixed} />
-        <View style={{ height: insets.bottom + 100, width: '100%' }} />
-      </Animated.ScrollView>
+          <FixedPaymentCarousel onAddPayment={handleAddPayment} />
+          <RecentPayments hhId={selectedHousehold?.id || ''} includeFixed={includeFixed} />
+          <View style={{ height: insets.bottom + 100, width: '100%' }} />
+        </Animated.ScrollView>
+      </View>
       <Pressable onPress={() => handleAddPayment(null)} className="w-16 h-16 rounded-full bg-accent absolute bottom-40 right-2 justify-center items-center">
         <EntypoIcon color="#ffffff" size={28} name="plus" />
       </Pressable>
