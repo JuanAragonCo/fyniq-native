@@ -23,6 +23,7 @@ import { useSheetState } from "../state";
 import { useUpdateFPM } from "@/modules/fixed-payment/hooks/mutation/update";
 import { cronDays } from "@/modules/common/utils/cron/cron-format";
 import { useDeleteFPM } from "@/modules/fixed-payment/hooks/mutation/delete";
+import { buildCron } from "@/modules/common/utils/cron/build-cron";
 
 function compareCategories(pCategory: ICategory, nCategory: ICategory) {
   return pCategory.id === nCategory.id;
@@ -94,8 +95,7 @@ export const AddFixedPayment = forwardRef<BottomSheet, AddFixedPaymentProps>(fun
     if (!days.length) return;
     if (!category) return;
 
-    const cronDays = days.join(',');
-    const cron = `0 0 ${cronDays} * *`;
+    const cron = buildCron(days);
 
     if (id) {
       update({

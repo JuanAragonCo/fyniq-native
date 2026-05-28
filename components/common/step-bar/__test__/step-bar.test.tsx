@@ -3,6 +3,9 @@ import { render, screen } from '@testing-library/react-native';
 import { StepBar } from '../step-bar';
 import { useSharedValue } from 'react-native-reanimated';
 
+// eslint-disable-next-line @typescript-eslint/no-require-imports
+jest.mock('react-native-worklets', () => require('react-native-worklets/src/mock'))
+
 function BarRender({ value }: { value: number }) {
 
   const sharedValue = useSharedValue(value);

@@ -1,6 +1,6 @@
 import { InvalidCronExpression } from "./errors";
 
-const CRON_REGEX = /\d \d [\d,]+ * */;
+const CRON_REGEX = /\d+ \d+ [\d,]+ * */;
 
 export function cronDays(cron: string) {
   if (!CRON_REGEX.test(cron)) throw new InvalidCronExpression();

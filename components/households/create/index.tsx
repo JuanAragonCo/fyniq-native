@@ -21,6 +21,7 @@ import { Header } from "@/components/common/header";
 import { BackHeader } from "@/components/common/back-layout/header";
 import Animated, { useAnimatedScrollHandler, useSharedValue } from "react-native-reanimated";
 import { notificationService } from "@/modules/common/services/notification.service";
+import { buildCron } from "@/modules/common/utils/cron/build-cron";
 
 interface HouseholdForm {
   name: string;
@@ -51,9 +52,9 @@ function Form() {
 
 
   const onSubmit = (data: HouseholdForm) => {
-    const cronDays = days.join(',')
-    const cron = `0 0 ${cronDays} * *`;
+    if (!days.length) return;
 
+    const cron = buildCron(days, 0, 0);
 
     createHousehold({
       name: data.name,
