@@ -72,6 +72,7 @@ export function LoginPage() {
         console.log("updateState")
       }
     }).catch((err) => {
+      console.error({err})
       setError(t('wrongPasswordError'))
     });
   }

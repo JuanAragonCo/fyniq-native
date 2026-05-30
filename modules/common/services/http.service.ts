@@ -4,6 +4,7 @@ import axios, { AxiosInstance, AxiosResponse } from 'axios';
 import { lStorage } from "./storage.service";
 import { t } from "@juanaragon-co/transformer";
 import { logger } from "./logger.service";
+import _ from "lodash";
 
 function testPrint(o: unknown, key: string) {
   if (o && typeof o === 'object') {
@@ -17,10 +18,11 @@ function testPrint(o: unknown, key: string) {
 
 class HttpService implements IHttpService {
 
-  axios: AxiosInstance;
+  axiosInstance: AxiosInstance;
 
   constructor(private readonly lStorage: IStorage) {
-    this.axios = axios.create({
+    // eslint-disable-next-line import/no-named-as-default-member
+    this.axiosInstance = axios.create({
       baseURL: BASE_URL,
       timeout: 2000
     })
@@ -46,12 +48,13 @@ class HttpService implements IHttpService {
       });
     } catch (error: unknown) {
       testPrint(error, 'HttpError')
-      if (error && typeof error === 'object' && "status" in error && Number(error.status) === 401 && callCount < 2) {
+      const status = _.get(error, 'status')
+      if (status !== 401 && callCount < 2) {
         const refreshToken = await this.lStorage.getItem(REFRESH_TOKEN_KEY)
         if (!refreshToken) throw error;
 
         logger.debug("regreshTOken")
-        const response = await this.axios.post('/auth/refresh', {refreshToken});
+        const response = await this.axiosInstance.post('/auth/refresh', {refreshToken});
         logger.debug({refreshToken})
 
 
@@ -79,7 +82,7 @@ class HttpService implements IHttpService {
       headers: {},
       ...initialConf
     }
-    const result = await this.executeCall(this.axios.request, config)
+    const result = await this.executeCall(this.axiosInstance.request, config)
     return result.data;
   };
   delete: <R = any>(url: string, config?: Partial<HttpConfig>) => Promise<R> = async (url, initialConf = {}) => {
@@ -90,7 +93,7 @@ class HttpService implements IHttpService {
       headers: {},
       ...initialConf
     }
-    const result = await this.executeCall(this.axios.request, config)
+    const result = await this.executeCall(this.axiosInstance.request, config)
     return result.data;
   };
 
@@ -103,7 +106,7 @@ class HttpService implements IHttpService {
       headers: {},
       ...initialConf
     }
-    const result = await this.executeCall(this.axios.request, config)
+    const result = await this.executeCall(this.axiosInstance.request, config)
     return result.data;
   }
 
@@ -116,7 +119,7 @@ class HttpService implements IHttpService {
       headers: {},
       ...initialConf
     }
-    const result = await this.executeCall(this.axios.request, config)
+    const result = await this.executeCall(this.axiosInstance.request, config)
     return result.data;
   }
 }
