@@ -8,6 +8,8 @@ import { memo, useMemo } from "react";
 import { IFixedPayment } from "@/modules/fixed-payment/models";
 import dayjs from "dayjs";
 import CronExpressionParser from "cron-parser";
+import { useGlobalState } from "@/modules/common/state";
+import { cronDays } from "@/modules/common/utils/cron/cron-format";
 
 export const screenWidth = Dimensions.get('screen').width;
 
@@ -18,18 +20,18 @@ function FixedPaymentCarouselComponent({ onAddPayment }: FixedPaymentCarouselPro
   const { t } = useTranslation('common', { keyPrefix: 'dashboard' });
   const { fixedPayments } = useListFixedPaymentsQ(null);
   const carouselHeight = 170
+  const household = useGlobalState(s => s.selectedHousehold);
 
   const fixedPaymentsWithDate = useMemo(() => {
-    if (!fixedPayments) return [];
+    if (!fixedPayments  || !household) return [];
 
     return fixedPayments.map((fixedPayment) => {
-      const { lastPaymentDate, cron } = fixedPayment;
 
-      const startDate = lastPaymentDate?.toDate() || dayjs().startOf('month').toDate();
-      const interval = CronExpressionParser.parse(cron, { currentDate: startDate });
+
+      const cronExpr = CronExpressionParser.parse(fixedPayment.cron, {startDate: household.lastExecution.toDate()});
 
       const currentDate = dayjs().startOf('day');
-      const nextDate = dayjs(interval.next().toDate());
+      const nextDate = dayjs(cronExpr.next().toDate());
 
       const dayCount = nextDate.diff(currentDate, 'days');
 
@@ -37,9 +39,24 @@ function FixedPaymentCarouselComponent({ onAddPayment }: FixedPaymentCarouselPro
         ...fixedPayment,
         dayCount
       }
-    }).sort((a, b) => a.dayCount - b.dayCount)
+    }).sort((a, b) => {
+        if (a.isPayed && !b.isPayed) return 1;
+        if (!a.isPayed && b.isPayed) return -1;
 
-  }, [fixedPayments]);
+        function leftTime(cron: string) {
+          const cronExpr = CronExpressionParser.parse(cron, {startDate: household!.lastExecution.toDate()});
+          const nextPayment = cronExpr.next();
+
+          return nextPayment.getTime() - Date.now();
+        }
+
+        const aDays = leftTime(a.cron);
+        const bDays = leftTime(b.cron);
+
+        return aDays - bDays;
+    })
+
+  }, [fixedPayments, household]);
 
   if (!fixedPayments?.length) return null;
 

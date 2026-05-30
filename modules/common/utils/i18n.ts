@@ -53,8 +53,10 @@ use(
           fixedPayments: 'Fixed Payments',
           recentPayments: 'Recent Payments',
           includeFixed: 'Include Fixed Payments',
-          expiresInDays: 'Expires in {{days}} days',
-          expiredDays: 'Expired {{days}} days ago',
+          expiresInDays_one: 'Due tomorrow',
+          expiresInDays_other: 'Due in {{count}} days',
+          expiredDays_one: 'Due yesterday',
+          expiredDays_other: 'Due {{count}} days ago',
           expiresToday: 'Expires today',
           payment: '{{category}} Payment',
           selectHousehold: 'Select Household',
@@ -63,7 +65,8 @@ use(
           copyReference: 'Copy reference',
           refCopied: "Reference copied",
           copiedReference: 'Copied: {{reference}}',
-          markAsPaid: "Mark as paid"
+          markAsPaid: "Mark as paid",
+          today: 'Today:'
         },
         login: {
           keepControl: 'Keep control of your household\'s financials',

@@ -37,12 +37,15 @@ class HouseholdRepository {
 
   summary = async (householdId: string): Promise<IHouseholdSummary> => {
 
-    const response = await this.httpService.get(`/households/summary/${householdId}`);
+    const tzOffset = new Date().getTimezoneOffset();
+    const response = await this.httpService.get(`/households/summary/${householdId}?tzOffset=${tzOffset}`);
+    console.log({response: response})
 
     const tns = t.object({
       nonFixedSpent: t.number('nonFixedSpent'),
       totalSpent: t.number('amountSpent'),
       lastPayment: t.nullableObject(paymentTns, { key: 'lastPayment' }),
+      todayPayments: t.array(t.object(paymentTns), {key: 'todayPayments'})
     });
 
     return tns.transform(response)

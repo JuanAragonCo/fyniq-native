@@ -1,6 +1,6 @@
 import { Card } from "@/components/common/card";
 import { StepBar } from "@/components/common/step-bar/step-bar";
-import { ExtraLarge, P } from "@/components/common/ui/Typography";
+import { ExtraLarge, P, Small } from "@/components/common/ui/Typography";
 import { useGlobalState } from "@/modules/common/state";
 import { buildSections } from "@/modules/common/utils/build-section";
 import { formatPrice } from "@/modules/common/utils/format";
@@ -9,6 +9,7 @@ import { IHouseholdSummary } from "@/modules/households/models/household-summary
 import AntIcon from "@expo/vector-icons/AntDesign";
 import Entypo from "@expo/vector-icons/Entypo";
 import { useEffect, useMemo } from "react";
+import { useTranslation } from "react-i18next";
 import { Pressable, View } from "react-native";
 import { useSharedValue, withTiming } from "react-native-reanimated";
 
@@ -22,10 +23,15 @@ export function SummaryCard({ summary, includeFixed, onHHChange }: SummaryCardPr
   const household = useGlobalState(s => s.selectedHousehold);
   const value = useSharedValue(0);
   const { expendingLimits } = useListExpendingLimitQ(null);
+  const { t } = useTranslation('common', { keyPrefix: 'dashboard' })
 
   const spent = includeFixed ? summary.totalSpent : summary.nonFixedSpent;
 
   const [sections, min, max] = useMemo(() => buildSections(expendingLimits || [], spent), [spent, expendingLimits])
+
+  const todayTotal = useMemo(() => {
+    return summary.todayPayments.reduce((count, payment) => count + payment.amount, 0);
+  }, [summary]);
 
   useEffect(() => {
     value.value = withTiming(spent)
@@ -34,15 +40,18 @@ export function SummaryCard({ summary, includeFixed, onHHChange }: SummaryCardPr
 
   return (
     <Card className="flex-col gap-4">
-      <Pressable onPress={onHHChange}>
-        <View className="flex-row items-center gap-1">
-          <P>{household?.name}</P>
-          <Entypo name="chevron-down" color="white" size={16} />
-        </View>
-      </Pressable>
+      <View className="flex-row items-center justify-between">
+        <Pressable onPress={onHHChange}>
+          <View className="flex-row items-center gap-1">
+            <P className="font-[500]">{household?.name}</P>
+            <Entypo name="chevron-down" color="white" size={16} />
+          </View>
+        </Pressable>
+        <P className="text-gray-600 mb-2">{t('today')} {formatPrice(todayTotal)}</P>
+      </View>
       <ExtraLarge className="text-success">{formatPrice(spent)}</ExtraLarge>
-      <StepBar 
-        value={value} 
+      <StepBar
+        value={value}
         min={min}
         max={max}
         sections={sections}

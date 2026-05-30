@@ -6,6 +6,7 @@ export interface IShortHousehold {
   name: string;
   image: string | null;
   updatedAt: Dayjs;
+  lastExecution: Dayjs;
 }
 
 export interface IHousehold extends IShortHousehold {

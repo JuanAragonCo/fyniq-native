@@ -3,6 +3,7 @@ import { DANGER } from "@/modules/common/consts/colors";
 import { formatPrice } from "@/modules/common/utils/format";
 import { IPayment } from "@/modules/payments/models";
 import Entypo from "@expo/vector-icons/Entypo";
+import FontAwesome6 from "@expo/vector-icons/FontAwesome6";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { View, Pressable as NativePressable } from "react-native";
@@ -100,6 +101,9 @@ export function Payment({ payment, onDelete }: PaymentProps) {
         <Animated.View onLayout={e => {
           setCardH(e.nativeEvent.layout.height)
         }} style={cardStyle} className="flex flex-row items-center bg-[#ffffff18] p-4 rounded-3xl">
+          <View style={{backgroundColor: payment.category.color}} className="w-[24] h-[24] rounded-md mr-2 justify-center items-center">
+            <FontAwesome6 name="dollar-sign" size={14} color="white"/>
+          </View>
           <View className="flex-1">
             {!!payment.name ? (
               <P className="font-bold">

@@ -26,6 +26,7 @@ export function useDeletePaymentM() {
 
       summary.nonFixedSpent -= !!payment.fixedPayment?.id ? 0 : payment.amount
       summary.totalSpent -= payment.amount
+      summary.todayPayments = summary.todayPayments.filter(payment => payment.id !== id);
 
       queryClient.setQueryData(HOUSEHOLD_SUMMARY_Q_KEY(hhId), summary)
     },

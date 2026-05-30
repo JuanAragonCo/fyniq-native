@@ -47,7 +47,11 @@ export function useAddPaymentM() {
         queryClient.setQueryData(HOUSEHOLD_SUMMARY_Q_KEY(hhId!), {
           totalSpent: currentSummary.totalSpent + amount,
           nonFixedSpent: currentSummary.nonFixedSpent + (fixedPaymentId ? 0 : amount),
-          lastPayment: newPayment
+          lastPayment: newPayment,
+          todayPayments: [
+            ...currentSummary.todayPayments,
+            newPayment
+          ]
         });
       }
 

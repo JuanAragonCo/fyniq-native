@@ -63,16 +63,16 @@ export function FixedPaymentCard({
         />
       </View>
       <View className="flex-1">
-        <H3>{name}</H3>
-        {reference && <P className="text-gray-400">Ref: {reference}</P>}
-        <P className="text-gray-400">{formatPrice(amount)}</P>
+        <H3 className={isPayed ? 'text-gray-600': undefined}>{name}</H3>
+        {reference && <P className={isPayed ? "text-gray-600" : "text-gray-400"}>Ref: {reference}</P>}
+        <P className={isPayed ? "text-gray-600" : "text-gray-400"}>{formatPrice(amount)}</P>
         {!isPayed && (
           dayCount < 0 ? (
-            <P className="text-destructive">{t('expiredDays', { days: Math.abs(dayCount) })}</P>
+            <P className="text-destructive">{t('expiredDays', { count: Math.abs(dayCount) })}</P>
           ) : dayCount === 0 ? (
             <P>{t('expiresToday')}</P>
           ) : (
-            <P>{t('expiresInDays', { days: dayCount })}</P>
+            <P>{t('expiresInDays', { count: dayCount })}</P>
           )
         )}
       </View>
