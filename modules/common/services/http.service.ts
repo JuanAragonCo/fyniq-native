@@ -49,14 +49,11 @@ class HttpService implements IHttpService {
     } catch (error: unknown) {
       testPrint(error, 'HttpError')
       const status = _.get(error, 'status')
-      if (status !== 401 && callCount < 2) {
+      if (status === 401 && callCount < 2) {
         const refreshToken = await this.lStorage.getItem(REFRESH_TOKEN_KEY)
         if (!refreshToken) throw error;
 
-        logger.debug("regreshTOken")
         const response = await this.axiosInstance.post('/auth/refresh', {refreshToken});
-        logger.debug({refreshToken})
-
 
         const tns = t.object({
           token: t.string('token'),
