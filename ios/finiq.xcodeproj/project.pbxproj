@@ -16,6 +16,10 @@
 		847D10787C76109DD730D72A /* libPods-finiq-dev.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 78B07A777CA046D1B19EB256 /* libPods-finiq-dev.a */; };
 		9D283514BD51BB8897550638 /* (null) in Frameworks */ = {isa = PBXBuildFile; };
 		A8A0304B8BB2D8FD05404E33 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 7428BE876CBE508382D8275C /* PrivacyInfo.xcprivacy */; };
+		B01460302FD1271600C60625 /* AddExpenseIntent.swift in Sources */ = {isa = PBXBuildFile; fileRef = B014602F2FD1270D00C60625 /* AddExpenseIntent.swift */; };
+		B01460312FD1271600C60625 /* AddExpenseIntent.swift in Sources */ = {isa = PBXBuildFile; fileRef = B014602F2FD1270D00C60625 /* AddExpenseIntent.swift */; };
+		B01460332FD127D000C60625 /* ExpenseShortcuts.swift in Sources */ = {isa = PBXBuildFile; fileRef = B01460322FD127C800C60625 /* ExpenseShortcuts.swift */; };
+		B01460342FD127D000C60625 /* ExpenseShortcuts.swift in Sources */ = {isa = PBXBuildFile; fileRef = B01460322FD127C800C60625 /* ExpenseShortcuts.swift */; };
 		B01BA62F2FB8FDAB0076A4AF /* GoogleService-Info.plist in Resources */ = {isa = PBXBuildFile; fileRef = B01BA62E2FB8FDAB0076A4AF /* GoogleService-Info.plist */; };
 		B01BA6342FBA83110076A4AF /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = F11748412D0307B40044C1D9 /* AppDelegate.swift */; };
 		B01BA6392FBA83110076A4AF /* Expo.plist in Resources */ = {isa = PBXBuildFile; fileRef = BB2F792C24A3F905000567C9 /* Expo.plist */; };
@@ -47,6 +51,8 @@
 		78B07A777CA046D1B19EB256 /* libPods-finiq-dev.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = "libPods-finiq-dev.a"; sourceTree = BUILT_PRODUCTS_DIR; };
 		851FA77097314081A10D2174 /* Roboto.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = file; name = Roboto.ttf; path = ../assets/fonts/Roboto.ttf; sourceTree = "<group>"; };
 		AA286B85B6C04FC6940260E9 /* SplashScreen.storyboard */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.storyboard; name = SplashScreen.storyboard; path = finiq/SplashScreen.storyboard; sourceTree = "<group>"; };
+		B014602F2FD1270D00C60625 /* AddExpenseIntent.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AddExpenseIntent.swift; sourceTree = "<group>"; };
+		B01460322FD127C800C60625 /* ExpenseShortcuts.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExpenseShortcuts.swift; sourceTree = "<group>"; };
 		B01BA62E2FB8FDAB0076A4AF /* GoogleService-Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = "GoogleService-Info.plist"; sourceTree = "<group>"; };
 		B01BA6492FBA83110076A4AF /* Fyniq.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Fyniq.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		B01BA64A2FBA83110076A4AF /* finiq-dev copy-Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; name = "finiq-dev copy-Info.plist"; path = "/Users/juanaragon/dev/per/households/react-native/develop/ios/finiq-dev copy-Info.plist"; sourceTree = "<absolute>"; };
@@ -92,6 +98,8 @@
 		13B07FAE1A68108700A75B9A /* finiq */ = {
 			isa = PBXGroup;
 			children = (
+				B01460322FD127C800C60625 /* ExpenseShortcuts.swift */,
+				B014602F2FD1270D00C60625 /* AddExpenseIntent.swift */,
 				B01BA62E2FB8FDAB0076A4AF /* GoogleService-Info.plist */,
 				F11748412D0307B40044C1D9 /* AppDelegate.swift */,
 				F11748442D0722820044C1D9 /* finiq-Bridging-Header.h */,
@@ -662,6 +670,8 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				B01460342FD127D000C60625 /* ExpenseShortcuts.swift in Sources */,
+				B01460312FD1271600C60625 /* AddExpenseIntent.swift in Sources */,
 				F11748422D0307B40044C1D9 /* AppDelegate.swift in Sources */,
 				75085AED7C4AFC6AB084B0FF /* ExpoModulesProvider.swift in Sources */,
 			);
@@ -671,6 +681,8 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				B01460332FD127D000C60625 /* ExpenseShortcuts.swift in Sources */,
+				B01460302FD1271600C60625 /* AddExpenseIntent.swift in Sources */,
 				B01BA6342FBA83110076A4AF /* AppDelegate.swift in Sources */,
 				2EEF89D461F8386FE089243D /* ExpoModulesProvider.swift in Sources */,
 			);
@@ -695,6 +707,7 @@
 				GCC_PREPROCESSOR_DEFINITIONS = (
 					"$(inherited)",
 					"FB_SONARKIT_ENABLED=1",
+					"FYNIQ_DEV=1",
 				);
 				GCC_VERSION = "";
 				INFOPLIST_FILE = finiq/Info.plist;
@@ -715,6 +728,7 @@
 				PRODUCT_BUNDLE_IDENTIFIER = com.mssnapps.fyniq.dev;
 				PRODUCT_NAME = households;
 				PROVISIONING_PROFILE_SPECIFIER = "";
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "$(inherited) DEBUG FYNIQ_DEV";
 				SWIFT_OBJC_BRIDGING_HEADER = "finiq/finiq-Bridging-Header.h";
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
 				SWIFT_VERSION = 5.0;
@@ -735,6 +749,17 @@
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = PG3JAMH54L;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"COCOAPODS=1",
+					"$(inherited)",
+					"SD_WEBP=1",
+					"$(inherited)",
+					"PB_FIELD_32BIT=1",
+					"PB_NO_PACKED_STRUCTS=1",
+					"PB_ENABLE_MALLOC=1",
+					"FYNIQ_DEV=1",
+				);
 				GCC_VERSION = "";
 				INFOPLIST_FILE = finiq/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = "Fyniq: Dev";
@@ -754,6 +779,7 @@
 				PRODUCT_BUNDLE_IDENTIFIER = com.mssnapps.fyniq.dev;
 				PRODUCT_NAME = households;
 				PROVISIONING_PROFILE_SPECIFIER = "";
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = FYNIQ_DEV;
 				SWIFT_OBJC_BRIDGING_HEADER = "finiq/finiq-Bridging-Header.h";
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2";

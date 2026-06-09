@@ -3,7 +3,6 @@ import { HttpConfig, IHttpService, IStorage } from "../model";
 import axios, { AxiosInstance, AxiosResponse } from 'axios';
 import { lStorage } from "./storage.service";
 import { t } from "@juanaragon-co/transformer";
-import { logger } from "./logger.service";
 import _ from "lodash";
 
 function testPrint(o: unknown, key: string) {

@@ -2,7 +2,7 @@ import { H3, H4, Small } from "../common/ui/Typography";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useHouseholdsQ } from "@/modules/households/hooks/queries";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { useRouter } from "expo-router";
+import { useLocalSearchParams, useRouter } from "expo-router";
 import { Loading } from "../common/loading";
 import { Pressable, Switch, View } from "react-native";
 import { Header } from "../common/header";
@@ -40,7 +40,27 @@ export function HomePage() {
   const { showKeyboard } = useKeyboard();
   const [includeFixed, setIncludeFixed] = useState(true);
   const setNewPayment = useAddPaymentState(s => s.setPayment);
+  const setPrePayment = useAddPaymentState(s => s.setPrePayment);
   const scrollProgress = useSharedValue(0);
+  const params = useLocalSearchParams<{ amount?: string, name?: string }>();
+  const [processedPayments, setProcessedPayments] = useState([] as string[]);
+
+  useEffect(() => {
+    const name = params['name']
+    const rawAmount = params['amount']
+    const amount = Number(rawAmount);
+
+    if (name && processedPayments.includes(name)) return console.log("payment handled");
+    if (!name || Number.isNaN(amount)) return console.log({ cacelled: { name, rawAmount } });
+
+    setTimeout(() => {
+      setPrePayment(amount, name)
+      addPaymentRef.current?.expand()
+      setProcessedPayments(s => ([...s, name]));
+    }, 400)
+
+
+  }, [params, setPrePayment, setProcessedPayments, processedPayments]);
 
   const scrollHandler = useAnimatedScrollHandler((event) => {
     scrollProgress.value = event.contentOffset.y

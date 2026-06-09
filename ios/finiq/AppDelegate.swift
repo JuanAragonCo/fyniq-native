@@ -14,6 +14,9 @@ class AppDelegate: ExpoAppDelegate {
     _ application: UIApplication,
     didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]? = nil
   ) -> Bool {
+    if #available(iOS 18.0, *) {
+      ExpenseShortcuts.updateAppShortcutParameters()
+    }
     FirebaseApp.configure()
     let delegate = ReactNativeDelegate()
     let factory = ExpoReactNativeFactory(delegate: delegate)

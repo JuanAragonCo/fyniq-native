@@ -4,16 +4,20 @@ import { create } from "zustand";
 
 interface AddPaymentState {
   addPayment: {
-    id: string;
+    id?: string;
     amount: number;
     name: string;
-    category: ICategory;
+    category?: ICategory;
   } | null;
   setPayment: (fixedPayment: IFixedPayment | null) => void
+  setPrePayment: (amount: number, name: string) => void
 }
 
 export const useAddPaymentState = create<AddPaymentState>(set => ({
   addPayment: null,
+  setPrePayment(amount, name) {
+    set({addPayment: {name, amount}})
+  },
   setPayment(fixedPayment) {
     set({
       addPayment: fixedPayment && {

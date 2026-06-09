@@ -85,12 +85,12 @@ export const AddPaymentSheet = forwardRef<BottomSheet, AddPaymentSheetProps>(fun
           <CBigInput error={errors.amount?.message} placeholder="Amount" ref={inputRef} isNumber control={control} name="amount" />
           <CBigInput placeholder="Name" control={control} name="name" />
         </View>
-        {!!defaultPayment ? (
+        {!!defaultPayment?.category ? (
           <View className="flex-row items-center px-4">
             <View className="flex-1 justify-center items-start">
               <CategoryChip color={defaultPayment.category.color || "red"}>{defaultPayment.category.name}</CategoryChip>
             </View>
-            <Button onPress={() => handleCategoryPress(defaultPayment.category.id)}>
+            <Button onPress={() => handleCategoryPress(defaultPayment.category!.id)}>
               <Text>Add payment</Text>
             </Button>
           </View>
