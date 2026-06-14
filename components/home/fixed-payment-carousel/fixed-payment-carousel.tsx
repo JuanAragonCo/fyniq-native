@@ -9,7 +9,6 @@ import { IFixedPayment } from "@/modules/fixed-payment/models";
 import dayjs from "dayjs";
 import CronExpressionParser from "cron-parser";
 import { useGlobalState } from "@/modules/common/state";
-import { cronDays } from "@/modules/common/utils/cron/cron-format";
 
 export const screenWidth = Dimensions.get('screen').width;
 

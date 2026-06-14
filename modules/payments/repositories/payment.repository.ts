@@ -26,8 +26,28 @@ class PaymentRepository {
     await this.rest.delete(`/payments/${hhId}/${id}`)
   }
 
-  listAll: (dto: ListPaymentsDTO) => Promise<IPagination<IPayment[]>> = async ({hhId, select, skip}) => {
-    const response = await this.rest.get(`/payments/${hhId}?select=${select}&skip=${skip}`)
+  listAll: (dto: ListPaymentsDTO) => Promise<IPagination<IPayment[]>> = async ({hhId, select, skip, search, categoryId, fixedPaymentId}) => {
+
+    const searchParams = new URLSearchParams();
+    searchParams.set('select', String(select))
+    searchParams.set('skip', String(skip))
+    if (search) {
+      searchParams.set('search', search)
+    }
+    if (categoryId) {
+      searchParams.set('categoryId', categoryId)
+    }
+    if (fixedPaymentId) {
+      searchParams.set('fixedPaymentId', fixedPaymentId)
+    }
+
+
+    const response = await this.rest.get(`/payments/${hhId}?${searchParams.toString()}`)
+
+    console.log({
+      sp: searchParams.toString(),
+      results: response
+    })
 
     const tns = t.object({
       data: t.array(t.object(paymentTns), {key: 'data'}),

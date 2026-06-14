@@ -3,7 +3,6 @@ import Entypo from '@expo/vector-icons/Entypo';
 import { createAnimatedComponent, interpolate, useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated';
 import { useEffect } from 'react';
 import MaterialIcons from '@expo/vector-icons/MaterialCommunityIcons';
-import { BG_DARK } from '@/modules/common/consts/colors';
 
 const AnimatedEntypo = createAnimatedComponent(Entypo);
 const AMIcons = createAnimatedComponent(MaterialIcons);

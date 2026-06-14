@@ -17,7 +17,8 @@ export function useCreateHouseholdM() {
             ...newHouse,
             members: [],
             id: 'mokc-id',
-            updatedAt: dayjs()
+            updatedAt: dayjs(),
+            lastExecution: dayjs()
           }]
         }
       )

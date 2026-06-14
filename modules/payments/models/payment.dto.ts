@@ -7,4 +7,7 @@ export interface ListPaymentsDTO {
   hhId: string;
   skip: number;
   select: number;
+  search?: string;
+  categoryId?: string;
+  fixedPaymentId?: string;
 }

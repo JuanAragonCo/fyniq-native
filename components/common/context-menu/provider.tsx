@@ -51,7 +51,7 @@ export function ContextMenuProvider({ children, animationTime = DEFAULT_ANIMATIO
       'worklet'
       progress.value = withTiming(1, {duration: animationTime});
     })
-  }, [progress, animationTime]);
+  }, [progress, animationTime, containerWidth]);
 
   const value = useMemo(() => ({
     show

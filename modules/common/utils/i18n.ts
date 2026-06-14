@@ -14,19 +14,30 @@ use(
       common: {
         listPayments: {
           listPayments: "List Payments",
-          fetching: 'Fetching...'
+          fetching: 'Fetching payments...',
+          paymentsNotFound: "Payments not found",
+          filters: {
+            category: 'Category',
+            search: 'Search payments',
+            applyFilters: 'Apply Filters',
+            fixedPayments: 'Fixed Payments',
+            cancel: 'Cancel',
+            resetFilters: 'Reset filters'
+          }
         },
         common: {
           confirm: 'Confirm',
           cancel: 'Cancel',
-          loading: 'Loading'
+          loading: 'Loading',
+          dashboard: 'Dashboard',
+          settings: 'Settings'
         },
         quickstart: {
-            welcomeToFyniq: 'Welcome to Fyniq!',
-            fyniqWillHelpYou: "Track your spending together with family, friends, or roommates.",
-            toUseFyniq: "To get started, create your first Household.",
-            householdsAre: "Households help you and your favorite people stay on top of shared spending.",
-            getStarted: "Get started!"
+          welcomeToFyniq: 'Welcome to Fyniq!',
+          fyniqWillHelpYou: "Track your spending together with family, friends, or roommates.",
+          toUseFyniq: "To get started, create your first Household.",
+          householdsAre: "Households help you and your favorite people stay on top of shared spending.",
+          getStarted: "Get started!"
         },
         createHousehold: {
           householdCreated: "Created!",

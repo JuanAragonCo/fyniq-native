@@ -1,6 +1,6 @@
 import { Card } from "@/components/common/card";
 import { StepBar } from "@/components/common/step-bar/step-bar";
-import { ExtraLarge, P, Small } from "@/components/common/ui/Typography";
+import { ExtraLarge, P } from "@/components/common/ui/Typography";
 import { useGlobalState } from "@/modules/common/state";
 import { buildSections } from "@/modules/common/utils/build-section";
 import { formatPrice } from "@/modules/common/utils/format";
