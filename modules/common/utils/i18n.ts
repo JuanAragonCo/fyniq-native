@@ -17,12 +17,14 @@ use(
           fetching: 'Fetching payments...',
           paymentsNotFound: "Payments not found",
           filters: {
-            category: 'Category',
+            categories: 'Categories',
             search: 'Search payments',
             applyFilters: 'Apply Filters',
             fixedPayments: 'Fixed Payments',
             cancel: 'Cancel',
-            resetFilters: 'Reset filters'
+            resetFilters: 'Reset filters',
+            disabled: "Disabled while filtering by fixed payments",
+            filterBy: 'Filter By'
           }
         },
         common: {
