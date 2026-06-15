@@ -79,7 +79,7 @@ export function ListPaymentsScreen() {
           <SectionList
             ListEmptyComponent={<View className="flex-1 p-4">{isFetching ? null : <P className="text-center text-gray-400">{t('paymentsNotFound')}</P>}</View>}
             onScroll={scrollHandler}
-            onEndReached={() => fetchNextPage()}
+            onEndReached={() => !isFetching && fetchNextPage}
             className="flex-1"
             ListFooterComponent={() =>
               isFetching ? (

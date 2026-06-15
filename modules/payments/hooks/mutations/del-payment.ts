@@ -33,8 +33,8 @@ export function useDeletePaymentM() {
     onSettled(_data, _error, { hhId }) {
       queryClient.invalidateQueries({ queryKey: RECENT_PAYMENTS_QK(hhId) })
       queryClient.invalidateQueries({ queryKey: HOUSEHOLD_SUMMARY_Q_KEY(hhId) })
-      queryClient.invalidateQueries({queryKey: LIST_FIXED_PAYMENTS_QK(hhId)})
-      queryClient.invalidateQueries({queryKey: ALL_PAYMENTS_QK(hhId)})
+      queryClient.invalidateQueries({ queryKey: LIST_FIXED_PAYMENTS_QK(hhId) })
+      queryClient.invalidateQueries({ queryKey: ALL_PAYMENTS_QK(hhId) })
     }
   });
 

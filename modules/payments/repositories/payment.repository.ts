@@ -44,11 +44,6 @@ class PaymentRepository {
 
     const response = await this.rest.get(`/payments/${hhId}?${searchParams.toString()}`)
 
-    console.log({
-      sp: searchParams.toString(),
-      results: response
-    })
-
     const tns = t.object({
       data: t.array(t.object(paymentTns), {key: 'data'}),
       nextCursor: t.number('nextCursor'),

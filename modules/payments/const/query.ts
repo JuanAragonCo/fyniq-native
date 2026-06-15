@@ -8,5 +8,7 @@ export const RECENT_PAYMENTS_QK = (hhId: string) => [hhId, 'recent-payments'];
 export const ALL_PAYMENTS_QK = (hhId: string, filters?: Filters) => filters ? [
   'all-payments',
   hhId,
-  filters
+  filters.search || 'search',
+  filters.categoryId || 'categoryId',
+  filters.fixedPaymentId || 'fixedPaymentId'
 ] : ['all-payments', hhId];

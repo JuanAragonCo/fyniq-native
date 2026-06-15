@@ -50,8 +50,8 @@ export function HomePage() {
     const rawAmount = params['amount']
     const amount = Number(rawAmount);
 
-    if (name && processedPayments.includes(name)) return console.log("payment handled");
-    if (!name || Number.isNaN(amount)) return console.log({ cacelled: { name, rawAmount } });
+    if (name && processedPayments.includes(name)) return;
+    if (!name || Number.isNaN(amount)) return;
 
     setTimeout(() => {
       setPrePayment(amount, name)
