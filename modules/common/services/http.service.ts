@@ -5,16 +5,6 @@ import { lStorage } from "./storage.service";
 import { t } from "@juanaragon-co/transformer";
 import _ from "lodash";
 
-function testPrint(o: unknown, key: string) {
-  if (o && typeof o === 'object') {
-    for (const [k,v] of Object.entries(o)) {
-      testPrint(v, `${key} -> ${k}`);
-    }
-  } else {
-    console.log(`${key} -> ${o}`)
-  }
-}
-
 class HttpService implements IHttpService {
 
   axiosInstance: AxiosInstance;
@@ -46,7 +36,6 @@ class HttpService implements IHttpService {
         },
       });
     } catch (error: unknown) {
-      testPrint(error, 'HttpError')
       const status = _.get(error, 'status')
       if (status === 401 && callCount < 2) {
         const refreshToken = await this.lStorage.getItem(REFRESH_TOKEN_KEY)
@@ -64,6 +53,8 @@ class HttpService implements IHttpService {
         this.lStorage.setItem(TOKEN_KEY, result.token);
 
         return this.executeCall(callable, config, callCount + 1);
+      } else if (status === 401) {
+        return {data: null as T, status: 401} as AxiosResponse<T,D,H>;
       }
       throw error;
     }

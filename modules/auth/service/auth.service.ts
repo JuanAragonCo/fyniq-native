@@ -5,7 +5,6 @@ import { lStorage } from "@/modules/common/services/storage.service";
 import { IProfile, IProfileRepository } from "@/modules/profile/models";
 import { profileRepository } from "@/modules/profile/repositories/profile.repository";
 import { REFRESH_TOKEN_KEY, TOKEN_KEY } from "@/modules/common/consts";
-import { logger } from "@/modules/common/services/logger.service";
 import { getApp } from '@react-native-firebase/app';
 import { getMessaging } from '@react-native-firebase/messaging';
 import { DeviceInfo} from 'react-native-device-info';
@@ -56,13 +55,7 @@ export class AuthService {
     const token = await this.lStorage.getItem(TOKEN_KEY);
     if (!token) return null;
 
-    try {
-      const user = await this.profileRepository.getUser();
-      return user;
-    } catch(err) {
-      logger.error({authError: err})
-      return null;
-    }
+    return await this.profileRepository.getUser();
   }
 
   logOut: (dto: LogoutDTO) => Promise<void> = async (dto) => {
