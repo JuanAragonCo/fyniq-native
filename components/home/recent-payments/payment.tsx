@@ -1,14 +1,15 @@
+import { useGPaymentState } from "@/components/common/payment-counter/state";
 import { P } from "@/components/common/ui/Typography";
-import { DANGER } from "@/modules/common/consts/colors";
+import { ACCENT_LIGHT_COLOR, DANGER } from "@/modules/common/consts/colors";
 import { formatPrice } from "@/modules/common/utils/format";
 import { IPayment } from "@/modules/payments/models";
 import Entypo from "@expo/vector-icons/Entypo";
 import FontAwesome6 from "@expo/vector-icons/FontAwesome6";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { View, Pressable as NativePressable } from "react-native";
 import { Gesture, GestureDetector } from "react-native-gesture-handler";
-import Animated, { interpolate, useAnimatedStyle, useSharedValue, withTiming } from "react-native-reanimated";
+import Animated, { interpolate, interpolateColor, useAnimatedStyle, useSharedValue, withTiming } from "react-native-reanimated";
 import { scheduleOnRN, scheduleOnUI } from "react-native-worklets";
 
 const Pressable = Animated.createAnimatedComponent(NativePressable);
@@ -16,6 +17,8 @@ const Pressable = Animated.createAnimatedComponent(NativePressable);
 const SPACE = 8;
 const THRESHOLD = 40;
 const VEL_THRESHOLD = 400;
+
+const SELECT_DURATON = 150;
 
 function getMin(cardH: number) {
   'worklet'
@@ -31,8 +34,20 @@ export function Payment({ payment, onDelete }: PaymentProps) {
   const offset = useSharedValue(0);
   const [cardH, setCardH] = useState(0);
   const start = useSharedValue(0);
+  const gState = useGPaymentState(s => s.payments[payment.id])
+  const addGValue = useGPaymentState(s => s.addValue);
+  const hasPayments = useGPaymentState(s => s.hasPayments);
 
   const delProg = useSharedValue(0);
+  const selectProg = useSharedValue(0);
+
+  useEffect(() => {
+    if (typeof gState === 'number') {
+      selectProg.value = withTiming(1, {duration: SELECT_DURATON});
+    } else {
+      selectProg.value = withTiming(0, {duration: SELECT_DURATON});
+    }
+  }, [gState, selectProg]);
 
   const handleDeletion = () => {
     scheduleOnUI(() => {
@@ -47,7 +62,9 @@ export function Payment({ payment, onDelete }: PaymentProps) {
   const panGesture = Gesture.Pan()
     .activeOffsetX([-10, 10])
     .failOffsetY([-10, 10])
-    .simultaneousWithExternalGesture(Gesture.Native())
+    .simultaneousWithExternalGesture(
+      Gesture.Native(),
+    )
     .onStart(() => {
       start.value = offset.value;
     })
@@ -79,9 +96,11 @@ export function Payment({ payment, onDelete }: PaymentProps) {
   const cardStyle = useAnimatedStyle(() => ({
     position: cardH ? 'absolute' : 'relative',
     transform: [
-      { translateX: offset.value }
-    ]
-
+      { translateX: offset.value },
+      {scale: interpolate(selectProg.value, [0,1], [1, 0.95])}
+    ],
+    borderWidth: 2,
+    borderColor: interpolateColor(selectProg.value, [0, 1], ['transparent', ACCENT_LIGHT_COLOR])
   }));
 
   const buttonStyle = useAnimatedStyle(() => ({
@@ -95,14 +114,29 @@ export function Payment({ payment, onDelete }: PaymentProps) {
     opacity: interpolate(offset.value, [0, getMin(cardH)], [0, 1])
   }))
 
+  const tapGesture = Gesture.Tap().onEnd(() => {
+    if (!hasPayments) return;
+    scheduleOnRN(addGValue, payment.id, payment.amount)
+  })
+
+  const lpGesture = Gesture.LongPress().onStart(() => {
+    scheduleOnRN(addGValue, payment.id, payment.amount)
+  })
+
+  const mainGesture = Gesture.Race(
+    panGesture,
+    lpGesture,
+    tapGesture
+  )
+
   return (
-    <GestureDetector gesture={panGesture}>
+    <GestureDetector gesture={mainGesture}>
       <Animated.View style={containerStyle}>
         <Animated.View onLayout={e => {
           setCardH(e.nativeEvent.layout.height)
         }} style={cardStyle} className="flex flex-row items-center bg-[#ffffff18] p-4 rounded-3xl">
-          <View style={{backgroundColor: payment.category.color}} className="w-[24] h-[24] rounded-md mr-2 justify-center items-center">
-            <FontAwesome6 name="dollar-sign" size={14} color="white"/>
+          <View style={{ backgroundColor: payment.category.color }} className="w-[24] h-[24] rounded-md mr-2 justify-center items-center">
+            <FontAwesome6 name="dollar-sign" size={14} color="white" />
           </View>
           <View className="flex-1">
             {!!payment.name ? (
@@ -122,7 +156,7 @@ export function Payment({ payment, onDelete }: PaymentProps) {
             {formatPrice(payment.amount)}
           </P>
         </Animated.View>
-        <View style={{height: 16 }}/>
+        <View style={{ height: 16 }} />
         <Pressable onPress={handleDeletion} style={buttonStyle}>
           {({ pressed }) => (
             <View style={{ width: cardH - 2 * SPACE, height: cardH - 2 * SPACE, backgroundColor: pressed ? '#960000' : DANGER, borderRadius: 16 }} className="justify-center items-center">

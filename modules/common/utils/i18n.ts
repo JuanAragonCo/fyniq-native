@@ -12,6 +12,9 @@ use(
   resources: {
     en: {
       common: {
+        paymentCounter: {
+          total: "Total"
+        },
         listPayments: {
           listPayments: "List Payments",
           fetching: 'Fetching payments...',

@@ -1,4 +1,5 @@
 import { Loading } from "@/components/common/loading";
+import { PaymentCounter } from "@/components/common/payment-counter";
 import { useAuthValidationQ } from "@/modules/auth/hook/queries";
 import { getMessaging } from "@react-native-firebase/messaging";
 import { Stack, useRouter } from "expo-router";
@@ -30,8 +31,11 @@ export default function AuthLayout() {
   }
 
   return (
-    <Stack initialRouteName="home" screenOptions={{ headerShown: false }}>
-      <Stack.Screen name="home" />
-    </Stack>
+    <>
+      <Stack initialRouteName="home" screenOptions={{ headerShown: false }}>
+        <Stack.Screen name="home" />
+      </Stack>
+      <PaymentCounter />
+    </>
   );
 }
