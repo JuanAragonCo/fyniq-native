@@ -16,6 +16,7 @@ import { KeyboardView } from "@/modules/common/hooks/use-keyboard/view";
 import BottomSheet from "@gorhom/bottom-sheet";
 import { FilterSheet } from "./filter-sheet";
 import { useFilterState } from "./filter-state";
+import { appStyle } from "@/modules/common/consts/style";
 
 const SectionList = Reanimated.createAnimatedComponent(RNSectionList) as unknown as typeof RNSectionList
 
@@ -77,14 +78,14 @@ export function ListPaymentsScreen() {
         <View className="flex-1">
           <ScrollShadow progress={offsetY} />
           <SectionList
-            ListEmptyComponent={<View className="flex-1 p-4">{isFetching ? null : <P className="text-center text-gray-400">{t('paymentsNotFound')}</P>}</View>}
+            ListEmptyComponent={<View className="flex-1 p-4">{isFetching ? null : <P style={{ color: appStyle.color.muted }} className="text-center">{t('paymentsNotFound')}</P>}</View>}
             onScroll={scrollHandler}
             onEndReached={() => !isFetching && fetchNextPage()}
             className="flex-1"
             ListFooterComponent={() =>
               isFetching ? (
                 <View className='p-4'>
-                  <P className='text-center text-gray-400'>{t('fetching')}</P>
+                  <P style={{ color: appStyle.color.muted }} className='text-center'>{t('fetching')}</P>
                 </View>
               ) : null
 

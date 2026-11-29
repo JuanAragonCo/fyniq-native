@@ -8,7 +8,7 @@ interface CardProps {
 }
 export function Card({ children, className, style }: CardProps) {
   return (
-    <View style={style} className={twMerge("p-4 bg-background rounded-2xl", className)}>
+    <View style={style} className={twMerge("p-4 bg-whiteCard rounded-3xl", className)}>
       {children}
     </View>
   );

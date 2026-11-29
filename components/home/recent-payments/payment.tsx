@@ -1,6 +1,7 @@
 import { useGPaymentState } from "@/components/common/payment-counter/state";
 import { P } from "@/components/common/ui/Typography";
 import { ACCENT_LIGHT_COLOR, DANGER } from "@/modules/common/consts/colors";
+import { appStyle } from "@/modules/common/consts/style";
 import { formatPrice } from "@/modules/common/utils/format";
 import { IPayment } from "@/modules/payments/models";
 import Entypo from "@expo/vector-icons/Entypo";
@@ -134,7 +135,7 @@ export function Payment({ payment, onDelete }: PaymentProps) {
       <Animated.View style={containerStyle}>
         <Animated.View onLayout={e => {
           setCardH(e.nativeEvent.layout.height)
-        }} style={cardStyle} className="flex flex-row items-center bg-[#ffffff18] p-4 rounded-3xl">
+        }} style={[cardStyle, { padding: appStyle.spacing.card, borderRadius: appStyle.radius.card }]} className="flex flex-row items-center bg-whiteCard">
           <View style={{ backgroundColor: payment.category.color }} className="w-[24] h-[24] rounded-md mr-2 justify-center items-center">
             <FontAwesome6 name="dollar-sign" size={14} color="white" />
           </View>
@@ -148,11 +149,11 @@ export function Payment({ payment, onDelete }: PaymentProps) {
                 {t('payment', { category: payment.category.name })}
               </P>
             )}
-            <P className="text-gray-400">
+            <P style={{ color: appStyle.color.muted }}>
               {payment.paymentDate.format('DD MMM YYYY')}
             </P>
           </View>
-          <P className="font-bold text-success">
+          <P className="font-bold text-foreground">
             {formatPrice(payment.amount)}
           </P>
         </Animated.View>

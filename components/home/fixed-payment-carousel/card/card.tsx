@@ -1,5 +1,5 @@
 import { Card } from "@/components/common/card";
-import { H3, P } from "@/components/common/ui/Typography";
+import { H4, P } from "@/components/common/ui/Typography";
 import { formatPrice } from "@/modules/common/utils/format";
 import { IFixedPayment } from "@/modules/fixed-payment/models";
 import Entypo from "@expo/vector-icons/Entypo";
@@ -13,10 +13,11 @@ import Clipboard from "@react-native-clipboard/clipboard";
 import { notificationService } from "@/modules/common/services/notification.service";
 import { twMerge } from "tailwind-merge";
 import { awesome, feather, material } from "./icons-utils";
+import { fixedPaymentCardTheme as theme } from "./theme";
 
 
-export const CARD_W = 168;
-export const CARD_H = 170;
+export const CARD_W = theme.size.width;
+export const CARD_H = theme.size.height;
 
 interface FixedPaymentCardProps {
   payment: IFixedPayment & { dayCount: number };
@@ -46,38 +47,67 @@ export function FixedPaymentCard({
   ]), [url, reference, t, onPress, isPayed]);
 
   return (
-    <Card style={{ width: CARD_W, height: CARD_H }} className="p-2 flex flex-col gap-2">
-      <View className="flex-row w-full items-center gap-1 justify-between">
-        <CategoryChip className="flex-shrink" color={category.color || "#fff"}>{category.name}</CategoryChip>
+    <Card
+      style={{
+        width: CARD_W,
+        height: CARD_H,
+        padding: theme.spacing.padding,
+        borderRadius: theme.radius.card,
+        gap: theme.spacing.section,
+      }}
+      className="flex flex-col justify-between bg-whiteCard"
+    >
+      <View className="flex-row w-full items-center justify-between" style={{ gap: theme.spacing.action }}>
+        <CategoryChip
+          className={twMerge("flex-shrink", theme.className.category)}
+          color={category.color || theme.color.categoryFallback}
+        >
+          {category.name}
+        </CategoryChip>
         <ContextMenu
           items={items}
           renderButton={({ show }) => (
             <Pressable onPress={show}>
               {({ pressed }) => (
-                <View className={twMerge(["justify-center items-center p-3 rounded-full", pressed && 'bg-background-dark'])}>
-                  <Entypo size={18} color="white" name="dots-three-vertical" />
+                <View
+                  style={{ padding: theme.spacing.menuPadding }}
+                  className={twMerge(["justify-center items-center rounded-full", pressed && 'bg-background-dark'])}
+                >
+              <Entypo size={theme.size.categoryIcon} color={theme.color.icon} name="dots-three-vertical" />
                 </View>
               )}
             </Pressable>
           )}
         />
       </View>
-      <View className="flex-1">
-        <H3 className={isPayed ? 'text-gray-600': undefined}>{name}</H3>
-        {reference && <P className={isPayed ? "text-gray-600" : "text-gray-400"}>Ref: {reference}</P>}
-        <P className={isPayed ? "text-gray-600" : "text-gray-400"}>{formatPrice(amount)}</P>
+      <View style={{ gap: theme.spacing.content }}>
+        <H4 numberOfLines={1} style={{ fontSize: theme.typography.name, color: isPayed ? theme.color.paid : theme.color.text }}>{name}</H4>
+        <P numberOfLines={1} style={{ fontSize: theme.typography.amount, lineHeight: theme.typography.amountLineHeight, fontWeight: "700", color: isPayed ? theme.color.paid : theme.color.text }}>
+          {formatPrice(amount)}
+        </P>
+        {reference && <P numberOfLines={1} style={{ fontSize: theme.typography.detail, color: theme.color.muted }}>Ref: {reference}</P>}
         {!isPayed && (
-          dayCount < 0 ? (
-            <P className="text-destructive">{t('expiredDays', { count: Math.abs(dayCount) })}</P>
-          ) : dayCount === 0 ? (
-            <P>{t('expiresToday')}</P>
-          ) : (
-            <P>{t('expiresInDays', { count: dayCount })}</P>
-          )
+          <P style={{ fontSize: theme.typography.detail, color: dayCount < 0 ? theme.color.overdue : theme.color.muted }}>
+            {dayCount < 0
+              ? t('expiredDays', { count: Math.abs(dayCount) })
+              : dayCount === 0
+                ? t('expiresToday')
+                : t('expiresInDays', { count: dayCount })}
+          </P>
         )}
       </View>
-      <View className="flex-row justify-end">
-        <Pressable disabled={isPayed} onPress={onPress}>
+      <View
+        className="flex-row justify-end items-center border-t"
+        style={{
+          borderColor: theme.color.separator,
+          borderTopWidth: theme.border.width,
+          paddingTop: theme.spacing.footerTop,
+        }}
+      >
+        <Pressable disabled={isPayed} onPress={onPress} className="flex-row items-center" style={{ gap: theme.spacing.action }}>
+          <P style={{ fontSize: theme.typography.detail, color: isPayed ? theme.color.paid : theme.color.muted }}>
+            {isPayed ? 'Paid' : t('markAsPaid')}
+          </P>
           <CardToggle value={isPayed} />
         </Pressable>
       </View>

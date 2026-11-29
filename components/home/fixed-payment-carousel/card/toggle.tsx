@@ -2,6 +2,7 @@ import { View } from 'react-native';
 import Entypo from '@expo/vector-icons/Entypo';
 import { createAnimatedComponent, interpolate, useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated';
 import { useEffect } from 'react';
+import { fixedPaymentCardTheme as theme } from "./theme";
 import MaterialIcons from '@expo/vector-icons/MaterialCommunityIcons';
 
 const AnimatedEntypo = createAnimatedComponent(Entypo);
@@ -33,9 +34,9 @@ export function CardToggle({ value }: CardToggleProps) {
 
 
   return (
-    <View className='w-[28px] h-[28px]'>
-      <AnimatedEntypo style={offStyle} name="circle" className="absolute top-0 left-0" size={28} color="white" />
-      <AMIcons style={onStyle} name="check-circle-outline" className="absolute top-0 left-0" size={29} color="#4a5565" />
+    <View style={{ width: theme.size.toggle, height: theme.size.toggle }}>
+      <AnimatedEntypo style={offStyle} name="circle" className="absolute top-0 left-0" size={theme.size.toggle} color={theme.color.icon} />
+      <AMIcons style={onStyle} name="check-circle-outline" className="absolute top-0 left-0" size={theme.size.toggle} color={theme.color.paid} />
     </View>
   );
 }

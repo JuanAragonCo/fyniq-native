@@ -12,6 +12,7 @@ import { useEffect, useMemo } from "react";
 import { useTranslation } from "react-i18next";
 import { Pressable, View } from "react-native";
 import { useSharedValue, withTiming } from "react-native-reanimated";
+import { appStyle } from "@/modules/common/consts/style";
 
 interface SummaryCardProps {
   summary: IHouseholdSummary;
@@ -39,7 +40,7 @@ export function SummaryCard({ summary, includeFixed, onHHChange }: SummaryCardPr
 
 
   return (
-    <Card className="flex-col gap-4">
+    <Card className="flex-col gap-4 bg-whiteCard">
       <View className="flex-row items-center justify-between">
         <Pressable onPress={onHHChange}>
           <View className="flex-row items-center gap-1">
@@ -47,9 +48,9 @@ export function SummaryCard({ summary, includeFixed, onHHChange }: SummaryCardPr
             <Entypo name="chevron-down" color="white" size={16} />
           </View>
         </Pressable>
-        <P className="text-gray-600 mb-2">{t('today')} {formatPrice(todayTotal)}</P>
+        <P style={{ color: appStyle.color.muted, marginBottom: 8 }}>{t('today')} {formatPrice(todayTotal)}</P>
       </View>
-      <ExtraLarge className="text-success">{formatPrice(spent)}</ExtraLarge>
+      <ExtraLarge className="text-foreground">{formatPrice(spent)}</ExtraLarge>
       <StepBar
         value={value}
         min={min}

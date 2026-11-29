@@ -8,6 +8,6 @@ interface CategoryChipProps {
 }
 export function CategoryChip({children, color, className}: CategoryChipProps) {
   return (
-  <H4 numberOfLines={1} style={{backgroundColor: color}} className={twMerge(["p-2 rounded-xl text-black", className])}>{children}</H4>
+  <H4 numberOfLines={1} style={{backgroundColor: color}} className={twMerge(["p-2 rounded-xl text-sm font-medium text-black", className])}>{children}</H4>
   );
 }

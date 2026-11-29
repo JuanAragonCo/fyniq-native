@@ -64,7 +64,7 @@ function FixedPaymentCarouselComponent({ onAddPayment }: FixedPaymentCarouselPro
       <H3 className="px-4">{t('fixedPayments')}</H3>
       <Carousel
         key={carouselHeight}
-        style={{ width: '100%' }}
+        style={{ width: screenWidth, alignSelf: 'stretch' }}
         width={CARD_W + 16}
         height={CARD_H + 16}
         windowSize={6}

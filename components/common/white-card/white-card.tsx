@@ -8,7 +8,7 @@ interface WhiteCardProps {
 }
 export function WhiteCard({ children, className }: WhiteCardProps) {
   return (
-    <View className={twMerge("p-4 bg-whiteCard rounded-2xl", className)}>
+    <View className={twMerge("p-4 bg-whiteCard rounded-3xl", className)}>
       {children}
     </View>
   );
