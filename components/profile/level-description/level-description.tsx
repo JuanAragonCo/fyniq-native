@@ -8,12 +8,14 @@ import { View } from "react-native";
 import MaterialCommunityIcons from "@expo/vector-icons/MaterialCommunityIcons";
 import { Text } from "@/components/common/ui/Text";
 import { Button } from "@/components/common/ui/Button";
+import { useAppTheme } from "@/modules/common/theme/use-app-theme";
 
 interface LevelDescriptionProps {
   onClose: () => void;
 }
 
 export const LevelDescription = forwardRef<BottomSheet, LevelDescriptionProps>(function LevelDescription({ onClose }, ref) {
+  const { colors } = useAppTheme();
 
   const { t } = useTranslation('common', { keyPrefix: 'levelDescription' })
 
@@ -27,7 +29,7 @@ export const LevelDescription = forwardRef<BottomSheet, LevelDescriptionProps>(f
           <P>{t('youGainExperience')}</P>
         </View>
         <View className="justify-center items-center py-8">
-          <MaterialCommunityIcons name="orbit" color="white" size={120} />
+          <MaterialCommunityIcons name="orbit" color={colors.accentColor} size={120} />
         </View>
         <Button onPress={onClose}>
           <Text>{t('accept')}</Text>

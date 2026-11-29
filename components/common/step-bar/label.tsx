@@ -1,6 +1,7 @@
 import Animated, { interpolate, SharedValue, useAnimatedStyle } from "react-native-reanimated";
 import { Small } from "../ui/Typography";
-import { BG_DARK, BG_INPUT } from "@/modules/common/consts/colors";
+import { useAppTheme } from "@/modules/common/theme/use-app-theme";
+import { themeColorValue } from "@/modules/common/theme/themes";
 
 const AnimatedText = Animated.createAnimatedComponent(Small);
 
@@ -19,9 +20,14 @@ interface LabelProps {
   value: SharedValue<number>
 }
 export function Label({ section, min, max, maxSize, size, value }: LabelProps) {
+  const { colors } = useAppTheme();
+  const completedTextColor = themeColorValue(colors.mutedForeground);
+  const activeTextColor = themeColorValue(colors.foreground);
+  const inputColor = themeColorValue(colors.inputBackground);
+  const backgroundColor = themeColorValue(colors.backgroundDark);
 
   const style = useAnimatedStyle(() => ({
-    color: value.value > section.value ? '#5D5E61' : 'white'
+    color: value.value > section.value ? completedTextColor : activeTextColor
   }))
 
   const containerStyle = useAnimatedStyle(() => ({
@@ -30,7 +36,7 @@ export function Label({ section, min, max, maxSize, size, value }: LabelProps) {
     position: 'absolute',
     left: interpolate(section.value, [min, max], [0, maxSize]) - 25,
     top: size + 4,
-    backgroundColor: value.value > section.value ? BG_INPUT : BG_DARK,
+    backgroundColor: value.value > section.value ? inputColor : backgroundColor,
     borderRadius: 8,
     alignItems: 'center',
     justifyContent: 'center',

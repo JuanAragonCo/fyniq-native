@@ -25,8 +25,11 @@ import { formatPrice } from "@/modules/common/utils/format";
 import { HouseholdSelect } from "./household-select/household-select";
 import { useExpProfileQ } from "@/modules/profile/hooks/query/experience-profile";
 import { ScrollShadow } from "../common/scroll-shadow";
+import { useAppTheme } from "@/modules/common/theme/use-app-theme";
+import { themeColorValue } from "@/modules/common/theme/themes";
 
 export function HomePage() {
+  const { colors } = useAppTheme();
   const { t } = useTranslation();
   const insets = useSafeAreaInsets();
   const { profileExp: profile } = useExpProfileQ();
@@ -125,7 +128,7 @@ export function HomePage() {
         </Animated.ScrollView>
       </View>
       <Pressable onPress={() => handleAddPayment(null)} className="w-16 h-16 rounded-full bg-accent absolute bottom-40 right-2 justify-center items-center">
-        <EntypoIcon color="#ffffff" size={28} name="plus" />
+        <EntypoIcon color={themeColorValue(colors.accentForeground)} size={28} name="plus" />
       </Pressable>
       <AddPaymentSheet inputRef={bigInputRef} onClose={() => addPaymentRef.current?.close()} ref={addPaymentRef} />
       <HouseholdSelect ref={hhSelectRef} onClose={() => hhSelectRef.current?.close()} />

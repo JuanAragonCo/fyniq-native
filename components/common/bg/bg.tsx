@@ -1,6 +1,7 @@
-import { BG_DARK } from '@/modules/common/consts/colors';
 import { View } from 'react-native';
 import { twMerge } from 'tailwind-merge';
+import { useAppTheme } from '@/modules/common/theme/use-app-theme';
+import { themeColorValue } from '@/modules/common/theme/themes';
 
 interface BgProps {
   children?: React.ReactNode;
@@ -12,8 +13,9 @@ interface BgProps {
  * Common Background component
  */
 export function Bg({children, className}: BgProps) {
+  const { colors } = useAppTheme();
   return (
-    <View style={{backgroundColor: BG_DARK}} className={twMerge(['flex-1', className])}>
+    <View style={{backgroundColor: themeColorValue(colors.backgroundDark)}} className={twMerge(['flex-1', className])}>
       {children}
     </View>
   );

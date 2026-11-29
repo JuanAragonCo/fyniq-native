@@ -38,7 +38,7 @@ export function LevelBar({ height = DEFAULT_HEIGHT, padding = DEFAULT_PADDING, p
       </View>
       <View
         style={{ right: padding * 2, width: height - 4 * padding, height: height - 4 * padding, top: padding * 2 }}
-        className='rounded-full border border-[#3086FF] absolute justify-center items-center'>
+        className='rounded-full border border-accent absolute justify-center items-center'>
         <P className='font-bold'>{level + 1}</P>
       </View>
     </LinearGradient>

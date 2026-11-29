@@ -7,8 +7,8 @@ import { formatPrice } from "@/modules/common/utils/format";
 import { Pressable, View } from "react-native";
 import Entypo from "@expo/vector-icons/Entypo";
 import { useTranslation } from "react-i18next";
-import { twMerge } from "tailwind-merge";
-import { ACCENT_LIGHT_COLOR, BG_DARK } from "@/modules/common/consts/colors";
+import { useAppTheme } from "@/modules/common/theme/use-app-theme";
+import { themeColorValue } from "@/modules/common/theme/themes";
 
 const DURATION = 120;
 
@@ -19,6 +19,7 @@ export function PaymentCounter() {
   const [isVisible, setIsVisible] = useState(false);
   const [value, setValue] = useState(0);
   const { t } = useTranslation('common', { keyPrefix: 'paymentCounter' })
+  const { colors } = useAppTheme();
 
   const total = useMemo(() => {
     return Object.values(payments).reduce((acc: number, value) => {
@@ -61,11 +62,11 @@ export function PaymentCounter() {
     gap: 16,
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: ACCENT_LIGHT_COLOR,
+    backgroundColor: colors.accentColor,
     borderWidth: 1,
     padding: 16,
     borderRadius: 16,
-    borderColor: '#628aff'
+    borderColor: colors.accentColor
   }));
 
   const handleOk = () => {
@@ -77,12 +78,12 @@ export function PaymentCounter() {
   return (
     <Animated.View style={style}>
       <View className="flex-1 flex-row gap-2 items-center">
-        <H3>{t('total')}:</H3>
-        <H4 className="text-[#e5e5e5]">{formatPrice(value)}</H4>
+        <H3 className="text-accent-foreground">{t('total')}:</H3>
+        <H4 className="text-accent-foreground">{formatPrice(value)}</H4>
       </View>
       <Pressable onPress={handleOk}>
         <View>
-          <Entypo color={'white'} size={24} name="cross" />
+        <Entypo color={themeColorValue(colors.accentForeground)} size={24} name="cross" />
         </View>
       </Pressable>
     </Animated.View>

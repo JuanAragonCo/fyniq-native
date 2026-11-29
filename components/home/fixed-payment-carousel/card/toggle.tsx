@@ -10,8 +10,10 @@ const AMIcons = createAnimatedComponent(MaterialIcons);
 
 interface CardToggleProps {
   value: boolean;
+  iconColor: string;
+  paidColor: string;
 }
-export function CardToggle({ value }: CardToggleProps) {
+export function CardToggle({ value, iconColor, paidColor }: CardToggleProps) {
 
   const progress = useSharedValue(0);
 
@@ -35,8 +37,8 @@ export function CardToggle({ value }: CardToggleProps) {
 
   return (
     <View style={{ width: theme.size.toggle, height: theme.size.toggle }}>
-      <AnimatedEntypo style={offStyle} name="circle" className="absolute top-0 left-0" size={theme.size.toggle} color={theme.color.icon} />
-      <AMIcons style={onStyle} name="check-circle-outline" className="absolute top-0 left-0" size={theme.size.toggle} color={theme.color.paid} />
+      <AnimatedEntypo style={offStyle} name="circle" className="absolute top-0 left-0" size={theme.size.toggle} color={iconColor} />
+      <AMIcons style={onStyle} name="check-circle-outline" className="absolute top-0 left-0" size={theme.size.toggle} color={paidColor} />
     </View>
   );
 }

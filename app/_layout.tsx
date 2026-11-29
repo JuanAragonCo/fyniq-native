@@ -7,44 +7,25 @@ import "../global.css";
 import Toast from 'react-native-toast-message';
 import { toastConfig } from '@/components/common/toast';
 import { ContextMenuProvider } from '@/components/common/context-menu/provider';
-import * as SystemUI from 'expo-system-ui';
-import { BG_DARK } from '@/modules/common/consts/colors';
-import { useEffect } from 'react';
-import { DarkTheme, ThemeProvider } from '@react-navigation/native';
+import { ThemeScope } from '@/modules/common/theme/theme-scope';
 
 const queryClient = new QueryClient();
 
-SystemUI.setBackgroundColorAsync(BG_DARK);
-
-const theme = {
-  ...DarkTheme,
-  colors: {
-    ...DarkTheme.colors,
-    background: BG_DARK
-  }
-}
-
-
 export default function RootLayout() {
-
-  useEffect(() => {
-    SystemUI.getBackgroundColorAsync().then(color => console.log({ color }))
-  }, []);
-
   return (
-    <GestureHandlerRootView>
+    <GestureHandlerRootView style={{ flex: 1 }}>
       <KeyboardProvider>
         <QueryClientProvider client={queryClient}>
-          <ContextMenuProvider>
-            <ThemeProvider value={theme}>
+          <ThemeScope>
+            <ContextMenuProvider>
               <Stack initialRouteName='unauth' screenOptions={{ headerShown: false }}>
                 <Stack.Screen name="unauth" />
                 <Stack.Screen name="auth" />
                 <Stack.Screen name="+not-found" />
               </Stack>
-            </ThemeProvider>
-          </ContextMenuProvider>
-          <Toast position="bottom" config={toastConfig} />
+            </ContextMenuProvider>
+            <Toast position="bottom" config={toastConfig} />
+          </ThemeScope>
         </QueryClientProvider>
       </KeyboardProvider>
     </GestureHandlerRootView>

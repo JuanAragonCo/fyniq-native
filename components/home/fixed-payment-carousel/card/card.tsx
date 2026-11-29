@@ -14,6 +14,8 @@ import { notificationService } from "@/modules/common/services/notification.serv
 import { twMerge } from "tailwind-merge";
 import { awesome, feather, material } from "./icons-utils";
 import { fixedPaymentCardTheme as theme } from "./theme";
+import { useAppTheme } from "@/modules/common/theme/use-app-theme";
+import { themeColorValue } from "@/modules/common/theme/themes";
 
 
 export const CARD_W = theme.size.width;
@@ -29,6 +31,14 @@ export function FixedPaymentCard({
 }: FixedPaymentCardProps) {
 
   const { t } = useTranslation('common', { keyPrefix: 'dashboard' })
+  const { colors } = useAppTheme();
+  const cardColors = {
+    ...theme.color,
+    text: themeColorValue(colors.foreground),
+    muted: themeColorValue(colors.mutedForeground),
+    separator: themeColorValue(colors.divider),
+    icon: themeColorValue(colors.foreground),
+  };
 
   const items = useMemo(() => ([
     isPayed ? null : { label: t('markAsPaid'), id: 'pay', icon: awesome('circle-check'), onPress },
@@ -73,7 +83,7 @@ export function FixedPaymentCard({
                   style={{ padding: theme.spacing.menuPadding }}
                   className={twMerge(["justify-center items-center rounded-full", pressed && 'bg-background-dark'])}
                 >
-              <Entypo size={theme.size.categoryIcon} color={theme.color.icon} name="dots-three-vertical" />
+              <Entypo size={theme.size.categoryIcon} color={cardColors.icon} name="dots-three-vertical" />
                 </View>
               )}
             </Pressable>
@@ -81,13 +91,13 @@ export function FixedPaymentCard({
         />
       </View>
       <View style={{ gap: theme.spacing.content }}>
-        <H4 numberOfLines={1} style={{ fontSize: theme.typography.name, color: isPayed ? theme.color.paid : theme.color.text }}>{name}</H4>
-        <P numberOfLines={1} style={{ fontSize: theme.typography.amount, lineHeight: theme.typography.amountLineHeight, fontWeight: "700", color: isPayed ? theme.color.paid : theme.color.text }}>
+        <H4 numberOfLines={1} style={{ fontSize: theme.typography.name, color: isPayed ? theme.color.paid : cardColors.text }}>{name}</H4>
+        <P numberOfLines={1} style={{ fontSize: theme.typography.amount, lineHeight: theme.typography.amountLineHeight, fontWeight: "700", color: isPayed ? theme.color.paid : cardColors.text }}>
           {formatPrice(amount)}
         </P>
-        {reference && <P numberOfLines={1} style={{ fontSize: theme.typography.detail, color: theme.color.muted }}>Ref: {reference}</P>}
+        {reference && <P numberOfLines={1} style={{ fontSize: theme.typography.detail, color: cardColors.muted }}>Ref: {reference}</P>}
         {!isPayed && (
-          <P style={{ fontSize: theme.typography.detail, color: dayCount < 0 ? theme.color.overdue : theme.color.muted }}>
+            <P style={{ fontSize: theme.typography.detail, color: dayCount < 0 ? theme.color.overdue : cardColors.muted }}>
             {dayCount < 0
               ? t('expiredDays', { count: Math.abs(dayCount) })
               : dayCount === 0
@@ -99,16 +109,16 @@ export function FixedPaymentCard({
       <View
         className="flex-row justify-end items-center border-t"
         style={{
-          borderColor: theme.color.separator,
+          borderColor: cardColors.separator,
           borderTopWidth: theme.border.width,
           paddingTop: theme.spacing.footerTop,
         }}
       >
         <Pressable disabled={isPayed} onPress={onPress} className="flex-row items-center" style={{ gap: theme.spacing.action }}>
-          <P style={{ fontSize: theme.typography.detail, color: isPayed ? theme.color.paid : theme.color.muted }}>
+          <P style={{ fontSize: theme.typography.detail, color: isPayed ? theme.color.paid : cardColors.muted }}>
             {isPayed ? 'Paid' : t('markAsPaid')}
           </P>
-          <CardToggle value={isPayed} />
+          <CardToggle value={isPayed} iconColor={cardColors.icon} paidColor={theme.color.paid} />
         </Pressable>
       </View>
     </Card>

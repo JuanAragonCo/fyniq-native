@@ -7,11 +7,12 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 interface CommonSheetProps {
   children?: React.ReactNode;
   onDismiss?: () => void;
+  enablePanDownToClose?: boolean;
 }
-export const CommonSheet = forwardRef<BottomSheet, CommonSheetProps>(function CommonSheet({ children, onDismiss }, ref) {
+export const CommonSheet = forwardRef<BottomSheet, CommonSheetProps>(function CommonSheet({ children, onDismiss, enablePanDownToClose = false }, ref) {
   const insets = useSafeAreaInsets();
   return (
-    <BottomSheet onClose={onDismiss} topInset={insets.top} ref={ref} index={-1} backdropComponent={SheetBackdrop} backgroundComponent={SheetBackground}>
+    <BottomSheet onClose={onDismiss} topInset={insets.top} ref={ref} index={-1} enablePanDownToClose={enablePanDownToClose} backdropComponent={SheetBackdrop} backgroundComponent={SheetBackground}>
       {children}
     </BottomSheet>
   );

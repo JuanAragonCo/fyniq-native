@@ -27,7 +27,7 @@ export function Item({ item, last }: ItemProps) {
         <BaseItem item={item} />
       )}
       {!last && (
-        <View className="w-full border-b border-[#ffffff19]" />
+        <View className="w-full border-b border-divider" />
       )}
     </>
   );

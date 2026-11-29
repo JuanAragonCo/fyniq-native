@@ -11,7 +11,7 @@ module.exports = {
     extend: {
       colors: {
         input: {
-          DEFAULT: 'hsl(var(--input))',
+          DEFAULT: 'var(--border)',
           background: 'hsl(var(--input-background))'
         },
         whiteCard: {
@@ -23,7 +23,8 @@ module.exports = {
         danger: {
           DEFAULT: 'var(--danger)'
         },
-        border: 'hsl(var(--border))',
+        border: 'var(--border)',
+        divider: 'var(--divider)',
         ring: 'hsl(var(--ring))',
         background:{
           DEFAULT: 'hsl(var(--background))',

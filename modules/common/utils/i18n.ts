@@ -113,6 +113,14 @@ use(
             households: 'Households',
             notifications: 'Notifications',
             helpAndSupport: 'Help & Support',
+            theme: {
+              title: 'Theme',
+              palette: 'Color palette',
+              appearance: 'Appearance',
+              light: 'Light',
+              dark: 'Dark',
+              system: 'System',
+            },
           },
           households: {
             nMembers_one: '{{count}} member',

@@ -12,7 +12,8 @@ import { useEffect, useMemo } from "react";
 import { useTranslation } from "react-i18next";
 import { Pressable, View } from "react-native";
 import { useSharedValue, withTiming } from "react-native-reanimated";
-import { appStyle } from "@/modules/common/consts/style";
+import { useAppTheme } from "@/modules/common/theme/use-app-theme";
+import { themeColorValue } from "@/modules/common/theme/themes";
 
 interface SummaryCardProps {
   summary: IHouseholdSummary;
@@ -21,6 +22,7 @@ interface SummaryCardProps {
 }
 
 export function SummaryCard({ summary, includeFixed, onHHChange }: SummaryCardProps) {
+  const { colors } = useAppTheme();
   const household = useGlobalState(s => s.selectedHousehold);
   const value = useSharedValue(0);
   const { expendingLimits } = useListExpendingLimitQ(null);
@@ -45,10 +47,10 @@ export function SummaryCard({ summary, includeFixed, onHHChange }: SummaryCardPr
         <Pressable onPress={onHHChange}>
           <View className="flex-row items-center gap-1">
             <P className="font-[500]">{household?.name}</P>
-            <Entypo name="chevron-down" color="white" size={16} />
+            <Entypo name="chevron-down" color={themeColorValue(colors.foreground)} size={16} />
           </View>
         </Pressable>
-        <P style={{ color: appStyle.color.muted, marginBottom: 8 }}>{t('today')} {formatPrice(todayTotal)}</P>
+        <P style={{ color: themeColorValue(colors.mutedForeground), marginBottom: 8 }}>{t('today')} {formatPrice(todayTotal)}</P>
       </View>
       <ExtraLarge className="text-foreground">{formatPrice(spent)}</ExtraLarge>
       <StepBar

@@ -9,7 +9,11 @@ import { WhiteMenu } from "@/components/common/white-menu/white-menu";
 import { useGlobalState } from "@/modules/common/state";
 import MaterialCommunityIcons from "@expo/vector-icons/MaterialIcons";
 
-export function Settings() {
+interface SettingsProps {
+  onOpenTheme: () => void;
+}
+
+export function Settings({ onOpenTheme }: SettingsProps) {
   const { t } = useTranslation('common', {keyPrefix: 'profile.settings'})
   const router = useRouter();
   const household = useGlobalState(s => s.selectedHousehold);
@@ -31,13 +35,18 @@ export function Settings() {
           },
           {
             label: t('payments'),
-            icon: () =>  <MaterialCommunityIcons name="payments" size={22} color="white" />,
+            icon: ({ color }) =>  <MaterialCommunityIcons name="payments" size={22} color={color} />,
             onPress: () => router.navigate('/auth/home/profile/payments/list')
           },
           {
             label: t('households'),
             icon: HouseIcon,
             onPress: () => router.navigate('/auth/home/profile/household/list')
+          },
+          {
+            label: t('theme.title'),
+            icon: ({ color }) => <MaterialCommunityIcons name="palette" size={22} color={color} />,
+            onPress: onOpenTheme
           },
           // {
           //   label: t('notifications'),

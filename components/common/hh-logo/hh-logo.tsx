@@ -8,7 +8,7 @@ export function HouseholdLogo({uri}: HouseholdLogoProps) {
   return (
     <Image 
       style={{width: 120, height: 120, borderRadius: 60}}
-      className="w-[32] h-[32] rounded-full border-2 border-foreground"
+      className="w-[32] h-[32] rounded-full border-2 border-border"
       source={uri ? {uri: uri} : Placeholder} 
     />
   );

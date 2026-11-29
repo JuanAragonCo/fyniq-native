@@ -23,12 +23,8 @@ export const fixedPaymentCardTheme = {
   },
   color: {
     categoryFallback: "#fff",
-    text: appStyle.color.text,
-    muted: appStyle.color.muted,
     paid: "#4b5563",
     overdue: "#ef4444",
-    separator: appStyle.color.separator,
-    icon: "#ffffff",
   },
   typography: {
     amount: 30,

@@ -16,7 +16,8 @@ import { KeyboardView } from "@/modules/common/hooks/use-keyboard/view";
 import BottomSheet from "@gorhom/bottom-sheet";
 import { FilterSheet } from "./filter-sheet";
 import { useFilterState } from "./filter-state";
-import { appStyle } from "@/modules/common/consts/style";
+import { useAppTheme } from "@/modules/common/theme/use-app-theme";
+import { themeColorValue } from "@/modules/common/theme/themes";
 
 const SectionList = Reanimated.createAnimatedComponent(RNSectionList) as unknown as typeof RNSectionList
 
@@ -29,6 +30,8 @@ export function ListPaymentsScreen() {
   const { deletePayment } = useDeletePaymentM();
   const hhId = useGlobalState(s => s.selectedHousehold);
   const filterRef = useRef<BottomSheet>(null);
+  const { colors } = useAppTheme();
+  const mutedColor = themeColorValue(colors.mutedForeground);
 
 
   const offsetY = useSharedValue(0);
@@ -78,14 +81,14 @@ export function ListPaymentsScreen() {
         <View className="flex-1">
           <ScrollShadow progress={offsetY} />
           <SectionList
-            ListEmptyComponent={<View className="flex-1 p-4">{isFetching ? null : <P style={{ color: appStyle.color.muted }} className="text-center">{t('paymentsNotFound')}</P>}</View>}
+            ListEmptyComponent={<View className="flex-1 p-4">{isFetching ? null : <P style={{ color: mutedColor }} className="text-center">{t('paymentsNotFound')}</P>}</View>}
             onScroll={scrollHandler}
             onEndReached={() => !isFetching && fetchNextPage()}
             className="flex-1"
             ListFooterComponent={() =>
               isFetching ? (
                 <View className='p-4'>
-                  <P style={{ color: appStyle.color.muted }} className='text-center'>{t('fetching')}</P>
+                  <P style={{ color: mutedColor }} className='text-center'>{t('fetching')}</P>
                 </View>
               ) : null
 

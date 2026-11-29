@@ -1,7 +1,8 @@
 import { useGPaymentState } from "@/components/common/payment-counter/state";
 import { P } from "@/components/common/ui/Typography";
-import { ACCENT_LIGHT_COLOR, DANGER } from "@/modules/common/consts/colors";
 import { appStyle } from "@/modules/common/consts/style";
+import { useAppTheme } from "@/modules/common/theme/use-app-theme";
+import { themeColorValue } from "@/modules/common/theme/themes";
 import { formatPrice } from "@/modules/common/utils/format";
 import { IPayment } from "@/modules/payments/models";
 import Entypo from "@expo/vector-icons/Entypo";
@@ -31,6 +32,7 @@ interface PaymentProps {
   onDelete: () => void;
 }
 export function Payment({ payment, onDelete }: PaymentProps) {
+  const { colors } = useAppTheme();
   const { t } = useTranslation('common', { keyPrefix: 'dashboard' })
   const offset = useSharedValue(0);
   const [cardH, setCardH] = useState(0);
@@ -101,7 +103,7 @@ export function Payment({ payment, onDelete }: PaymentProps) {
       {scale: interpolate(selectProg.value, [0,1], [1, 0.95])}
     ],
     borderWidth: 2,
-    borderColor: interpolateColor(selectProg.value, [0, 1], ['transparent', ACCENT_LIGHT_COLOR])
+    borderColor: interpolateColor(selectProg.value, [0, 1], ['transparent', colors.accentColor])
   }));
 
   const buttonStyle = useAnimatedStyle(() => ({
@@ -149,7 +151,7 @@ export function Payment({ payment, onDelete }: PaymentProps) {
                 {t('payment', { category: payment.category.name })}
               </P>
             )}
-            <P style={{ color: appStyle.color.muted }}>
+            <P style={{ color: themeColorValue(colors.mutedForeground) }}>
               {payment.paymentDate.format('DD MMM YYYY')}
             </P>
           </View>
@@ -160,7 +162,7 @@ export function Payment({ payment, onDelete }: PaymentProps) {
         <View style={{ height: 16 }} />
         <Pressable onPress={handleDeletion} style={buttonStyle}>
           {({ pressed }) => (
-            <View style={{ width: cardH - 2 * SPACE, height: cardH - 2 * SPACE, backgroundColor: pressed ? '#960000' : DANGER, borderRadius: 16 }} className="justify-center items-center">
+            <View style={{ width: cardH - 2 * SPACE, height: cardH - 2 * SPACE, backgroundColor: pressed ? '#960000' : themeColorValue(colors.danger), borderRadius: 16 }} className="justify-center items-center">
               <Entypo color="white" name="cross" size={36} />
             </View>
           )}

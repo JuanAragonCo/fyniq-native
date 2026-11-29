@@ -1,5 +1,7 @@
 import Animated, { Extrapolation, interpolate, interpolateColor, SharedValue, useAnimatedStyle } from "react-native-reanimated";
 import { Logo } from "../logo";
+import { useAppTheme } from "@/modules/common/theme/use-app-theme";
+import { themeColorValue } from "@/modules/common/theme/themes";
 
 const HEADER_SIZE = 64;
 
@@ -9,11 +11,14 @@ interface HeaderProps {
   subComponent?: React.FC;
 }
 export function Header({ paddingTop, progress, subComponent: SubComponent }: HeaderProps) {
+  const { colors } = useAppTheme();
+  const headerColor = themeColorValue(colors.backgroundDark);
+  const borderColor = themeColorValue(colors.divider);
 
   const containerStyle = useAnimatedStyle(() => ({
-    backgroundColor: interpolateColor(progress.value, [0, paddingTop + HEADER_SIZE], ['#00000000', '#06001aef']),
+    backgroundColor: interpolateColor(progress.value, [0, paddingTop + HEADER_SIZE], ['#00000000', headerColor]),
     borderBottomWidth: 1,
-    borderBottomColor: interpolateColor(progress.value, [0, paddingTop + HEADER_SIZE], ['#00000000', '#06001aef'])
+    borderBottomColor: interpolateColor(progress.value, [0, paddingTop + HEADER_SIZE], ['#00000000', borderColor])
   }))
 
   const style = useAnimatedStyle(() => ({
