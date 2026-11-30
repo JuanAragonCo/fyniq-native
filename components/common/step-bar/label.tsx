@@ -5,6 +5,8 @@ import { themeColorValue } from "@/modules/common/theme/themes";
 
 const AnimatedText = Animated.createAnimatedComponent(Small);
 
+export const LABEL_HEIGHT = 32;
+
 export interface ISection {
   color: string;
   value: number;
@@ -23,20 +25,25 @@ export function Label({ section, min, max, maxSize, size, value }: LabelProps) {
   const { colors } = useAppTheme();
   const completedTextColor = themeColorValue(colors.mutedForeground);
   const activeTextColor = themeColorValue(colors.foreground);
-  const inputColor = themeColorValue(colors.inputBackground);
+  const completedBackgroundColor = themeColorValue(colors.secondary);
   const backgroundColor = themeColorValue(colors.backgroundDark);
 
   const style = useAnimatedStyle(() => ({
-    color: value.value > section.value ? completedTextColor : activeTextColor
+    color: value.value > section.value ? completedTextColor : activeTextColor,
   }))
 
   const containerStyle = useAnimatedStyle(() => ({
-    height: 16,
+    height: LABEL_HEIGHT,
     width: 50,
     position: 'absolute',
-    left: interpolate(section.value, [min, max], [0, maxSize]) - 25,
+    left: interpolate(
+      section.value,
+      [min, max],
+      [0, Math.max(0, maxSize - 50)],
+      'clamp'
+    ),
     top: size + 4,
-    backgroundColor: value.value > section.value ? inputColor : backgroundColor,
+    backgroundColor: value.value > section.value ? completedBackgroundColor : backgroundColor,
     borderRadius: 8,
     alignItems: 'center',
     justifyContent: 'center',
