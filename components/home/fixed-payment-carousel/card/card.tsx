@@ -91,8 +91,8 @@ export function FixedPaymentCard({
         />
       </View>
       <View style={{ gap: theme.spacing.content }}>
-        <H4 numberOfLines={1} style={{ fontSize: theme.typography.name, lineHeight: 24, color: isPayed ? theme.color.paid : cardColors.text }}>{name}</H4>
-        <P numberOfLines={1} style={{ fontSize: theme.typography.amount, lineHeight: 34, fontWeight: "700", color: isPayed ? theme.color.paid : cardColors.text }}>
+        <H4 numberOfLines={1} style={{ fontSize: theme.typography.name, lineHeight: 22, color: isPayed ? theme.color.paid : cardColors.text }}>{name}</H4>
+        <P numberOfLines={1} style={{ fontSize: theme.typography.amount, lineHeight: theme.typography.amount, fontWeight: "700", color: isPayed ? theme.color.paid : cardColors.text }}>
           {formatPrice(amount)}
         </P>
         {reference && <P numberOfLines={1} style={{ fontSize: theme.typography.detail, lineHeight: 18, color: cardColors.muted }}>Ref: {reference}</P>}
