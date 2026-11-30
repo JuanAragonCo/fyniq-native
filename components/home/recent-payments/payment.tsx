@@ -162,7 +162,7 @@ export function Payment({ payment, onDelete }: PaymentProps) {
         <View style={{ height: 16 }} />
         <Pressable onPress={handleDeletion} style={buttonStyle}>
           {({ pressed }) => (
-            <View style={{ width: cardH - 2 * SPACE, height: cardH - 2 * SPACE, backgroundColor: pressed ? '#960000' : themeColorValue(colors.danger), borderRadius: 16 }} className="justify-center items-center">
+            <View style={{ width: cardH - 2 * SPACE, height: cardH - 2 * SPACE, backgroundColor: pressed ? '#960000' : themeColorValue(colors.destructive), borderRadius: 16 }} className="justify-center items-center">
               <Entypo color="white" name="cross" size={36} />
             </View>
           )}
