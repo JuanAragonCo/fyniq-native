@@ -13,7 +13,7 @@ const H1 = forwardRef<TextRef, SlottableTextProps>(
         role="heading"
         aria-level="1"
         className={cn(
-          "web:scroll-m-20 text-4xl text-foreground font-extrabold tracking-tight lg:text-5xl web:select-text",
+          "web:scroll-m-20 text-[34px] leading-[42px] text-foreground font-extrabold tracking-tight web:select-text",
           className
         )}
         ref={ref}
@@ -33,7 +33,7 @@ const H2 = forwardRef<TextRef, SlottableTextProps>(
         role="heading"
         aria-level="2"
         className={cn(
-          "web:scroll-m-20 pb-2 text-3xl text-foreground font-semibold tracking-tight first:mt-0 web:select-text",
+          "web:scroll-m-20 pb-2 text-[26px] leading-[34px] text-foreground font-semibold tracking-tight first:mt-0 web:select-text",
           className
         )}
         ref={ref}
@@ -53,7 +53,7 @@ const H3 = forwardRef<TextRef, SlottableTextProps>(
         role="heading"
         aria-level="3"
         className={cn(
-          "web:scroll-m-20 text-2xl text-foreground font-semibold tracking-tight web:select-text",
+          "web:scroll-m-20 text-[22px] leading-[30px] text-foreground font-semibold tracking-tight web:select-text",
           className
         )}
         ref={ref}
@@ -73,7 +73,7 @@ const H4 = forwardRef<TextRef, SlottableTextProps>(
         role="heading"
         aria-level="4"
         className={cn(
-          "web:scroll-m-20 text-xl text-foreground font-semibold tracking-tight web:select-text",
+          "web:scroll-m-20 text-[20px] leading-[28px] text-foreground font-semibold tracking-tight web:select-text",
           className
         )}
         ref={ref}
@@ -90,7 +90,7 @@ const P = forwardRef<TextRef, SlottableTextProps>(
     const Component = asChild ? Slot.Text : RNText;
     return (
       <Component
-        className={cn("text-base text-foreground web:select-text", className)}
+        className={cn("text-[15px] leading-[22px] text-foreground web:select-text", className)}
         ref={ref}
         {...props}
       />
@@ -106,7 +106,7 @@ const BlockQuote = forwardRef<TextRef, SlottableTextProps>(
       <Component
         role={Platform.OS === "web" ? ("blockquote" as Role) : undefined}
         className={cn(
-          "mt-6 native:mt-4 border-l-2 border-border pl-6 native:pl-3 text-base text-foreground italic web:select-text",
+          "mt-6 native:mt-4 border-l-2 border-border pl-6 native:pl-3 text-[15px] leading-[22px] text-foreground italic web:select-text",
           className
         )}
         ref={ref}
@@ -143,7 +143,7 @@ const Lead = forwardRef<TextRef, SlottableTextProps>(
     return (
       <Component
         className={cn(
-          "text-xl text-muted-foreground web:select-text",
+          "text-[19px] leading-[29px] text-muted-foreground web:select-text",
           className
         )}
         ref={ref}
@@ -161,7 +161,7 @@ const Large = forwardRef<TextRef, SlottableTextProps>(
     return (
       <Component
         className={cn(
-          "text-xl text-foreground font-semibold web:select-text",
+          "text-[20px] leading-[28px] text-foreground font-semibold web:select-text",
           className
         )}
         ref={ref}
@@ -179,7 +179,7 @@ const ExtraLarge = forwardRef<TextRef, SlottableTextProps>(
     return (
       <Component
         className={cn(
-          "web:scroll-m-20 text-[36px] text-foreground font-semibold tracking-tight lg:text-5xl web:select-text",
+          "web:scroll-m-20 text-[38px] leading-[46px] text-foreground font-semibold tracking-tight web:select-text",
           className
         )}
         ref={ref}
@@ -197,7 +197,7 @@ const Small = forwardRef<TextRef, SlottableTextProps>(
     return (
       <Component
         className={cn(
-          "text-sm text-foreground font-medium leading-none web:select-text",
+          "text-[15px] leading-[22px] text-foreground font-medium web:select-text",
           className
         )}
         ref={ref}
@@ -215,7 +215,7 @@ const Muted = forwardRef<TextRef, SlottableTextProps>(
     return (
       <Component
         className={cn(
-          "text-sm text-muted-foreground web:select-text",
+          "text-[15px] leading-[22px] text-muted-foreground web:select-text",
           className
         )}
         ref={ref}

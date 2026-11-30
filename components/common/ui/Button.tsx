@@ -34,12 +34,12 @@ const buttonVariants = cva(
 );
 
 const buttonTextVariants = cva(
-  "web:whitespace-nowrap text-sm native:text-base font-medium text-foreground web:transition-colors",
+  "web:whitespace-nowrap text-[15px] leading-[22px] font-medium text-foreground web:transition-colors",
   {
     variants: {
       variant: {
         default: "text-primary-foreground",
-        destructive: "text-destructive-foreground font-bold",
+        destructive: "text-destructive font-bold",
         outline: "group-active:text-accent-foreground",
         secondary:
           "text-secondary-foreground group-active:text-secondary-foreground",
@@ -50,7 +50,7 @@ const buttonTextVariants = cva(
       size: {
         default: "",
         sm: "",
-        lg: "native:text-lg",
+        lg: "text-[20px] leading-[28px]",
         icon: "",
       },
     },

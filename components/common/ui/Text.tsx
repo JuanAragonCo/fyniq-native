@@ -14,7 +14,7 @@ const Text = forwardRef<TextRef, SlottableTextProps>(
       <Component
         style={{fontFamily: 'Roboto'}}
         className={cn(
-          "text-base text-foreground web:select-text",
+          "text-[15px] leading-[22px] text-foreground web:select-text",
           textClass,
           className
         )}

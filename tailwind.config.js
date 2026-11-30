@@ -26,7 +26,7 @@ module.exports = {
         border: 'var(--border)',
         divider: 'var(--divider)',
         ring: 'hsl(var(--ring))',
-        background:{
+        background: {
           DEFAULT: 'hsl(var(--background))',
           dark: 'hsl(var(--background-dark))'
         },
