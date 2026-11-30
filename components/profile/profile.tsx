@@ -17,8 +17,11 @@ import { useRef } from "react";
 import BottomSheet from "@gorhom/bottom-sheet";
 import { EditProfileSheet } from "./edit-profile-sheet";
 import { ThemeSettingsSheet } from "./settings/theme-settings-sheet";
+import { useAppTheme } from "@/modules/common/theme/use-app-theme";
+import { themeColorValue } from "@/modules/common/theme/themes";
 
 export function Profile() {
+  const { colors } = useAppTheme();
   const { t } = useTranslation('common', { keyPrefix: 'profile' })
   const insets = useSafeAreaInsets();
   const scrollProgress = useSharedValue(0);
@@ -52,8 +55,8 @@ export function Profile() {
         <Settings onOpenTheme={() => themeSettingsRef.current?.expand()} />
         <View className="px-4">
           <Button onPress={handleLogout} className="flex-row items-center gap-2" variant="destructive">
-            <SignOutIcon />
-            <Text>{t('signOut')}</Text>
+            <SignOutIcon color={themeColorValue(colors.destructive)} />
+            <Text className="text-destructive">{t('signOut')}</Text>
           </Button>
         </View>
         <View className="w-full h-[150]" />
