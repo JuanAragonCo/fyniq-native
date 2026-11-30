@@ -11,7 +11,7 @@ const windowWidth = Dimensions.get('screen').width;
 
 
 const ContextMenuContext = createContext({
-  show: (_x: number, _y: number, _items: Items) => { }
+  show: (_x: number, _y: number, _items: Items, _width?: number) => { }
 });
 
 export const useContextMenu = () => useContext(ContextMenuContext);
@@ -24,7 +24,7 @@ interface ContextMenuProviderProps {
 export function ContextMenuProvider({ children, animationTime = DEFAULT_ANIMATION_TIME, containerWidth = DEFAULT_CONTAINER_WIDTH }: ContextMenuProviderProps) {
 
   const [isVisible, setIsVisible] = useState(false);
-  const [position, setPosition] = useState({ x: 0, y: 0 });
+  const [position, setPosition] = useState({ x: 0, y: 0, width: containerWidth });
   const [items, setItems] = useState<Items>([]);
 
   const progress = useSharedValue(0);
@@ -39,13 +39,13 @@ export function ContextMenuProvider({ children, animationTime = DEFAULT_ANIMATIO
   }, [progress, animationTime]);
 
 
-  const show = useCallback((x: number, y: number, items: Items) => {
+  const show = useCallback((x: number, y: number, items: Items, width = containerWidth) => {
 
-    const cX = x + DEFAULT_CONTAINER_WIDTH >= windowWidth ? windowWidth - containerWidth - 16 : x; 
+    const cX = x + width >= windowWidth ? windowWidth - width - 16 : x;
 
 
     setIsVisible(true);
-    setPosition({ x: cX, y });
+    setPosition({ x: cX, y, width });
     setItems(items);
     scheduleOnUI(() => {
       'worklet'
@@ -64,7 +64,7 @@ export function ContextMenuProvider({ children, animationTime = DEFAULT_ANIMATIO
       {isVisible && (
         <View className="absolute left-0 top-0 w-full h-full right-0 bottom-0">
           <Backdrop progress={progress} onPress={hide} />
-          <Container progress={progress} width={containerWidth} style={{ left: position.x, top: position.y }}>
+          <Container progress={progress} width={position.width} style={{ left: position.x, top: position.y }}>
             {items.map(item => item && (
               <ContextItem icon={item.icon} onHide={hide} onPress={item.onPress} label={item.label} key={item.id} />
             ))}

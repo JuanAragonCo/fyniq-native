@@ -9,8 +9,9 @@ interface ContextMenuProps {
   renderButton: (props: { show: () => void }) => React.ReactNode;
   className?: string;
   style?: StyleProp<ViewProps>;
+  menuWidth?: number;
 }
-export function ContextMenu({ items, renderButton, style, className }: ContextMenuProps) {
+export function ContextMenu({ items, renderButton, style, className, menuWidth }: ContextMenuProps) {
 
   const { show } = useContextMenu();
   const viewRef = useRef<View>(null);
@@ -20,7 +21,7 @@ export function ContextMenu({ items, renderButton, style, className }: ContextMe
     if (!view) return;
 
     view.measure((_x, _y, _w, _h, pageX, pageY) => {
-      show(pageX, pageY, items)
+      show(pageX, pageY, items, menuWidth)
     })
   }, [items, show]);
 
