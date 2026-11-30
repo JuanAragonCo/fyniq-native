@@ -81,9 +81,24 @@ export const AddPaymentSheet = forwardRef<BottomSheet, AddPaymentSheetProps>(fun
           title={t('registerMovement')}
           onClose={onClose}
         />
-        <View className="p-4">
-          <CBigInput error={errors.amount?.message} placeholder="Amount" ref={inputRef} isNumber control={control} name="amount" />
-          <CBigInput placeholder="Name" control={control} name="name" />
+        <View className="px-4 py-2 gap-2">
+          <CBigInput
+            containerClassName="min-h-[56px]"
+            inputClassName="py-0 text-center text-[40px] leading-[48px] font-bold text-accent"
+            error={errors.amount?.message}
+            placeholder="Amount"
+            ref={inputRef}
+            isNumber
+            control={control}
+            name="amount"
+          />
+          <CBigInput
+            containerClassName="min-h-[44px]"
+            inputClassName="py-0 text-xl"
+            placeholder="Name"
+            control={control}
+            name="name"
+          />
         </View>
         {!!defaultPayment?.category ? (
           <View className="flex-row items-center px-4">

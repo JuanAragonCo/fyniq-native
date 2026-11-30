@@ -13,9 +13,11 @@ export interface BigInputProps {
   isNumber?: boolean;
   placeholder?: string;
   error?: string;
+  containerClassName?: string;
+  inputClassName?: string;
 
 }
-export function BigInput({ value, onChange, ref, isNumber, placeholder, error }: BigInputProps) {
+export function BigInput({ value, onChange, ref, isNumber, placeholder, error, containerClassName, inputClassName }: BigInputProps) {
   const textRef = useRef<TextInput>(null);
 
   useImperativeHandle(ref, () => ({
@@ -23,11 +25,11 @@ export function BigInput({ value, onChange, ref, isNumber, placeholder, error }:
   }), [])
 
   return (
-    <View>
+    <View className={twMerge("min-h-16 justify-center px-4", containerClassName, error && "border border-danger")}>
       <TextInput
         cursorColor="#8c70f0"
         placeholder={placeholder}
-        className={twMerge("text-4xl text-accent font-bold my-2 placeholder:text-[#9d9ba3]", error && 'placeholder:text-danger border-b border-danger')}
+        className={twMerge("w-full py-3 text-xl font-medium text-foreground placeholder:text-[#9d9ba3]", inputClassName, error && "placeholder:text-danger")}
         keyboardType={isNumber ? "number-pad" : "default"}
         ref={textRef as any}
         value={value}
