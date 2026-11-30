@@ -1,6 +1,6 @@
 import { BackHeader, BackHeaderProps } from './header';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { Header } from '../header';
+import { getHeaderHeight, Header } from '../header';
 import Animated, { useAnimatedScrollHandler, useSharedValue } from 'react-native-reanimated';
 import { View } from 'react-native';
 import { ScrollShadow } from '../scroll-shadow';
@@ -25,7 +25,7 @@ export function BackLayout({ children, ...headerProps }: BackLayoutProps) {
     <View className='flex-1'>
       <Header subComponent={() => <BackHeader {...headerProps}/>} paddingTop={insets.top} progress={scrollProgress} />
       <ScrollShadow progress={scrollProgress} />
-      <Animated.ScrollView onScroll={handleScrolll} className="flex-1">
+      <Animated.ScrollView contentContainerStyle={{ paddingTop: getHeaderHeight(insets.top, true) }} onScroll={handleScrolll} className="flex-1">
         {children}
       </Animated.ScrollView>
     </View>

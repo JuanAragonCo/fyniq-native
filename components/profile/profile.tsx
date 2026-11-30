@@ -1,4 +1,4 @@
-import { Header } from "../common/header";
+import { getHeaderHeight, Header } from "../common/header";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import Animated, { useAnimatedScrollHandler, useSharedValue } from "react-native-reanimated";
 import { ProfilePicture } from "./profile-picture";
@@ -47,9 +47,13 @@ export function Profile() {
   })
 
   return (
-    <>
-      <Animated.ScrollView onScroll={handleScroll} contentContainerClassName="gap-4" stickyHeaderIndices={[0]}>
-        <Header progress={scrollProgress} paddingTop={insets.top} />
+    <View className="flex-1">
+      <Header progress={scrollProgress} paddingTop={insets.top} />
+      <Animated.ScrollView
+        onScroll={handleScroll}
+        contentContainerStyle={{ paddingTop: getHeaderHeight(insets.top) }}
+        contentContainerClassName="gap-4"
+      >
         <ProfilePicture onEdit={() => editProfileRef.current?.expand()} />
         <LevelCard showDetails={() => levelRef.current?.expand()} />
         <Settings onOpenTheme={() => themeSettingsRef.current?.expand()} />
@@ -64,6 +68,6 @@ export function Profile() {
       <LevelDescription onClose={() => levelRef.current?.close()} ref={levelRef} />
       <EditProfileSheet ref={editProfileRef} onClose={() => editProfileRef.current?.close()} />
       <ThemeSettingsSheet ref={themeSettingsRef} />
-    </>
+    </View>
   )
 }

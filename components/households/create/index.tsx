@@ -17,7 +17,7 @@ import { CInput } from "@/components/common/ui/Input";
 import { DaySelector } from "@/components/common/day-selector";
 import { KeyboardView } from "@/modules/common/hooks/use-keyboard/view";
 import { Bg } from "@/components/common/bg";
-import { Header } from "@/components/common/header";
+import { getHeaderHeight, Header } from "@/components/common/header";
 import { BackHeader } from "@/components/common/back-layout/header";
 import Animated, { useAnimatedScrollHandler, useSharedValue } from "react-native-reanimated";
 import { notificationService } from "@/modules/common/services/notification.service";
@@ -124,7 +124,7 @@ export function CreateHousehold() {
         progress={offsetY}
         subComponent={() => <BackHeader title={t('createHousehold')} />}
       />
-      <Animated.ScrollView onScroll={scrollHandler}>
+      <Animated.ScrollView contentContainerStyle={{ paddingTop: getHeaderHeight(inset.top, true) }} onScroll={scrollHandler}>
         <P className="p-4">{t('tellUsAbout')}</P>
         <View className="p-4">
           <View className="flex-row gap-4">

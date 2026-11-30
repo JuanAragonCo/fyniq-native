@@ -5,7 +5,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { useLocalSearchParams, useRouter } from "expo-router";
 import { Loading } from "../common/loading";
 import { Pressable, View } from "react-native";
-import { Header } from "../common/header";
+import { getHeaderHeight, Header } from "../common/header";
 import { useGlobalState } from "@/modules/common/state";
 import { useHouseholdSummaryQ } from "@/modules/households/hooks/queries/use-household-summary";
 import { useTranslation } from "react-i18next";
@@ -99,7 +99,7 @@ export function HomePage() {
       <Header progress={scrollProgress} paddingTop={insets.top} />
       <View className="flex-1">
         <ScrollShadow progress={scrollProgress} />
-        <Animated.ScrollView style={{ flex: 1 }} onScroll={scrollHandler}>
+        <Animated.ScrollView contentContainerStyle={{ paddingTop: getHeaderHeight(insets.top) }} style={{ flex: 1 }} onScroll={scrollHandler}>
           <View className="p-4 gap-4">
             <H3>{t('dashboard.salute', { firstName: profile.user.firstName })}</H3>
             <SummaryCard onHHChange={() => hhSelectRef.current?.expand()} includeFixed={includeFixed} onIncludeFixedChange={() => setIncludeFixed(s => !s)} summary={summary} />

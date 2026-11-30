@@ -9,7 +9,7 @@ import { useTranslation } from "react-i18next";
 import { SectionList as RNSectionList, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import Reanimated, { useAnimatedScrollHandler, useSharedValue } from 'react-native-reanimated';
-import { Header } from "@/components/common/header";
+import { getHeaderHeight, Header } from "@/components/common/header";
 import { BackHeader } from "@/components/common/back-layout/header";
 import { ScrollShadow } from "@/components/common/scroll-shadow";
 import { KeyboardView } from "@/modules/common/hooks/use-keyboard/view";
@@ -93,7 +93,7 @@ export function ListPaymentsScreen() {
               ) : null
 
             }
-            contentContainerStyle={{ paddingBottom: 120 }}
+            contentContainerStyle={{ paddingTop: getHeaderHeight(insets.top, true), paddingBottom: 120 }}
             renderSectionHeader={({ section: { formatDate } }) => <H3 className="py-2 px-4">{formatDate}</H3>}
             renderItem={({ item }) => (
               <View className="px-2">
