@@ -12,7 +12,7 @@ interface CommonSheetProps {
 export const CommonSheet = forwardRef<BottomSheet, CommonSheetProps>(function CommonSheet({ children, onDismiss, enablePanDownToClose = false }, ref) {
   const insets = useSafeAreaInsets();
   return (
-    <BottomSheet onClose={onDismiss} topInset={insets.top} ref={ref} index={-1} enablePanDownToClose={enablePanDownToClose} backdropComponent={SheetBackdrop} backgroundComponent={SheetBackground}>
+    <BottomSheet containerStyle={{ position: 'absolute', zIndex: 100, elevation: 100 }} onClose={onDismiss} topInset={insets.top} ref={ref} index={-1} enablePanDownToClose={enablePanDownToClose} backdropComponent={SheetBackdrop} backgroundComponent={SheetBackground}>
       {children}
     </BottomSheet>
   );
