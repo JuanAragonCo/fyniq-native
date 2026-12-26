@@ -90,6 +90,7 @@ export function HomePage() {
     }
   }, [households, router]);
 
+
   if (households === undefined || profile === undefined || !summary) {
     return <Loading />
   }

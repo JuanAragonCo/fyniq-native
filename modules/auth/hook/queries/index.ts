@@ -9,11 +9,13 @@ import { useFocus } from "@/modules/common/hooks/use-focus";
  * @returns IUser if session valid, null if invalid,
  * or undefined if fetching
  */
-export function useAuthValidationQ(): {data: IProfile | undefined | null} {
+export function useAuthValidationQ(): { data: IProfile | undefined | null } {
   const { data, refetch } = useQuery({
     queryKey: AUTH_Q_KEY,
     queryFn: authService.validate
   });
+
+  console.log({ authData: data })
 
   useFocus(() => {
     refetch();

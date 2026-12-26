@@ -4,6 +4,7 @@ import axios, { AxiosInstance, AxiosResponse } from 'axios';
 import { lStorage } from "./storage.service";
 import { t } from "@juanaragon-co/transformer";
 import _ from "lodash";
+import { logger } from "./logger.service";
 
 class HttpService implements IHttpService {
 
@@ -25,7 +26,7 @@ class HttpService implements IHttpService {
   }
 
   // eslint-disable-next-line @typescript-eslint/no-empty-object-type
-  private async executeCall<T = any, D = any, H = {}>(callable: (config: HttpConfig) => Promise<AxiosResponse<T,D,H>>, config: HttpConfig, callCount = 0) : Promise<AxiosResponse<T,D,H>> {
+  private async executeCall<T = any, D = any, H = {}>(callable: (config: HttpConfig) => Promise<AxiosResponse<T, D, H>>, config: HttpConfig, callCount = 0): Promise<AxiosResponse<T, D, H>> {
     try {
       const authHeaders = await this.buildHeaders();
       return await callable({
@@ -40,21 +41,28 @@ class HttpService implements IHttpService {
       if (status === 401 && callCount < 2) {
         const refreshToken = await this.lStorage.getItem(REFRESH_TOKEN_KEY)
         if (!refreshToken) throw error;
+        logger.debug("Token invalid, refreshing...");
 
-        const response = await this.axiosInstance.post('/auth/refresh', {refreshToken});
+        try {
+          const response = await this.axiosInstance.post('/auth/refresh', { refreshToken });
+          const tns = t.object({
+            token: t.string('token'),
+            refreshToken: t.string('refreshToken'),
+          });
+          const result = tns.transform(response.data);
 
-        const tns = t.object({
-          token: t.string('token'),
-          refreshToken: t.string('refreshToken'),
-        });
-        const result = tns.transform(response.data);
+          this.lStorage.setItem(REFRESH_TOKEN_KEY, result.refreshToken);
+          this.lStorage.setItem(TOKEN_KEY, result.token);
 
-        this.lStorage.setItem(REFRESH_TOKEN_KEY, result.refreshToken);
-        this.lStorage.setItem(TOKEN_KEY, result.token);
+          return this.executeCall(callable, config, callCount + 1);
+        } catch (refreshError: unknown) {
+          logger.error("Refreshing token failed");
+          throw error
+        }
 
-        return this.executeCall(callable, config, callCount + 1);
       } else if (status === 401) {
-        return {data: null as T, status: 401} as AxiosResponse<T,D,H>;
+        logger.error("Unauthorized error exceeded call count limit")
+        return { data: null as T, status: 401 } as AxiosResponse<T, D, H>;
       }
       throw error;
     }
@@ -63,7 +71,7 @@ class HttpService implements IHttpService {
 
   get: <R = any>(url: string, config?: Partial<HttpConfig>) => Promise<R> = async (url, initialConf = {}) => {
 
-    const config : HttpConfig = {
+    const config: HttpConfig = {
       method: 'get',
       url: url,
       headers: {},
@@ -74,7 +82,7 @@ class HttpService implements IHttpService {
   };
   delete: <R = any>(url: string, config?: Partial<HttpConfig>) => Promise<R> = async (url, initialConf = {}) => {
 
-    const config : HttpConfig = {
+    const config: HttpConfig = {
       method: 'delete',
       url: url,
       headers: {},
@@ -86,7 +94,7 @@ class HttpService implements IHttpService {
 
   post: <R = any, B = any>(url: string, body?: B, config?: Partial<HttpConfig<B>>) => Promise<R> = async (url, body, initialConf = {}) => {
 
-    const config : HttpConfig = {
+    const config: HttpConfig = {
       method: 'post',
       url: url,
       data: body,
@@ -99,7 +107,7 @@ class HttpService implements IHttpService {
 
   patch: <R = any, B = any>(url: string, body: B, config?: Partial<HttpConfig<B>>) => Promise<R> = async (url, body, initialConf = {}) => {
 
-    const config : HttpConfig = {
+    const config: HttpConfig = {
       method: 'patch',
       url: url,
       data: body,

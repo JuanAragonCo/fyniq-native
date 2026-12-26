@@ -13,6 +13,8 @@ import { CInput } from "@/components/common/ui/Input";
 import { useTranslation } from "react-i18next";
 import { TFunction } from "i18next";
 import { Card } from "@/components/common/card";
+import { logger } from "@/modules/common/services/logger.service";
+import _ from "lodash";
 
 interface LoginForm {
   email: string;
@@ -68,11 +70,9 @@ export function LoginPage() {
     login({
       email: data.email,
       password: data.password,
-      setState: () => {
-        console.log("updateState")
-      }
-    }).catch((err) => {
-      console.error({err})
+    }).catch((error) => {
+      const responseError = _.get(error, 'response.data.message')
+      logger.debug(`There was an error logging in: ${responseError}`);
       setError(t('wrongPasswordError'))
     });
   }

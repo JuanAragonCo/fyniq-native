@@ -7,8 +7,9 @@ import { profileRepository } from "@/modules/profile/repositories/profile.reposi
 import { REFRESH_TOKEN_KEY, TOKEN_KEY } from "@/modules/common/consts";
 import { getApp } from '@react-native-firebase/app';
 import { getMessaging } from '@react-native-firebase/messaging';
-import { DeviceInfo} from 'react-native-device-info';
+import { DeviceInfo } from 'react-native-device-info';
 import { notificationRepository } from "../repository/notification.repository";
+import { logger } from "@/modules/common/services/logger.service";
 
 export class AuthService {
 
@@ -45,7 +46,7 @@ export class AuthService {
     const user = await this.profileRepository.getUser();
 
     await this.registerToken().catch(err => {
-      console.error({err, message: err.message})
+      logger.error(`There was an error while registering the token: ${err}`)
     });
 
     return user;
@@ -55,7 +56,11 @@ export class AuthService {
     const token = await this.lStorage.getItem(TOKEN_KEY);
     if (!token) return null;
 
-    return await this.profileRepository.getUser();
+    try {
+      return await this.profileRepository.getUser();
+    } catch (error: unknown) {
+      return null
+    }
   }
 
   logOut: (dto: LogoutDTO) => Promise<void> = async (dto) => {

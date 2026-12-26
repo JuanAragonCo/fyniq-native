@@ -3,7 +3,7 @@ import { IProfile } from "@/modules/profile/models";
 export interface LoginDTO {
   email: string;
   password: string;
-  setState: (user: IProfile) => void;
+  setState?: (user: IProfile) => void;
 }
 
 export interface RefreshTokenDTO {

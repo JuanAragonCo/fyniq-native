@@ -32,7 +32,7 @@ export default function AuthLayout() {
 
   return (
     <>
-      <Stack initialRouteName="home" screenOptions={{ headerShown: false }}>
+      <Stack screenOptions={{ headerShown: false }}>
         <Stack.Screen name="home" />
       </Stack>
       <PaymentCounter />

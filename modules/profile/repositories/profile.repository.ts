@@ -7,7 +7,7 @@ import { UpdateProfileDTO } from "../models/profile.dto";
 
 class ProfileRepository implements IProfileRepository {
 
-  constructor(private readonly httpService : IHttpService) {}
+  constructor(private readonly httpService: IHttpService) { }
 
   getUser: () => Promise<IProfile> = async () => {
     const response = await this.httpService.get('/users/me')
