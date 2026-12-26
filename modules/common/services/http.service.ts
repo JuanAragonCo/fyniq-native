@@ -41,7 +41,7 @@ class HttpService implements IHttpService {
       if (status === 401 && callCount < 2) {
         const refreshToken = await this.lStorage.getItem(REFRESH_TOKEN_KEY)
         if (!refreshToken) throw error;
-        logger.debug("Token invalid, refreshing...");
+        logger.debug(`Token invalid, refreshing... Call count: ${callCount}`);
 
         try {
           const response = await this.axiosInstance.post('/auth/refresh', { refreshToken });

@@ -81,7 +81,7 @@ export const FilterSheet = forwardRef<BottomSheet, FilterSheetProps>(function Fi
   }
 
   return (
-    <CommonSheet onDismiss={Keyboard.dismiss} ref={ref}>
+    <CommonSheet enablePanDownToClose onDismiss={Keyboard.dismiss} ref={ref}>
       <BottomSheetScrollView keyboardShouldPersistTaps="handled">
         <View className="px-4">
           <Input value={search} onChangeText={setSearch} onFocus={handleFocus} placeholder={t('search')} />
@@ -100,7 +100,7 @@ export const FilterSheet = forwardRef<BottomSheet, FilterSheetProps>(function Fi
             category={category}
           />
         </View>
-        <View className="mt-6 gap-2">
+        <View className="mt-6 gap-2 px-4">
           <Button onPress={handleSubmit}>
             <Text>{t('applyFilters')}</Text>
           </Button>
