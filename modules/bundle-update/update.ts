@@ -115,9 +115,7 @@ export async function checkForBundleUpdate(): Promise<BundleUpdateResult> {
   if (Platform.OS !== 'android' && Platform.OS !== 'ios') {
     return { kind: 'none' };
   }
-  const localHost = '192.168.1.37';
-  // Temporary LAN test endpoint; restore the relative API route after testing.
-  const endpoint = `http://${localHost}:8787/bundle/${Platform.OS}/latest`;
+  const endpoint = `/bundle/${Platform.OS}/latest`;
   let raw: unknown;
   try {
     raw = await httpService.get<unknown>(endpoint);
@@ -179,7 +177,8 @@ export async function downloadAndActivateBundle(
           const progressBucket = Math.floor(progress * 4);
           if (progressBucket !== lastProgressBucket) {
             lastProgressBucket = progressBucket;
-            logger.debug({ event: '[BundleUpdate] install:progress',
+            logger.debug({
+              event: '[BundleUpdate] install:progress',
               downloadedBytes: completedBytes + event.totalBytesWritten,
               totalBytes,
             });
