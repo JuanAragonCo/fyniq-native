@@ -1,4 +1,5 @@
 import { StyleProp, View, ViewStyle } from "react-native";
+import { appStyle } from "@/modules/common/consts/style";
 import { twMerge } from "tailwind-merge";
 
 interface CardProps {
@@ -8,7 +9,7 @@ interface CardProps {
 }
 export function Card({ children, className, style }: CardProps) {
   return (
-    <View style={style} className={twMerge("p-4 bg-whiteCard rounded-3xl", className)}>
+    <View style={[{ padding: appStyle.spacing.card, borderRadius: appStyle.radius.card }, style]} className={twMerge("bg-whiteCard", className)}>
       {children}
     </View>
   );

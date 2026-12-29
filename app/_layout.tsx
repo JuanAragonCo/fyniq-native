@@ -10,6 +10,7 @@ import { ContextMenuProvider } from '@/components/common/context-menu/provider';
 import { ThemeScope } from '@/modules/common/theme/theme-scope';
 import { useEffect } from 'react';
 import { AppState, Platform } from 'react-native';
+import { BundleUpdateManager } from '@/modules/bundle-update/bundle-update-manager';
 
 const queryClient = new QueryClient();
 
@@ -38,6 +39,7 @@ export default function RootLayout() {
                 <Stack.Screen name="+not-found" />
               </Stack>
             </ContextMenuProvider>
+            <BundleUpdateManager />
             <Toast position="bottom" config={toastConfig} />
           </ThemeScope>
         </QueryClientProvider>

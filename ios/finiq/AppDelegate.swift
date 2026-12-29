@@ -60,6 +60,12 @@ class ReactNativeDelegate: ExpoReactNativeFactoryDelegate {
 #if DEBUG
     return RCTBundleURLProvider.sharedSettings().jsBundleURL(forBundleRoot: ".expo/.virtual-metro-entry")
 #else
+    let slot = UserDefaults.standard.string(forKey: "bundleUpdate.activeSlot")
+    let path = slot.flatMap { UserDefaults.standard.string(forKey: "bundleUpdate.path.\($0)") }
+    if let path = path,
+       FileManager.default.fileExists(atPath: path) {
+      return URL(fileURLWithPath: path)
+    }
     return Bundle.main.url(forResource: "main", withExtension: "jsbundle")
 #endif
   }

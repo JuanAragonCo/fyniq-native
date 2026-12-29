@@ -15,8 +15,6 @@ export function useAuthValidationQ(): { data: IProfile | undefined | null } {
     queryFn: authService.validate
   });
 
-  console.log({ authData: data })
-
   useFocus(() => {
     refetch();
   }, [refetch])
@@ -24,5 +22,4 @@ export function useAuthValidationQ(): { data: IProfile | undefined | null } {
   return {
     data
   }
-
 }

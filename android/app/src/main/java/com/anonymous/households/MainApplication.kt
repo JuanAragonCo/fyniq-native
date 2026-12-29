@@ -13,27 +13,22 @@ import com.facebook.react.soloader.OpenSourceMergedSoMapping
 import com.facebook.soloader.SoLoader
 
 import expo.modules.ApplicationLifecycleDispatcher
-import expo.modules.ReactNativeHostWrapper
 import expo.modules.ExpoReactHostFactory
 
 class MainApplication : Application(), ReactApplication {
 
+  override val reactHost: ReactHost by lazy {
+    ExpoReactHostFactory.getDefaultReactHost(
+      context = applicationContext,
+      packageList = PackageList(this).packages.apply {
+        add(BundleUpdaterPackage())
+      },
+      jsBundleFilePath = BundleUpdaterPackage.activeBundlePath(applicationContext)
+    )
+  }
+
   override fun onCreate() {
     super.onCreate()
-    // @generated begin xml-fonts-init - expo prebuild (DO NOT MODIFY) sync-da39a3ee5e6b4b0d3255bfef95601890afd80709
-
-    override val reactHost: ReactHost by lazy {
-      ExpoReactHostFactory.getDefaultReactHost(
-        context = applicationContext,
-        packageList =
-          PackageList(this).packages.apply {
-            // Packages that cannot be autolinked yet can be added manually here, for example:
-            // add(MyReactNativePackage())
-          }
-      )
-    }
-
-    // @generated end xml-fonts-init
     SoLoader.init(this, OpenSourceMergedSoMapping)
     if (BuildConfig.IS_NEW_ARCHITECTURE_ENABLED) {
       // If you opted-in for the New Architecture, we load the native entry point for this app.

@@ -3,6 +3,7 @@ import * as Slot from "@rn-primitives/slot";
 import { SlottableTextProps, TextRef } from "@rn-primitives/types";
 import { Platform, Role } from "react-native";
 import { cn } from "@/lib/utils";
+import { appStyle } from "@/modules/common/consts/style";
 import { Text as RNText } from "./Text";
 
 const H1 = forwardRef<TextRef, SlottableTextProps>(
@@ -13,11 +14,12 @@ const H1 = forwardRef<TextRef, SlottableTextProps>(
         role="heading"
         aria-level="1"
         className={cn(
-          "web:scroll-m-20 text-[34px] leading-[42px] text-foreground font-extrabold tracking-tight web:select-text",
+          "web:scroll-m-20  text-foreground font-extrabold tracking-tight web:select-text",
           className
         )}
         ref={ref}
         {...props}
+        style={[{ fontSize: appStyle.typography.title1.size, lineHeight: appStyle.typography.title1.lineHeight }, props.style]}
       />
     );
   }
@@ -33,11 +35,12 @@ const H2 = forwardRef<TextRef, SlottableTextProps>(
         role="heading"
         aria-level="2"
         className={cn(
-          "web:scroll-m-20 pb-2 text-[26px] leading-[34px] text-foreground font-semibold tracking-tight first:mt-0 web:select-text",
+          "web:scroll-m-20 pb-2  text-foreground font-semibold tracking-tight first:mt-0 web:select-text",
           className
         )}
         ref={ref}
         {...props}
+        style={[{ fontSize: appStyle.typography.title2.size, lineHeight: appStyle.typography.title2.lineHeight }, props.style]}
       />
     );
   }
@@ -53,11 +56,12 @@ const H3 = forwardRef<TextRef, SlottableTextProps>(
         role="heading"
         aria-level="3"
         className={cn(
-          "web:scroll-m-20 text-[22px] leading-[30px] text-foreground font-semibold tracking-tight web:select-text",
+          "web:scroll-m-20  text-foreground font-semibold tracking-tight web:select-text",
           className
         )}
         ref={ref}
         {...props}
+        style={[{ fontSize: appStyle.typography.title3.size, lineHeight: appStyle.typography.title3.lineHeight }, props.style]}
       />
     );
   }
@@ -73,11 +77,12 @@ const H4 = forwardRef<TextRef, SlottableTextProps>(
         role="heading"
         aria-level="4"
         className={cn(
-          "web:scroll-m-20 text-[20px] leading-[28px] text-foreground font-semibold tracking-tight web:select-text",
+          "web:scroll-m-20  text-foreground font-semibold tracking-tight web:select-text",
           className
         )}
         ref={ref}
         {...props}
+        style={[{ fontSize: appStyle.typography.title4.size, lineHeight: appStyle.typography.title4.lineHeight }, props.style]}
       />
     );
   }
@@ -90,9 +95,10 @@ const P = forwardRef<TextRef, SlottableTextProps>(
     const Component = asChild ? Slot.Text : RNText;
     return (
       <Component
-        className={cn("text-[15px] leading-[22px] text-foreground web:select-text", className)}
+        className={cn(" text-foreground web:select-text", className)}
         ref={ref}
         {...props}
+        style={[{ fontSize: appStyle.typography.body.size, lineHeight: appStyle.typography.body.lineHeight }, props.style]}
       />
     );
   }
@@ -106,11 +112,12 @@ const BlockQuote = forwardRef<TextRef, SlottableTextProps>(
       <Component
         role={Platform.OS === "web" ? ("blockquote" as Role) : undefined}
         className={cn(
-          "mt-6 native:mt-4 border-l-2 border-border pl-6 native:pl-3 text-[15px] leading-[22px] text-foreground italic web:select-text",
+          "mt-6 native:mt-4 border-l-2 border-border pl-6 native:pl-3  text-foreground italic web:select-text",
           className
         )}
         ref={ref}
         {...props}
+        style={[{ fontSize: appStyle.typography.body.size, lineHeight: appStyle.typography.body.lineHeight }, props.style]}
       />
     );
   }
@@ -143,11 +150,12 @@ const Lead = forwardRef<TextRef, SlottableTextProps>(
     return (
       <Component
         className={cn(
-          "text-[19px] leading-[29px] text-muted-foreground web:select-text",
+          " text-muted-foreground web:select-text",
           className
         )}
         ref={ref}
         {...props}
+        style={[{ fontSize: appStyle.typography.bodyLarge.size, lineHeight: appStyle.typography.bodyLarge.lineHeight }, props.style]}
       />
     );
   }
@@ -161,11 +169,12 @@ const Large = forwardRef<TextRef, SlottableTextProps>(
     return (
       <Component
         className={cn(
-          "text-[20px] leading-[28px] text-foreground font-semibold web:select-text",
+          " text-foreground font-semibold web:select-text",
           className
         )}
         ref={ref}
         {...props}
+        style={[{ fontSize: appStyle.typography.title4.size, lineHeight: appStyle.typography.title4.lineHeight }, props.style]}
       />
     );
   }
@@ -179,11 +188,12 @@ const ExtraLarge = forwardRef<TextRef, SlottableTextProps>(
     return (
       <Component
         className={cn(
-          "web:scroll-m-20 text-[38px] leading-[46px] text-foreground font-semibold tracking-tight web:select-text",
+          "web:scroll-m-20  text-foreground font-semibold tracking-tight web:select-text",
           className
         )}
         ref={ref}
         {...props}
+        style={[{ fontSize: appStyle.typography.display.size, lineHeight: appStyle.typography.display.lineHeight }, props.style]}
       />
     );
   }
@@ -197,11 +207,12 @@ const Small = forwardRef<TextRef, SlottableTextProps>(
     return (
       <Component
         className={cn(
-          "text-[15px] leading-[22px] text-foreground font-medium web:select-text",
+          " text-foreground font-medium web:select-text",
           className
         )}
         ref={ref}
         {...props}
+        style={[{ fontSize: appStyle.typography.body.size, lineHeight: appStyle.typography.body.lineHeight }, props.style]}
       />
     );
   }
@@ -215,11 +226,12 @@ const Muted = forwardRef<TextRef, SlottableTextProps>(
     return (
       <Component
         className={cn(
-          "text-[15px] leading-[22px] text-muted-foreground web:select-text",
+          " text-muted-foreground web:select-text",
           className
         )}
         ref={ref}
         {...props}
+        style={[{ fontSize: appStyle.typography.body.size, lineHeight: appStyle.typography.body.lineHeight }, props.style]}
       />
     );
   }

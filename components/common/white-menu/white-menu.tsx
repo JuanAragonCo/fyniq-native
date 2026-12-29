@@ -8,7 +8,7 @@ interface WhiteMenuProps {
 }
 export function WhiteMenu({ items, className }: WhiteMenuProps) {
   return (
-    <WhiteCard className={twMerge('p-0 overflow-hidden', className)}>
+    <WhiteCard style={{ padding: 0 }} className={twMerge('overflow-hidden', className)}>
       {items.map((item, index) => (
         <Item last={index === (items.length - 1)} key={index} item={item}/>
       ))}

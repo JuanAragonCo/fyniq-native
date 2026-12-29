@@ -1,24 +1,20 @@
 import { NativeTabs } from 'expo-router/native-tabs';
 import { useTranslation } from 'react-i18next';
-import { DynamicColorIOS } from 'react-native';
+import { themeColorValue } from '@/modules/common/theme/themes';
+import { useAppTheme } from '@/modules/common/theme/use-app-theme';
 
 export default function HomeLayout() {
-
   const { t } = useTranslation('common', { keyPrefix: 'common' });
-
+  const { colors } = useAppTheme();
+  const foreground = themeColorValue(colors.foreground);
+  const tint = themeColorValue(colors.accentColor);
 
   return (
     <NativeTabs
       labelStyle={{
-        color: DynamicColorIOS({
-          dark: 'white',
-          light: 'black'
-        })
+        color: foreground,
       }}
-      tintColor={DynamicColorIOS({
-        dark: 'white',
-        light: 'black'
-      })}
+      tintColor={tint}
     >
       <NativeTabs.Trigger
         name="dashboard"

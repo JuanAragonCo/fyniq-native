@@ -5,7 +5,7 @@ import { lStorage } from "@/modules/common/services/storage.service";
 import { IProfile, IProfileRepository } from "@/modules/profile/models";
 import { profileRepository } from "@/modules/profile/repositories/profile.repository";
 import { REFRESH_TOKEN_KEY, TOKEN_KEY } from "@/modules/common/consts";
-import { getApp } from '@react-native-firebase/app';
+import { getApp, getApps } from '@react-native-firebase/app';
 import { getMessaging } from '@react-native-firebase/messaging';
 import { DeviceInfo } from 'react-native-device-info';
 import { notificationRepository } from "../repository/notification.repository";
@@ -21,6 +21,10 @@ export class AuthService {
   ) { }
 
   private async registerToken() {
+    if (getApps().length === 0) {
+      logger.debug({ event: '[Firebase] token-registration-skipped', reason: 'default app is not configured' });
+      return;
+    }
 
     const app = getApp();
     const messaging = getMessaging(app);

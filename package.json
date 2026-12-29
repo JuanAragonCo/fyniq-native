@@ -7,6 +7,7 @@
     "reset-project": "node ./scripts/reset-project.js",
     "android": "expo run:android",
     "ios": "expo run:ios",
+    "bundle:test": "npm --prefix bundle-test run bundle",
     "web": "expo start --web",
     "lint": "expo lint",
     "test": "jest"
@@ -41,6 +42,7 @@
     "expo-blur": "~58.0.6",
     "expo-constants": "~58.0.16",
     "expo-font": "~58.0.12",
+    "expo-file-system": "~58.0.15",
     "expo-haptics": "~58.0.8",
     "expo-image": "~58.0.19",
     "expo-image-picker": "~58.0.10",
@@ -98,6 +100,19 @@
     "typescript": "~6.0.3"
   },
   "private": true,
+  "codegenConfig": {
+    "name": "FyniqSpec",
+    "type": "modules",
+    "jsSrcsDir": "modules/bundle-update",
+    "android": {
+      "javaPackageName": "com.anonymous.households"
+    },
+    "ios": {
+      "modulesProvider": {
+        "NativeBundleUpdater": "BundleUpdater"
+      }
+    }
+  },
   "jest": {
     "preset": "jest-expo",
     "setupFilesAfterEnv": [

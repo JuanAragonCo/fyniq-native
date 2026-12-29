@@ -27,10 +27,10 @@ export const fixedPaymentCardTheme = {
     overdue: "#ef4444",
   },
   typography: {
-    amount: appStyle.typography.paymentAmount.size,
-    amountLineHeight: appStyle.typography.paymentAmount.lineHeight,
-    detail: appStyle.typography.cardDetail.size,
-    name: appStyle.typography.cardName.size,
+    amount: 30,
+    amountLineHeight: 40,
+    detail: 14,
+    name: 20,
   },
   border: {
     width: 1,
