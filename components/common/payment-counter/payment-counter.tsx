@@ -9,6 +9,7 @@ import Entypo from "@expo/vector-icons/Entypo";
 import { useTranslation } from "react-i18next";
 import { useAppTheme } from "@/modules/common/theme/use-app-theme";
 import { themeColorValue } from "@/modules/common/theme/themes";
+import { appStyle } from "@/modules/common/consts/style";
 
 const DURATION = 120;
 
@@ -59,13 +60,13 @@ export function PaymentCounter() {
     width: '90%',
     bottom: 130,
     display: 'flex',
-    gap: 16,
+    gap: appStyle.spacing.card,
     flexDirection: 'row',
     alignItems: 'center',
     backgroundColor: colors.accentColor,
     borderWidth: 1,
-    padding: 16,
-    borderRadius: 16,
+    padding: appStyle.spacing.card,
+    borderRadius: appStyle.radius.control,
     borderColor: colors.accentColor
   }));
 
@@ -77,7 +78,7 @@ export function PaymentCounter() {
 
   return (
     <Animated.View style={style}>
-      <View className="flex-1 flex-row gap-2 items-center">
+      <View className="flex-1 flex-row gap-sm items-center">
         <H3 className="text-accent-foreground">{t('total')}:</H3>
         <H4 className="text-accent-foreground">{formatPrice(value)}</H4>
       </View>

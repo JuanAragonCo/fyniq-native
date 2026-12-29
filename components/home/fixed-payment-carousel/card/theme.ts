@@ -5,18 +5,18 @@ const { width } = Dimensions.get("window");
 
 export const fixedPaymentCardTheme = {
   size: {
-    width: Math.min(width * 0.69, 420),
-    height: 240,
+    width: Math.min(width * 0.69, appStyle.size.fixedPaymentCard.maxWidth),
+    height: appStyle.size.fixedPaymentCard.height,
     categoryIcon: 18,
     toggle: 28,
   },
   spacing: {
     padding: appStyle.spacing.card,
-    menuPadding: 12,
-    section: 8,
-    content: 4,
-    action: 8,
-    footerTop: 8,
+    menuPadding: appStyle.spacing.md,
+    section: appStyle.spacing.sm,
+    content: appStyle.spacing.xs,
+    action: appStyle.spacing.sm,
+    footerTop: appStyle.spacing.sm,
   },
   radius: {
     card: appStyle.radius.card,
@@ -27,15 +27,17 @@ export const fixedPaymentCardTheme = {
     overdue: "#ef4444",
   },
   typography: {
-    amount: 30,
-    amountLineHeight: 40,
-    detail: 14,
-    name: 20,
+    amount: appStyle.typography.cardAmount.size,
+    amountLineHeight: appStyle.typography.cardAmount.lineHeight,
+    detail: appStyle.typography.detail.size,
+    detailLineHeight: appStyle.typography.detail.lineHeight,
+    name: appStyle.typography.cardName.size,
+    nameLineHeight: appStyle.typography.cardName.lineHeight,
   },
   border: {
-    width: 1,
+    width: appStyle.size.hairline,
   },
   className: {
-    category: "p-2 rounded-xl text-sm",
+    category: "p-sm rounded-xl text-caption leading-caption",
   },
 } as const;

@@ -26,7 +26,7 @@ export function BackHeader({
   }
 
   return (
-    <View className="flex-row items-center px-4 py-2 h-[49]">
+    <View className="flex-row items-center px-card py-sm h-size-header">
       <H2 className="flex-1 text-center align-middle">
         {title}
       </H2>

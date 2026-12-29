@@ -11,10 +11,10 @@ interface SectionProps {
 export function Section({ title, items, twoColumn }: SectionProps) {
   const mid = Math.floor(items.length / 2)
   return (
-    <View className="px-4">
-      <H3 className="px-3 pb-3">{title}</H3>
+    <View className="px-card">
+      <H3 className="px-md pb-md">{title}</H3>
       {twoColumn ? (
-        <View className="flex-row gap-4">
+        <View className="flex-row gap-card">
           <WhiteMenu
             className="flex-1"
             items={items.slice(0, mid)}

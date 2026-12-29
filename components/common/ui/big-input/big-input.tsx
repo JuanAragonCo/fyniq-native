@@ -1,6 +1,7 @@
 import { View, TextInput } from "react-native";
 import { RefObject, useImperativeHandle, useRef } from "react";
-import { twMerge } from "tailwind-merge";
+import { cn } from "@/lib/utils";
+import { appStyle } from "@/modules/common/consts/style";
 
 export interface BigInputFns {
   focus: () => void;
@@ -25,11 +26,12 @@ export function BigInput({ value, onChange, ref, isNumber, placeholder, error, c
   }), [])
 
   return (
-    <View className={twMerge("min-h-16 justify-center px-4", containerClassName, error && "border border-danger")}>
+    <View className={cn("min-h-big-input justify-center px-card", containerClassName, error && "border border-danger")}>
       <TextInput
         cursorColor="#8c70f0"
         placeholder={placeholder}
-        className={twMerge("w-full py-3 text-xl font-medium text-foreground placeholder:text-[#9d9ba3]", inputClassName, error && "placeholder:text-danger")}
+        className={cn("w-full py-md text-title4 leading-title4 font-medium text-foreground placeholder:text-[#9d9ba3]", inputClassName, error && "placeholder:text-danger")}
+        style={{ fontFamily: appStyle.fontFamily }}
         keyboardType={isNumber ? "number-pad" : "default"}
         ref={textRef as any}
         value={value}

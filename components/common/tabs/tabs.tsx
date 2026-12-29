@@ -54,7 +54,7 @@ export function Tabs<I extends string>({ tabs, value, onChange }: TabsProps<I>) 
 
   return (
     <View style={{ height: TAB_HEIGHT, borderRadius: TAB_HEIGHT / 2 }} className="w-full bg-input-background" ref={containerRef}>
-      <Animated.View style={hoverStyles} className="p-1">
+      <Animated.View style={hoverStyles} className="p-xs">
         <View style={{ borderRadius: (TAB_HEIGHT - 4) / 2 }} className="w-full h-full bg-background-dark border border-input" />
       </Animated.View>
       <View className="absolute w-full h-full flex-row">

@@ -109,12 +109,12 @@ export const AddLimitSheet = forwardRef<BottomSheet, AddLimitSheetProps>(functio
     <BottomSheet topInset={insets.top} index={-1} backdropComponent={SheetBackdrop} backgroundComponent={SheetBackground} ref={ref}>
       <BottomSheetScrollView ref={scrollRef} keyboardShouldPersistTaps="handled">
         <SheetHeader title={t('addLimit')} onClose={onClose} />
-        <View className="px-4 mt-4 gap-4">
+        <View className="px-card mt-card gap-card">
           <CInput error={errors.name?.message} onFocus={() => showKeyboard('regular')} control={control} name="name" label={t('categoryName')} />
           <NInput error={errors.amount?.message} onFocus={() => showKeyboard('numeric')} control={control} name="amount" label={t('amount')} />
           <CColorPicker control={control} name="color" />
         </View>
-        <View className="my-4 px-4 gap-3">
+        <View className="my-card px-card gap-md">
           <Button onPress={handleSubmit(onSubmit)}>
             <Text>{id ? t('update') : t('create')}</Text>
           </Button>

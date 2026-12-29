@@ -21,14 +21,14 @@ export const LevelDescription = forwardRef<BottomSheet, LevelDescriptionProps>(f
 
   return (
     <CommonSheet ref={ref}>
-      <BottomSheetView className="p-4">
+      <BottomSheetView className="p-card">
         <View className="items-center">
           <H1 className="text-center">{t('experience')}</H1>
         </View>
-        <View className="pt-2">
+        <View className="pt-sm">
           <P>{t('youGainExperience')}</P>
         </View>
-        <View className="justify-center items-center py-8">
+        <View className="justify-center items-center py-xl">
           <MaterialCommunityIcons name="orbit" color={colors.accentColor} size={120} />
         </View>
         <Button onPress={onClose}>

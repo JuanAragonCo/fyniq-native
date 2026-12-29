@@ -12,6 +12,7 @@ import { Buttons } from "./buttons";
 import { useGlobalState } from "@/modules/common/state";
 import { useProfileQ } from "@/modules/profile/hooks/query";
 import { genInviteCode } from "@/modules/common/utils/gen-invite-code/gen-invite-code";
+import { appStyle } from "@/modules/common/consts/style";
 
 const size = Dimensions.get('window').width - 128;
 
@@ -38,22 +39,22 @@ export const InviteSheet = forwardRef<BottomSheet, InviteSheetProps>(function In
 
   return (
     <BottomSheet index={-1} backdropComponent={SheetBackdrop} backgroundComponent={SheetBackground} ref={ref}>
-      <BottomSheetView className="pb-32">
+      <BottomSheetView className="pb-huge">
         <SheetHeader onClose={onClose} title={t('invite')} />
-        <View className="p-4 gap-4">
+        <View className="p-card gap-card">
           <QRCode
             value={inviteUrl}
             size={size}
             shapeOptions={{
               shape: "rounded",
               eyePatternShape: "rounded",
-              eyePatternGap: 1,
-              gap: 1
+              eyePatternGap: appStyle.size.invite.qrGap,
+              gap: appStyle.size.invite.qrGap
             }}
-            logoAreaSize={70}
+            logoAreaSize={appStyle.size.invite.qrLogoArea}
             logo={
               <View style={{
-                height: 50,
+                height: appStyle.size.invite.logoHeight,
                 aspectRatio: 1,
                 justifyContent: 'center',
                 alignItems: 'center',

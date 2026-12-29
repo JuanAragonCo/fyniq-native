@@ -52,13 +52,13 @@ export function Profile() {
       <Animated.ScrollView
         onScroll={handleScroll}
         contentContainerStyle={{ paddingTop: getHeaderHeight(insets.top) }}
-        contentContainerClassName="gap-4"
+        contentContainerClassName="gap-card"
       >
         <ProfilePicture onEdit={() => editProfileRef.current?.expand()} />
         <LevelCard showDetails={() => levelRef.current?.expand()} />
         <Settings onOpenTheme={() => themeSettingsRef.current?.expand()} />
-        <View className="px-4">
-          <Button onPress={handleLogout} className="flex-row items-center gap-2" variant="destructive">
+        <View className="px-card">
+          <Button onPress={handleLogout} className="flex-row items-center gap-sm" variant="destructive">
             <SignOutIcon color={themeColorValue(colors.destructive)} />
             <Text className="text-destructive">{t('signOut')}</Text>
           </Button>

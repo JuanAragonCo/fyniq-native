@@ -81,22 +81,22 @@ export function ListPaymentsScreen() {
         <View className="flex-1">
           <ScrollShadow progress={offsetY} />
           <SectionList
-            ListEmptyComponent={<View className="flex-1 p-4">{isFetching ? null : <P style={{ color: mutedColor }} className="text-center">{t('paymentsNotFound')}</P>}</View>}
+            ListEmptyComponent={<View className="flex-1 p-card">{isFetching ? null : <P style={{ color: mutedColor }} className="text-center">{t('paymentsNotFound')}</P>}</View>}
             onScroll={scrollHandler}
             onEndReached={() => !isFetching && fetchNextPage()}
             className="flex-1"
             ListFooterComponent={() =>
               isFetching ? (
-                <View className='p-4'>
+                <View className='p-card'>
                   <P style={{ color: mutedColor }} className='text-center'>{t('fetching')}</P>
                 </View>
               ) : null
 
             }
             contentContainerStyle={{ paddingTop: getHeaderHeight(insets.top, true), paddingBottom: 120 }}
-            renderSectionHeader={({ section: { formatDate } }) => <H3 className="py-2 px-4">{formatDate}</H3>}
+            renderSectionHeader={({ section: { formatDate } }) => <H3 className="py-sm px-card">{formatDate}</H3>}
             renderItem={({ item }) => (
-              <View className="px-2">
+              <View className="px-sm">
                 <Payment payment={item} onDelete={handleDelete(item.id)} />
               </View>
             )}

@@ -63,8 +63,8 @@ export const EditProfileSheet = forwardRef<BottomSheet, EditProfileProps>(functi
     <CommonSheet onDismiss={() => Keyboard.dismiss()} ref={ref}>
       <BottomSheetView>
         <SheetHeader onClose={handleClose} title={t('profile')} />
-        <View className="p-4">
-          <View className="flex-col gap-2">
+        <View className="p-card">
+          <View className="flex-col gap-sm">
             <CInput onFocus={() => showKeyboard('regular')} name="firstName" control={control} label="First Name" />
             <CInput onFocus={() => showKeyboard('regular')} name="lastName" control={control} label="Last Name" />
             <Button onPress={handleSubmit(onSubmit)}>

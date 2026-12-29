@@ -12,14 +12,14 @@ interface SheetHeaderProps {
 export function SheetHeader({ onClose, title }: SheetHeaderProps) {
   const { colors } = useAppTheme();
   return (
-    <View className="flex-row items-center justify-between px-4">
+    <View className="flex-row items-center justify-between px-card">
       <Pressable onPress={onClose}>
-        <View className="w-[50] h-[50] rounded-full justify-center items-center bg-background-dark">
+        <View className="w-size-marker h-size-marker rounded-full justify-center items-center bg-background-dark">
           <EntypoIcon color={themeColorValue(colors.foreground)} name="cross" size={26} />
         </View>
       </Pressable>
       <H2 className="text-card-foreground text-center">{title}</H2>
-      <View className="w-[50]" />
+      <View className="w-size-marker" />
     </View>
   );
 }

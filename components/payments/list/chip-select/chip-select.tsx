@@ -11,7 +11,7 @@ export function ChipSelect({ values, onChange, value }: ChipSelectProps) {
   const handleChange = (item: ChipItem) => () => onChange(item);
 
   return (
-    <View className="flex-row flex-wrap gap-2">
+    <View className="flex-row flex-wrap gap-sm">
       {values.map(item => (
         <Chip selected={value === item.id} onPress={handleChange(item)} key={item.id} chip={item} />
       ))}

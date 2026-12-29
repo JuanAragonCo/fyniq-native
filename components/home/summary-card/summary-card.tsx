@@ -16,6 +16,7 @@ import { useAppTheme } from "@/modules/common/theme/use-app-theme";
 import { themeColorValue } from "@/modules/common/theme/themes";
 import { ContextMenu } from "@/components/common/context-menu";
 import { feather } from "@/components/home/fixed-payment-carousel/card/icons-utils";
+import { appStyle } from "@/modules/common/consts/style";
 
 interface SummaryCardProps {
   summary: IHouseholdSummary;
@@ -68,11 +69,11 @@ export function SummaryCard({ summary, includeFixed, onIncludeFixedChange, onHHC
 
 
   return (
-    <Card className="flex-col gap-3 bg-whiteCard">
+    <Card className="flex-col gap-md bg-whiteCard">
       <View className="flex-row items-center justify-between">
         <Pressable onPress={onHHChange}>
-          <View className="flex-row items-center gap-1">
-            <P className="font-[500]">{household?.name}</P>
+          <View className="flex-row items-center gap-xs">
+            <P className="font-medium">{household?.name}</P>
             <Entypo name="chevron-down" color={themeColorValue(colors.foreground)} size={16} />
           </View>
         </Pressable>
@@ -81,14 +82,14 @@ export function SummaryCard({ summary, includeFixed, onIncludeFixedChange, onHHC
           <P className="font-semibold">{formatPrice(todayTotal)}</P>
         </View>
       </View>
-      <View className="gap-1">
+      <View className="gap-xs">
         <View className="flex-row items-center justify-between">
           <Small style={{ color: themeColorValue(colors.mutedForeground) }}>{amountLabel}</Small>
           <ContextMenu
             items={optionItems}
             menuWidth={240}
             renderButton={({ show }) => (
-              <Pressable accessibilityRole="button" accessibilityLabel={t('summaryOptions')} onPress={show} className="p-1">
+              <Pressable accessibilityRole="button" accessibilityLabel={t('summaryOptions')} onPress={show} className="p-xs">
                 <FontAwesome6 name="sliders" size={16} color={themeColorValue(colors.mutedForeground)} />
               </Pressable>
             )}
@@ -104,15 +105,15 @@ export function SummaryCard({ summary, includeFixed, onIncludeFixedChange, onHHC
       />
       {lastPayment && (
         <>
-          <View style={{ height: 1, backgroundColor: themeColorValue(colors.divider) }} />
-          <View className="flex-row items-center gap-3 pt-1">
+          <View style={{ height: appStyle.size.hairline, backgroundColor: themeColorValue(colors.divider) }} />
+          <View className="flex-row items-center gap-md pt-xs">
             <View
-              className="h-10 w-10 items-center justify-center rounded-xl"
+              className="h-size-control w-size-control items-center justify-center rounded-xl"
               style={{ backgroundColor: themeColorValue(colors.secondary) }}
             >
               <FontAwesome6 name="clock-rotate-left" size={16} color={themeColorValue(colors.accent)} />
             </View>
-            <View className="flex-1 gap-0.5">
+            <View className="flex-1 gap-xxs">
               <Small style={{ color: themeColorValue(colors.mutedForeground) }}>{t('lastPayment')}</Small>
               <P numberOfLines={1} className="font-semibold">
                 {lastPayment.name || t('payment', { category: lastPayment.category.name })}

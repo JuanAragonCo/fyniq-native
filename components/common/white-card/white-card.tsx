@@ -1,7 +1,7 @@
 import { ReactNode } from "react";
 import { StyleProp, View, ViewStyle } from "react-native";
 import { appStyle } from "@/modules/common/consts/style";
-import { twMerge } from "tailwind-merge";
+import { cn } from "@/lib/utils";
 
 interface WhiteCardProps {
   children?: ReactNode
@@ -10,7 +10,7 @@ interface WhiteCardProps {
 }
 export function WhiteCard({ children, className, style }: WhiteCardProps) {
   return (
-    <View style={[{ padding: appStyle.spacing.card, borderRadius: appStyle.radius.card }, style]} className={twMerge("bg-whiteCard", className)}>
+    <View style={[{ padding: appStyle.spacing.card, borderRadius: appStyle.radius.card }, style]} className={cn("bg-whiteCard", className)}>
       {children}
     </View>
   );

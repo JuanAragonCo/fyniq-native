@@ -101,7 +101,7 @@ export function HomePage() {
       <View className="flex-1">
         <ScrollShadow progress={scrollProgress} />
         <Animated.ScrollView contentContainerStyle={{ paddingTop: getHeaderHeight(insets.top) }} style={{ flex: 1 }} onScroll={scrollHandler}>
-          <View className="p-4 gap-4">
+          <View className="p-card gap-card">
             <H3>{t('dashboard.salute', { firstName: profile.user.firstName })}</H3>
             <SummaryCard onHHChange={() => hhSelectRef.current?.expand()} includeFixed={includeFixed} onIncludeFixedChange={() => setIncludeFixed(s => !s)} summary={summary} />
           </View>
@@ -110,7 +110,7 @@ export function HomePage() {
           <View style={{ height: insets.bottom + 100, width: '100%' }} />
         </Animated.ScrollView>
       </View>
-      <Pressable onPress={() => handleAddPayment(null)} className="w-16 h-16 rounded-full bg-accent absolute bottom-40 right-2 justify-center items-center">
+      <Pressable onPress={() => handleAddPayment(null)} className="w-size-fab h-size-fab rounded-full bg-accent absolute bottom-40 right-2 justify-center items-center">
         <EntypoIcon color={themeColorValue(colors.accentForeground)} size={28} name="plus" />
       </Pressable>
       <AddPaymentSheet inputRef={bigInputRef} onClose={() => addPaymentRef.current?.close()} ref={addPaymentRef} />

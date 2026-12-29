@@ -50,7 +50,7 @@ export const RenameSheet = forwardRef<BottomSheet, RenameSheetProps>(function Re
 
   return (
     <BottomSheet ref={ref} index={-1} backgroundComponent={SheetBackground} backdropComponent={SheetBackdrop}>
-      <BottomSheetView className="flex flex-col gap-4">
+      <BottomSheetView className="flex flex-col gap-card">
         <SheetHeader onClose={onClose} title={t('rename')} />
         <CInput control={control} name="name" label={t('name')} />
         <Button onPress={handleSubmit(onSubmit)}>

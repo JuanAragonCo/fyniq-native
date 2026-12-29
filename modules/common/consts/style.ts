@@ -1,18 +1,31 @@
-/** Shared visual values used across app components. */
-export const appStyle = {
-  spacing: {
-    card: 16,
-  },
-  typography: {
-    display: { size: 38, lineHeight: 46 },
-    title1: { size: 34, lineHeight: 42 },
-    title2: { size: 26, lineHeight: 34 },
-    title3: { size: 22, lineHeight: 30 },
-    title4: { size: 20, lineHeight: 28 },
-    body: { size: 15, lineHeight: 22 },
-    bodyLarge: { size: 19, lineHeight: 29 },
-  },
-  radius: {
-    card: 24,
-  },
-} as const;
+import styleValues from './style-values.json';
+
+type TypographyToken = {
+  size: number;
+  lineHeight: number;
+  weight: string;
+  letterSpacing?: number;
+};
+
+type AppStyle = {
+  fontFamily: string;
+  fontWeight: Readonly<Record<string, string>>;
+  spacing: Readonly<Record<string, number>>;
+  typography: Readonly<Record<string, TypographyToken>>;
+  radius: Readonly<Record<string, number>>;
+  size: {
+    input: { webHeight: number; nativeHeight: number };
+    button: { default: number; nativeDefault: number; small: number; large: number; nativeLarge: number };
+    bigInputMinHeight: number;
+    avatar: number;
+    householdLogo: number;
+    hairline: number;
+    fixedPaymentCard: { height: number; maxWidth: number };
+    bundleUpdate: Readonly<Record<string, number>>;
+    invite: Readonly<Record<string, number>>;
+    primitive: Readonly<Record<string, number>>;
+  };
+};
+
+/** Shared visual values used by NativeWind and app components. */
+export const appStyle = styleValues as AppStyle;

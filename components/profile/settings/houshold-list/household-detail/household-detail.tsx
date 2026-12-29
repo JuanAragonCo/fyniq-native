@@ -176,8 +176,8 @@ export function HouseholdDetail() {
   return (
     <View className="flex-1">
       <BackLayout title={household.name}>
-        <View className="py-4">
-          <View className="flex-col gap-4">
+        <View className="py-card">
+          <View className="flex-col gap-card">
             <Section
               title={t('detail')}
               items={[{
@@ -211,7 +211,7 @@ export function HouseholdDetail() {
               ]}
             />
           </View>
-          <View className="p-4 mt-8 gap-3">
+          <View className="p-card mt-xl gap-md">
             <Button onPress={() => {
               if (member?.isOwner) {
                 notificationService.error({text1: t('youCannotLeave')})

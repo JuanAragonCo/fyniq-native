@@ -10,7 +10,7 @@ export function DisplayItem({ item }: DisplayItemProps) {
   const Component = item.onPress ? Pressable : View;
 
   return (
-    <Component onPress={item.onPress} className="flex-row items-center p-4">
+    <Component onPress={item.onPress} className="flex-row items-center p-card">
       <Large className="flex-1">{item.label}</Large>
       <P className="text-right font-bold text-accent">{item.display}</P>
     </Component>

@@ -21,13 +21,13 @@ export function QuickStart() {
 
   return (
     <SafeAreaView className="flex-1 bg-background-dark">
-      <View className="p-4 flex-col gap-3 flex-1">
+      <View className="p-card flex-col gap-md flex-1">
         <H1 className="text-center">{t('welcomeToFyniq')}</H1>
         <P className="text-center">
           {t('fyniqWillHelpYou')}
         </P>
       </View>
-      <View className="flex-col gap-4 items-stretch w-full p-4">
+      <View className="flex-col gap-card items-stretch w-full p-card">
         <P className="text-center">
           {t('toUseFyniq')}
         </P>

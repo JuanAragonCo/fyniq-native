@@ -1,4 +1,4 @@
-import { twMerge } from "tailwind-merge";
+import { cn } from "@/lib/utils";
 import { P } from "../../ui/Typography";
 import { Pressable, View } from "react-native";
 import { useAppTheme } from "@/modules/common/theme/use-app-theme";
@@ -21,8 +21,8 @@ export function ContextItem({ label, onPress, onHide, icon: Icon }: ContextItemP
   return (
     <Pressable onPress={handlePress}>
       {({ pressed }) => (
-        <View className={twMerge(["p-3 flex-row items-center justify-between", pressed && 'bg-background-dark'])}>
-          <P numberOfLines={1} className="font-[500] flex-1">{label}</P>
+        <View className={cn(["p-md flex-row items-center justify-between", pressed && 'bg-background-dark'])}>
+          <P numberOfLines={1} className="font-medium flex-1">{label}</P>
           {!!Icon && <Icon color={themeColorValue(colors.foreground)} />}
         </View>
       )}

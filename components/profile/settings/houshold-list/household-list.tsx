@@ -47,7 +47,7 @@ export function HouseholdList() {
   return (
       <BackLayout title="Households">
         <WhiteMenu
-          className="m-4"
+          className="m-card"
           items={items}
         />
       </BackLayout>

@@ -98,11 +98,11 @@ export const AddCategorySheet = forwardRef<BottomSheet, AddCategorySheetProps>(f
     <BottomSheet topInset={insets.top} index={-1} backdropComponent={SheetBackdrop} backgroundComponent={SheetBackground} ref={ref}>
       <BottomSheetScrollView ref={scrollRef} keyboardShouldPersistTaps="handled">
         <SheetHeader title={t('category')} onClose={onClose} />
-        <View className="px-4 mt-4 gap-4">
+        <View className="px-card mt-card gap-card">
           <CInput onFocus={() => showKeyboard('regular')} control={control} name="name" label={t('categoryName')} />
           <CColorPicker control={control} name="color" />
         </View>
-        <View className="my-4 px-4 gap-3">
+        <View className="my-card px-card gap-md">
           <Button onPress={handleSubmit(onSubmit)}>
             <Text>Create</Text>
           </Button>

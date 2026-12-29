@@ -1,5 +1,6 @@
 import { Image } from "expo-image";
 import Placeholder from '../../../assets/images/house-placeholder.png';
+import { appStyle } from '@/modules/common/consts/style';
 
 interface HouseholdLogoProps {
   uri: string | null;
@@ -7,8 +8,8 @@ interface HouseholdLogoProps {
 export function HouseholdLogo({uri}: HouseholdLogoProps) {
   return (
     <Image 
-      style={{width: 120, height: 120, borderRadius: 60}}
-      className="w-[32] h-[32] rounded-full border-2 border-border"
+      style={{width: appStyle.size.householdLogo, height: appStyle.size.householdLogo, borderRadius: appStyle.radius.householdLogo}}
+      className="w-size-compact h-size-compact rounded-full border-2 border-border"
       source={uri ? {uri: uri} : Placeholder} 
     />
   );

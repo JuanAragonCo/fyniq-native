@@ -30,7 +30,7 @@ export const HouseholdSelect = forwardRef<BottomSheet, HouseholdSelectProps>(fun
     <CommonSheet ref={ref}>
       <BottomSheetScrollView>
         <SheetHeader onClose={onClose} title={t('selectHousehold')} />
-        <View className="p-4 gap-2">
+        <View className="p-card gap-sm">
           {households?.map(household => (
             <Button variant="secondary" onPress={handleChange(household)} key={household.id}>
               <Text>{household.name}</Text>

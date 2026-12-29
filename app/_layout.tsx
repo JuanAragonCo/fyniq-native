@@ -11,10 +11,12 @@ import { ThemeScope } from '@/modules/common/theme/theme-scope';
 import { useEffect } from 'react';
 import { AppState, Platform } from 'react-native';
 import { BundleUpdateManager } from '@/modules/bundle-update/bundle-update-manager';
+import { useFonts } from 'expo-font';
 
 const queryClient = new QueryClient();
 
 export default function RootLayout() {
+  useFonts({ Roboto: require('../assets/fonts/Roboto.ttf') });
 
   useEffect(() => {
     const subscription = AppState.addEventListener('change', (status) => {

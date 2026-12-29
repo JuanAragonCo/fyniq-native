@@ -32,10 +32,10 @@ export const ConfirmSheet = forwardRef<BottomSheet, ConfirmSheetProps>(function 
   return (
     <CommonSheet ref={ref}>
       <BottomSheetView>
-        <View className="flex flex-col gap-1 p-4">
+        <View className="flex flex-col gap-xs p-card">
           <Large>{title}</Large>
           <P>{description}</P>
-          <View className="mt-4 gap-2">
+          <View className="mt-card gap-sm">
             <Button disabled={isLoading} onPress={onConfirm} variant={destructive ? 'destructive-fill' : 'default'}>
               <Text>{isLoading ? t('loading') : confirmText || t('confirm')}</Text>
             </Button>

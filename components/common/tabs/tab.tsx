@@ -17,7 +17,7 @@ interface TabProps<I extends string> {
 export function Tab<I extends string>({ tab: { label }, selected }: TabProps<I>) {
   return (
     <View className="w-full h-full justify-center items-center">
-      <P className={selected ? 'text-white font-[500]' : 'text-gray-200'}>
+      <P className={selected ? 'text-white font-medium' : 'text-gray-200'}>
         {label}
       </P>
     </View>

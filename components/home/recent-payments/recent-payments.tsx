@@ -15,13 +15,13 @@ export function RecentPayments({ includeFixed, hhId }: RecentPaymentsProps) {
   const { deletePayment } = useDeletePaymentM();
 
   return (
-    <View className="px-4">
+    <View className="px-card">
       <H3>{t('recentPayments')}</H3>
-      <View className="flex flex-col mt-2">
+      <View className="flex flex-col mt-sm">
         {recentPayments?.length ? recentPayments.filter(payment => includeFixed ? true : payment.fixedPayment === null).map(payment => (
           <Payment onDelete={() => deletePayment({id: payment.id, hhId})} payment={payment} key={payment.id} />
         )) : (
-          <P className="text-center p-4">
+          <P className="text-center p-card">
             {t('noRecentPayments')}
           </P>
         )}

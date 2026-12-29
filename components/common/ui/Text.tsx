@@ -3,6 +3,7 @@ import * as Slot from "@rn-primitives/slot";
 import { SlottableTextProps, TextRef } from "@rn-primitives/types";
 import { Text as RNText } from "react-native";
 import { cn } from "@/lib/utils";
+import { appStyle } from "@/modules/common/consts/style";
 
 const TextClassContext = createContext<string | undefined>(undefined);
 
@@ -12,9 +13,9 @@ const Text = forwardRef<TextRef, SlottableTextProps>(
     const Component = asChild ? Slot.Text : RNText;
     return (
       <Component
-        style={{fontFamily: 'Roboto'}}
+        style={{ fontFamily: appStyle.fontFamily }}
         className={cn(
-          "text-[15px] leading-[22px] text-foreground web:select-text",
+          "font-sans text-body leading-body text-foreground web:select-text",
           textClass,
           className
         )}

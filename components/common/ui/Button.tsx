@@ -20,10 +20,10 @@ const buttonVariants = cva(
         "destructive-fill": "bg-destructive"
       },
       size: {
-        default: "h-10 px-4 py-2 native:h-12 native:px-5 native:py-3",
-        sm: "h-9 rounded-md px-3",
-        lg: "h-11 rounded-md px-8 native:h-14",
-        icon: "h-10 w-10",
+        default: "h-button px-card py-sm native:h-button-native native:px-base native:py-md",
+        sm: "h-button-small rounded-md px-md",
+        lg: "h-button-large rounded-md px-xl native:h-button-large-native",
+        icon: "h-button w-button",
       },
     },
     defaultVariants: {
@@ -34,7 +34,7 @@ const buttonVariants = cva(
 );
 
 const buttonTextVariants = cva(
-  "web:whitespace-nowrap text-[15px] leading-[22px] font-medium text-foreground web:transition-colors",
+  "web:whitespace-nowrap font-sans text-body leading-body font-medium text-foreground web:transition-colors",
   {
     variants: {
       variant: {
@@ -50,7 +50,7 @@ const buttonTextVariants = cva(
       size: {
         default: "",
         sm: "",
-        lg: "text-[20px] leading-[28px]",
+        lg: "text-title4 leading-title4",
         icon: "",
       },
     },

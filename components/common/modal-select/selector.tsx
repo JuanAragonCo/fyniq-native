@@ -35,7 +35,7 @@ export function Selector({id, value, onChange, options}: SelectorProps) {
   return (
     <Pressable onPress={handleOpen}>
       {({pressed}) => (
-        <View className={`${pressed ? "bg-whiteCard" : "bg-background"} flex-row items-center gap-2 py-2 px-4 rounded-3xl`}>
+        <View className={`${pressed ? "bg-whiteCard" : "bg-background"} flex-row items-center gap-sm py-sm px-card rounded-3xl`}>
           <H4>{value}</H4>
           <EntypoIcon name="chevron-down" size={24}/>
         </View>

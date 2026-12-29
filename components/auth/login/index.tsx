@@ -79,13 +79,13 @@ export function LoginPage() {
 
   return (
     <View onLayout={e => setCHeight(e.nativeEvent.layout.height)} className="flex-1">
-      <View className="flex-col justify-end flex-1 p-4 gap-4">
+      <View className="flex-col justify-end flex-1 p-card gap-card">
         <Card>
-          <View className="flex-col gap-2">
+          <View className="flex-col gap-sm">
             <H1 className="text-center">Fyniq</H1>
             <P className="text-center">{t('keepControl')}</P>
           </View>
-          <View className="flex-col gap-4 py-4 px-4">
+          <View className="flex-col gap-card py-card px-card">
             <CInput
               label={t('email')}
               name="email"
@@ -104,7 +104,7 @@ export function LoginPage() {
               <P className="text-red-600 text-center">{formError || error}</P>
             )}
           </View>
-          <View className="mt-8 gap-3">
+          <View className="mt-xl gap-md">
             <Button disabled={isPending} onPress={handleSubmit(handleLogin)}>
               <Text>{isPending ? t('loading') : t('logIn')}</Text>
             </Button>

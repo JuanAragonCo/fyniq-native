@@ -19,8 +19,8 @@ export function Settings({ onOpenTheme }: SettingsProps) {
   const household = useGlobalState(s => s.selectedHousehold);
 
   return (
-    <View className="px-4 gap-2">
-      <H3 className="px-4">Settings</H3>
+    <View className="px-card gap-sm">
+      <H3 className="px-card">Settings</H3>
       <WhiteMenu
         items={[
           {

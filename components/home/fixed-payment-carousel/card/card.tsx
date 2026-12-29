@@ -11,7 +11,7 @@ import { ContextMenu } from "@/components/common/context-menu";
 import { useMemo } from "react";
 import Clipboard from "@react-native-clipboard/clipboard";
 import { notificationService } from "@/modules/common/services/notification.service";
-import { twMerge } from "tailwind-merge";
+import { cn } from "@/lib/utils";
 import { awesome, feather, material } from "./icons-utils";
 import { fixedPaymentCardTheme as theme } from "./theme";
 import { useAppTheme } from "@/modules/common/theme/use-app-theme";
@@ -69,7 +69,7 @@ export function FixedPaymentCard({
     >
       <View className="flex-row w-full items-center justify-between" style={{ gap: theme.spacing.action }}>
         <CategoryChip
-          className={twMerge("flex-shrink", theme.className.category)}
+          className={cn("flex-shrink", theme.className.category)}
           color={category.color || theme.color.categoryFallback}
         >
           {category.name}
@@ -81,7 +81,7 @@ export function FixedPaymentCard({
               {({ pressed }) => (
                 <View
                   style={{ padding: theme.spacing.menuPadding }}
-                  className={twMerge(["justify-center items-center rounded-full", pressed && 'bg-background-dark'])}
+                  className={cn(["justify-center items-center rounded-full", pressed && 'bg-background-dark'])}
                 >
               <Entypo size={theme.size.categoryIcon} color={cardColors.icon} name="dots-three-vertical" />
                 </View>
@@ -91,13 +91,13 @@ export function FixedPaymentCard({
         />
       </View>
       <View style={{ gap: theme.spacing.content }}>
-        <H4 numberOfLines={1} style={{ fontSize: theme.typography.name, lineHeight: 22, color: isPayed ? theme.color.paid : cardColors.text }}>{name}</H4>
-        <P numberOfLines={1} style={{ fontSize: theme.typography.amount, lineHeight: theme.typography.amount, fontWeight: "700", color: isPayed ? theme.color.paid : cardColors.text }}>
+        <H4 numberOfLines={1} style={{ fontSize: theme.typography.name, lineHeight: theme.typography.nameLineHeight, color: isPayed ? theme.color.paid : cardColors.text }}>{name}</H4>
+        <P numberOfLines={1} className="font-bold" style={{ fontSize: theme.typography.amount, lineHeight: theme.typography.amountLineHeight, color: isPayed ? theme.color.paid : cardColors.text }}>
           {formatPrice(amount)}
         </P>
-        {reference && <P numberOfLines={1} style={{ fontSize: theme.typography.detail, lineHeight: 18, color: cardColors.muted }}>Ref: {reference}</P>}
+        {reference && <P numberOfLines={1} style={{ fontSize: theme.typography.detail, lineHeight: theme.typography.detailLineHeight, color: cardColors.muted }}>Ref: {reference}</P>}
         {!isPayed && (
-            <P style={{ fontSize: theme.typography.detail, lineHeight: 18, color: dayCount < 0 ? theme.color.overdue : cardColors.muted }}>
+            <P style={{ fontSize: theme.typography.detail, lineHeight: theme.typography.detailLineHeight, color: dayCount < 0 ? theme.color.overdue : cardColors.muted }}>
             {dayCount < 0
               ? t('expiredDays', { count: Math.abs(dayCount) })
               : dayCount === 0
@@ -115,7 +115,7 @@ export function FixedPaymentCard({
         }}
       >
         <Pressable disabled={isPayed} onPress={onPress} className="flex-row items-center" style={{ gap: theme.spacing.action }}>
-          <P style={{ fontSize: theme.typography.detail, lineHeight: 18, color: isPayed ? theme.color.paid : cardColors.muted }}>
+          <P style={{ fontSize: theme.typography.detail, lineHeight: theme.typography.detailLineHeight, color: isPayed ? theme.color.paid : cardColors.muted }}>
             {isPayed ? 'Paid' : t('markAsPaid')}
           </P>
           <CardToggle value={isPayed} iconColor={cardColors.icon} paidColor={theme.color.paid} />

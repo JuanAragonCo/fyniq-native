@@ -15,13 +15,13 @@ export function CInput<TFieldValues extends FieldValues = FieldValues, TName ext
       name={name}
       control={control}
       render={({ field: { onChange, value } }) => (
-        <View className="flex-col gap-2">
+        <View className="flex-col gap-sm">
           {!!label && (
-            <Small className="ml-4">{label}</Small>
+            <Small className="ml-card">{label}</Small>
           )}
           <Input value={value} onChangeText={onChange} {...props} />
           {!!error && (
-            <Small className="text-destructive ml-4">{error}</Small>
+            <Small className="text-destructive ml-card">{error}</Small>
           )}
         </View>
       )}

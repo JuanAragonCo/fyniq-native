@@ -1,4 +1,34 @@
 const { hairlineWidth } = require('nativewind/theme');
+const appStyle = require('./modules/common/consts/style-values.json');
+const typography = appStyle.typography;
+const spacing = Object.fromEntries(
+  Object.entries(appStyle.spacing).map(([name, value]) => [name, `${value}px`])
+);
+const fontSize = Object.fromEntries(
+  Object.entries(typography).map(([name, value]) => [
+    name === 'bodyLarge' ? 'body-large' : name,
+    [`${value.size}px`, `${value.lineHeight}px`],
+  ])
+);
+const lineHeight = Object.fromEntries(
+  Object.entries(typography).map(([name, value]) => [
+    name === 'bodyLarge' ? 'body-large' : name,
+    `${value.lineHeight}px`,
+  ])
+);
+const height = {
+  'input-web': `${appStyle.size.input.webHeight}px`,
+  'input-native': `${appStyle.size.input.nativeHeight}px`,
+  button: `${appStyle.size.button.default}px`,
+  'button-native': `${appStyle.size.button.nativeDefault}px`,
+  'button-small': `${appStyle.size.button.small}px`,
+  'button-large': `${appStyle.size.button.large}px`,
+  'button-large-native': `${appStyle.size.button.nativeLarge}px`,
+  'big-input': `${appStyle.size.bigInputMinHeight}px`,
+  ...Object.fromEntries(
+    Object.entries(appStyle.size.primitive).map(([name, value]) => [`size-${name}`, `${value}px`])
+  ),
+};
 /** @type {import('tailwindcss').Config} */
 module.exports = {
   darkMode: 'class',
@@ -9,6 +39,21 @@ module.exports = {
   presets: [require('nativewind/preset')],
   theme: {
     extend: {
+      fontFamily: {
+        sans: [appStyle.fontFamily],
+      },
+      fontSize,
+      lineHeight,
+      fontWeight: appStyle.fontWeight,
+      spacing,
+      height,
+      width: height,
+      minHeight: {
+        'big-input': `${appStyle.size.bigInputMinHeight}px`,
+      },
+      borderRadius: {
+        card: `${appStyle.radius.card}px`,
+      },
       colors: {
         input: {
           DEFAULT: 'var(--border)',

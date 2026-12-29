@@ -76,15 +76,15 @@ export const AddPaymentSheet = forwardRef<BottomSheet, AddPaymentSheetProps>(fun
 
   return (
     <BottomSheet onClose={handleCloseEvent} backgroundComponent={SheetBackground} index={-1} backdropComponent={SheetBackdrop} ref={ref}>
-      <BottomSheetView className="bg-idk py-4">
+      <BottomSheetView className="bg-idk py-card">
         <SheetHeader
           title={t('registerMovement')}
           onClose={onClose}
         />
-        <View className="px-4 py-2 gap-2">
+        <View className="px-card py-sm gap-sm">
           <CBigInput
             containerClassName="min-h-[56px]"
-            inputClassName="py-0 text-center text-[40px] leading-[48px] font-bold text-accent"
+            inputClassName="py-0 text-center text-amount leading-amount font-bold text-accent"
             error={errors.amount?.message}
             placeholder="Amount"
             ref={inputRef}
@@ -94,14 +94,14 @@ export const AddPaymentSheet = forwardRef<BottomSheet, AddPaymentSheetProps>(fun
           />
           <CBigInput
             containerClassName="min-h-[44px]"
-            inputClassName="py-0 text-xl"
+            inputClassName="py-0 text-title4 leading-title4"
             placeholder="Name"
             control={control}
             name="name"
           />
         </View>
         {!!defaultPayment?.category ? (
-          <View className="flex-row items-center px-4">
+          <View className="flex-row items-center px-card">
             <View className="flex-1 justify-center items-start">
               <CategoryChip color={defaultPayment.category.color || "red"}>{defaultPayment.category.name}</CategoryChip>
             </View>

@@ -48,7 +48,7 @@ export function JoinScreen() {
     <Bg>
       <View className="flex-1 justify-center items-center">
         <P>{t('invalidCode')}</P>
-        <Button className="mt-4" onPress={onCancel}>
+        <Button className="mt-card" onPress={onCancel}>
           <Text>{t('backToSafety')}</Text>
         </Button>
       </View>
@@ -58,7 +58,7 @@ export function JoinScreen() {
 
   return (
     <Bg>
-      <View style={{ paddingTop: insets.top + 16, paddingBottom: insets.bottom + 16 }} className="justify-center items-center p-4 gap-4 flex-1">
+      <View style={{ paddingTop: insets.top + 16, paddingBottom: insets.bottom + 16 }} className="justify-center items-center p-card gap-card flex-1">
         <H1>{household?.name}</H1>
         <HouseholdLogo uri={household?.image || null} />
         <View className="flex-1">
@@ -69,7 +69,7 @@ export function JoinScreen() {
             {t('youCanStart')}
           </P>
         </View>
-        <View className="mt-4 flex-col gap-2">
+        <View className="mt-card flex-col gap-sm">
           <Button disabled={isJoining} onPress={handleJoin}>
             {isJoining ? (
               <Text>{t('joining')}</Text>

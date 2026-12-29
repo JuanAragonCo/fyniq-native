@@ -2,6 +2,7 @@ import Reanimated, { Extrapolation, interpolate, SharedValue, useAnimatedStyle }
 import { LinearGradient as RNLinearGradient } from "expo-linear-gradient";
 import { useAppTheme } from '@/modules/common/theme/use-app-theme';
 import { themeColorValue } from '@/modules/common/theme/themes';
+import { appStyle } from '@/modules/common/consts/style';
 const LinearGradient = Reanimated.createAnimatedComponent(RNLinearGradient)
 
 interface ScrollShadowProps {
@@ -15,7 +16,7 @@ export function ScrollShadow({ progress }: ScrollShadowProps) {
   }))
   return (
     <LinearGradient 
-      style={[shadowStyle, { width: '100%', height: 32, position: 'absolute', left: 0, top: 0 }]} colors={[themeColorValue(colors.backgroundDark), themeColorValue(colors.background), themeColorValue(colors.background)]} start={{ x: 0.5, y: 0 }} end={{ x: 0.5, y: 1 }} />
+      style={[shadowStyle, { width: '100%', height: appStyle.spacing.xl, position: 'absolute', left: 0, top: 0 }]} colors={[themeColorValue(colors.backgroundDark), themeColorValue(colors.background), themeColorValue(colors.background)]} start={{ x: 0.5, y: 0 }} end={{ x: 0.5, y: 1 }} />
   );
 
 }

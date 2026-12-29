@@ -19,8 +19,8 @@ export function LevelCard({showDetails}: LevelCardProps) {
 
 
   return (
-    <View className="px-4 flex-col gap-2">
-      <H3 className="px-4">{t('yourFyniqLevel')}</H3>
+    <View className="px-card flex-col gap-sm">
+      <H3 className="px-card">{t('yourFyniqLevel')}</H3>
       <WhiteCard>
         <View className="flex-row items-center justify-between">
           <H4 className="flex-1">Nivel {profileExp.level}</H4>

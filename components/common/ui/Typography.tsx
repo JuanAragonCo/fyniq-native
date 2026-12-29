@@ -6,6 +6,16 @@ import { cn } from "@/lib/utils";
 import { appStyle } from "@/modules/common/consts/style";
 import { Text as RNText } from "./Text";
 
+const typographyStyle = (variant: keyof typeof appStyle.typography) => {
+  const { size, lineHeight, letterSpacing } = appStyle.typography[variant];
+  return {
+    fontFamily: appStyle.fontFamily,
+    fontSize: size,
+    lineHeight,
+    ...(letterSpacing === undefined ? {} : { letterSpacing }),
+  };
+};
+
 const H1 = forwardRef<TextRef, SlottableTextProps>(
   ({ className, asChild = false, ...props }, ref) => {
     const Component = asChild ? Slot.Text : RNText;
@@ -19,7 +29,7 @@ const H1 = forwardRef<TextRef, SlottableTextProps>(
         )}
         ref={ref}
         {...props}
-        style={[{ fontSize: appStyle.typography.title1.size, lineHeight: appStyle.typography.title1.lineHeight }, props.style]}
+        style={[typographyStyle("title1"), props.style]}
       />
     );
   }
@@ -35,12 +45,12 @@ const H2 = forwardRef<TextRef, SlottableTextProps>(
         role="heading"
         aria-level="2"
         className={cn(
-          "web:scroll-m-20 pb-2  text-foreground font-semibold tracking-tight first:mt-0 web:select-text",
+          "web:scroll-m-20 pb-sm  text-foreground font-semibold tracking-tight first:mt-0 web:select-text",
           className
         )}
         ref={ref}
         {...props}
-        style={[{ fontSize: appStyle.typography.title2.size, lineHeight: appStyle.typography.title2.lineHeight }, props.style]}
+        style={[typographyStyle("title2"), props.style]}
       />
     );
   }
@@ -61,7 +71,7 @@ const H3 = forwardRef<TextRef, SlottableTextProps>(
         )}
         ref={ref}
         {...props}
-        style={[{ fontSize: appStyle.typography.title3.size, lineHeight: appStyle.typography.title3.lineHeight }, props.style]}
+        style={[typographyStyle("title3"), props.style]}
       />
     );
   }
@@ -82,7 +92,7 @@ const H4 = forwardRef<TextRef, SlottableTextProps>(
         )}
         ref={ref}
         {...props}
-        style={[{ fontSize: appStyle.typography.title4.size, lineHeight: appStyle.typography.title4.lineHeight }, props.style]}
+        style={[typographyStyle("title4"), props.style]}
       />
     );
   }
@@ -98,7 +108,7 @@ const P = forwardRef<TextRef, SlottableTextProps>(
         className={cn(" text-foreground web:select-text", className)}
         ref={ref}
         {...props}
-        style={[{ fontSize: appStyle.typography.body.size, lineHeight: appStyle.typography.body.lineHeight }, props.style]}
+        style={[typographyStyle("body"), props.style]}
       />
     );
   }
@@ -112,12 +122,12 @@ const BlockQuote = forwardRef<TextRef, SlottableTextProps>(
       <Component
         role={Platform.OS === "web" ? ("blockquote" as Role) : undefined}
         className={cn(
-          "mt-6 native:mt-4 border-l-2 border-border pl-6 native:pl-3  text-foreground italic web:select-text",
+          "mt-lg native:mt-card border-l-2 border-border pl-lg native:pl-md  text-foreground italic web:select-text",
           className
         )}
         ref={ref}
         {...props}
-        style={[{ fontSize: appStyle.typography.body.size, lineHeight: appStyle.typography.body.lineHeight }, props.style]}
+        style={[typographyStyle("body"), props.style]}
       />
     );
   }
@@ -132,7 +142,7 @@ const Code = forwardRef<TextRef, SlottableTextProps>(
       <Component
         role={Platform.OS === "web" ? ("code" as Role) : undefined}
         className={cn(
-          "relative rounded-md bg-muted px-[0.3rem] py-[0.2rem] text-sm text-foreground font-semibold web:select-text",
+          "relative rounded-md bg-muted px-[0.3rem] py-[0.2rem] text-caption leading-caption text-foreground font-semibold web:select-text",
           className
         )}
         ref={ref}
@@ -155,7 +165,7 @@ const Lead = forwardRef<TextRef, SlottableTextProps>(
         )}
         ref={ref}
         {...props}
-        style={[{ fontSize: appStyle.typography.bodyLarge.size, lineHeight: appStyle.typography.bodyLarge.lineHeight }, props.style]}
+        style={[typographyStyle("bodyLarge"), props.style]}
       />
     );
   }
@@ -174,7 +184,7 @@ const Large = forwardRef<TextRef, SlottableTextProps>(
         )}
         ref={ref}
         {...props}
-        style={[{ fontSize: appStyle.typography.title4.size, lineHeight: appStyle.typography.title4.lineHeight }, props.style]}
+        style={[typographyStyle("title4"), props.style]}
       />
     );
   }
@@ -193,7 +203,7 @@ const ExtraLarge = forwardRef<TextRef, SlottableTextProps>(
         )}
         ref={ref}
         {...props}
-        style={[{ fontSize: appStyle.typography.display.size, lineHeight: appStyle.typography.display.lineHeight }, props.style]}
+        style={[typographyStyle("display"), props.style]}
       />
     );
   }
@@ -212,7 +222,7 @@ const Small = forwardRef<TextRef, SlottableTextProps>(
         )}
         ref={ref}
         {...props}
-        style={[{ fontSize: appStyle.typography.body.size, lineHeight: appStyle.typography.body.lineHeight }, props.style]}
+        style={[typographyStyle("body"), props.style]}
       />
     );
   }
@@ -231,7 +241,7 @@ const Muted = forwardRef<TextRef, SlottableTextProps>(
         )}
         ref={ref}
         {...props}
-        style={[{ fontSize: appStyle.typography.body.size, lineHeight: appStyle.typography.body.lineHeight }, props.style]}
+        style={[typographyStyle("body"), props.style]}
       />
     );
   }

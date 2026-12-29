@@ -16,7 +16,7 @@ import { scheduleOnRN, scheduleOnUI } from "react-native-worklets";
 
 const Pressable = Animated.createAnimatedComponent(NativePressable);
 
-const SPACE = 8;
+const SPACE = appStyle.spacing.sm;
 const THRESHOLD = 40;
 const VEL_THRESHOLD = 400;
 
@@ -138,7 +138,7 @@ export function Payment({ payment, onDelete }: PaymentProps) {
         <Animated.View onLayout={e => {
           setCardH(e.nativeEvent.layout.height)
         }} style={[cardStyle, { padding: appStyle.spacing.card, borderRadius: appStyle.radius.card }]} className="flex flex-row items-center bg-whiteCard">
-          <View style={{ backgroundColor: payment.category.color }} className="w-[24] h-[24] rounded-md mr-2 justify-center items-center">
+          <View style={{ backgroundColor: payment.category.color }} className="w-size-icon h-size-icon rounded-md mr-sm justify-center items-center">
             <FontAwesome6 name="dollar-sign" size={14} color="white" />
           </View>
           <View className="flex-1">
@@ -159,10 +159,10 @@ export function Payment({ payment, onDelete }: PaymentProps) {
             {formatPrice(payment.amount)}
           </P>
         </Animated.View>
-        <View style={{ height: 16 }} />
+        <View style={{ height: appStyle.spacing.card }} />
         <Pressable onPress={handleDeletion} style={buttonStyle}>
           {({ pressed }) => (
-            <View style={{ width: cardH - 2 * SPACE, height: cardH - 2 * SPACE, backgroundColor: pressed ? '#960000' : themeColorValue(colors.destructive), borderRadius: 16 }} className="justify-center items-center">
+            <View style={{ width: cardH - 2 * SPACE, height: cardH - 2 * SPACE, backgroundColor: pressed ? '#960000' : themeColorValue(colors.destructive), borderRadius: appStyle.radius.control }} className="justify-center items-center">
               <Entypo color="white" name="cross" size={36} />
             </View>
           )}

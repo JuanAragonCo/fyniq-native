@@ -131,7 +131,7 @@ export const AddFixedPayment = forwardRef<BottomSheet, AddFixedPaymentProps>(fun
     <CommonSheet ref={ref}>
       <BottomSheetScrollView>
         <SheetHeader onClose={onClose} title={t('fixedPayments')} />
-        <View className="px-4 flex-col gap-2">
+        <View className="px-card flex-col gap-sm">
           <CInput
             name="name"
             control={control}
@@ -159,7 +159,7 @@ export const AddFixedPayment = forwardRef<BottomSheet, AddFixedPaymentProps>(fun
           />
           <View>
             <Small>{t('category')}</Small>
-            <Small className="text-muted-foreground mb-2">{t('selectACategory')}</Small>
+            <Small className="text-muted-foreground mb-sm">{t('selectACategory')}</Small>
             <RadioItem
               size={100}
               height={42}
@@ -168,8 +168,8 @@ export const AddFixedPayment = forwardRef<BottomSheet, AddFixedPaymentProps>(fun
               value={category}
               compareFn={compareCategories}
               renderItem={(item) => (
-                <View className="pl-2">
-                  <CategoryChip className="h-[42] text-center" color={item.color}>{item.name}</CategoryChip>
+                <View className="pl-sm">
+                  <CategoryChip className="h-size-categoryChip text-center" color={item.color}>{item.name}</CategoryChip>
                 </View>
               )}
             />
@@ -181,7 +181,7 @@ export const AddFixedPayment = forwardRef<BottomSheet, AddFixedPaymentProps>(fun
             <DaySelector value={days} onChange={toggleDay} />
           </View>
           {id ? (
-            <View className="flex-col gap-3">
+            <View className="flex-col gap-md">
               <Button onPress={handleSubmit(onSubmit)}>
                 <Text>Update</Text>
               </Button>

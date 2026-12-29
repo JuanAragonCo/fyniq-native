@@ -39,9 +39,9 @@ export function NInput<
       control={control}
       render={({ field: { value, onChange } }) => (
         <View>
-          {!!label && <Small className="pl-4 pb-2">{label}</Small>}
+          {!!label && <Small className="pl-card pb-sm">{label}</Small>}
           <Input keyboardType="numeric" value={value} onChangeText={changePrice(onChange)} {...rest} />
-          {!!error && <Small className="pl-4">{error}</Small>}
+          {!!error && <Small className="pl-card">{error}</Small>}
         </View>
       )}
 

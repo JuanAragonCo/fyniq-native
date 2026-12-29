@@ -22,6 +22,7 @@ import { BackHeader } from "@/components/common/back-layout/header";
 import Animated, { useAnimatedScrollHandler, useSharedValue } from "react-native-reanimated";
 import { notificationService } from "@/modules/common/services/notification.service";
 import { buildCron } from "@/modules/common/utils/cron/build-cron";
+import { appStyle } from "@/modules/common/consts/style";
 
 interface HouseholdForm {
   name: string;
@@ -75,7 +76,7 @@ function Form() {
 
 
   return (
-    <View className="flex-col gap-4 mt-4">
+    <View className="flex-col gap-card mt-card">
       <CInput
         label={t('name')}
         control={control}
@@ -87,7 +88,7 @@ function Form() {
         <P className="text-muted-foreground">{t('pleaseSelect')}</P>
         <DaySelector value={days} onChange={toggleDay} />
       </View>
-      <Button className="mt-2" onPress={handleSubmit(onSubmit)}>
+      <Button className="mt-sm" onPress={handleSubmit(onSubmit)}>
         {isLoading ? (
           <ActivityIndicator />
         ) : (
@@ -125,12 +126,12 @@ export function CreateHousehold() {
         subComponent={() => <BackHeader title={t('createHousehold')} />}
       />
       <Animated.ScrollView contentContainerStyle={{ paddingTop: getHeaderHeight(inset.top, true) }} onScroll={scrollHandler}>
-        <P className="p-4">{t('tellUsAbout')}</P>
-        <View className="p-4">
-          <View className="flex-row gap-4">
+        <P className="p-card">{t('tellUsAbout')}</P>
+        <View className="p-card">
+          <View className="flex-row gap-card">
             <Pressable onPress={handleImage}>
               <Image
-                style={{ width: 100, height: 100, borderRadius: '50%' }}
+                style={{ width: appStyle.size.avatar, height: appStyle.size.avatar, borderRadius: '50%' }}
                 source={imageUri}
                 placeholder={HousePlaceholder}
                 contentFit="cover"
