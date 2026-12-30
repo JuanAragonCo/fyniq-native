@@ -13,7 +13,7 @@ const root = resolve(manager, '..');
 const output = join(manager, 'public');
 const local = join(root, '.env.local');
 const platforms = ['android', 'ios'];
-const [action, version, nativeVersion, environment = 'dev', ...extra] = process.argv.slice(2);
+const [action, nativeVersion, environment = 'dev', ...extra] = process.argv.slice(2);
 const upload = action === 'upload';
 const source = environment === 'prod' ? '.env.production' : '.env.development';
 const controller = new AbortController();
@@ -69,11 +69,11 @@ async function confirmProduction() {
   }
 }
 
-function bundleName(platform) {
+function bundleName(platform, version) {
   return 'v' + version + '.' + platform + '.bundle';
 }
 
-async function generate(stage) {
+async function generate(stage, version) {
   const app = join(root, source);
   const env = { ...process.env };
   for (const key of Object.keys(env)) {
@@ -90,7 +90,7 @@ async function generate(stage) {
     for (const platform of platforms) {
       const dir = join(stage, platform);
       const assets = join(dir, 'assets');
-      const bundle = join(dir, bundleName(platform));
+      const bundle = join(dir, bundleName(platform, version));
       mkdirSync(assets, { recursive: true });
       await run(join(root, 'node_modules/.bin/expo'), [
         'export:embed', '--platform', platform, '--dev', 'false', '--bytecode',
@@ -105,10 +105,10 @@ async function generate(stage) {
   }
 }
 
-function publishLocal(stage) {
+function publishLocal(stage, version) {
   for (const platform of platforms) {
     const dir = join(output, platform);
-    const file = bundleName(platform);
+    const file = bundleName(platform, version);
     const assetDirectory = 'assets-v' + version;
     const bundle = join(stage, platform, file);
     const sha256 = createHash('sha256').update(readFileSync(bundle)).digest('hex');
@@ -116,39 +116,64 @@ function publishLocal(stage) {
     renameSync(bundle, join(dir, 'bundles', file));
     rmSync(join(dir, assetDirectory), { recursive: true, force: true });
     renameSync(join(stage, platform, 'assets'), join(dir, assetDirectory));
-    const metadata = { version: Number(version), nativeVersion, file, assetDirectory, sha256 };
+    const metadata = { version, nativeVersion, file, assetDirectory, sha256 };
     const temp = join(stage, 'latest.json');
     writeFileSync(temp, JSON.stringify(metadata, null, 2) + '\n');
     renameSync(temp, join(dir, 'latest.json'));
   }
 }
 
-async function send(stage, { url, token }) {
+class UploadError extends Error {}
+
+async function send(stage, version, { url, token }) {
   const name = 'bundle-v' + version + '-native-' + nativeVersion + '-' + environment + '.zip';
   const archive = join(stage, name);
   await run('zip', ['-qr', archive, ...platforms], stage);
   await run('unzip', ['-tqq', archive], stage);
   const form = new FormData();
   form.set('file', await openAsBlob(archive, { type: 'application/zip' }), name);
-  form.set('version', version);
+  form.set('version', String(version));
   form.set('nativeVersion', nativeVersion);
-  const response = await fetch(url, {
-    method: 'POST', headers: { Authorization: 'Bearer ' + token },
-    body: form, redirect: 'error', signal,
-  });
-  await response.body?.cancel();
-  if (!response.ok) throw new Error('Upload failed (HTTP ' + response.status + ')');
+  let response;
+  let detail;
+  try {
+    response = await fetch(url, {
+      method: 'POST', headers: { Authorization: 'Bearer ' + token },
+      body: form, redirect: 'error', signal,
+    });
+    if (response.ok) {
+      await response.body?.cancel();
+      return;
+    }
+    detail = (await response.text()).trim();
+    if (detail) {
+      try {
+        detail = JSON.stringify(JSON.parse(detail), null, 2);
+      } catch {
+        // Keep non-JSON error bodies as plain text.
+      }
+    }
+  } catch (error) {
+    detail = [error.message, error.cause?.message].filter(Boolean).join(': ');
+  }
+  const status = response ? ' (HTTP ' + response.status + ')' : '';
+  const message = 'Upload failed' + status + (detail ? '\n' + detail : '');
+  throw new UploadError(message.replaceAll(token, '[redacted]'));
 }
 
 async function main() {
   if ((!upload && action !== 'generate') || extra.length || !['dev', 'prod'].includes(environment)
-      || !/^\d+$/.test(version) || !Number.isSafeInteger(Number(version))
       || !/^\d+\.\d+\.\d+$/.test(nativeVersion)) {
-    throw new Error('Usage: bundle.sh generate|upload <integer-version> <native-version X.Y.Z> [dev|prod]');
+    throw new Error('Usage: bundle.sh generate|upload <native-version X.Y.Z> [dev|prod]');
+  }
+  const config = JSON.parse(readFileSync(join(root, 'app.json'), 'utf8'));
+  const version = config?.expo?.extra?.bundleVersion;
+  if (!Number.isSafeInteger(version) || version < 0) {
+    throw new Error('Expected expo.extra.bundleVersion in app.json to be a non-negative safe integer');
   }
   if (!statSync(join(root, source)).isFile()) throw new Error('Missing ' + source);
   const target = upload && destination();
-  console.log(action, 'Android and iOS', version, 'native', nativeVersion, environment, source);
+  console.log(action, 'Android and iOS bundle', version, 'minimum native', nativeVersion, environment, source);
   if (upload) console.log('Destination:', target.url.href);
   if (upload && environment === 'prod') await confirmProduction();
 
@@ -157,9 +182,9 @@ async function main() {
   mkdirSync(lock);
   try {
     const stage = mkdtempSync(join(lock, 'build-'));
-    await generate(stage);
-    if (upload) await send(stage, target);
-    else publishLocal(stage);
+    await generate(stage, version);
+    if (upload) await send(stage, version, target);
+    else publishLocal(stage, version);
     console.log(upload ? 'Upload successful' : 'Local bundles ready');
   } finally {
     rmSync(lock, { recursive: true, force: true });
@@ -167,6 +192,7 @@ async function main() {
 }
 
 main().catch(error => {
-  console.error(error.message);
+  if (error instanceof UploadError) console.log(error.message);
+  else console.error(error.message);
   process.exitCode = 1;
 });

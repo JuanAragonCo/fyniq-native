@@ -4,12 +4,20 @@ Run these commands from the React Native worktree root with dependencies install
 Use Node.js 22.17+ and install zip and unzip for uploads.
 
 ```sh
-npm run bundle:generate -- 20 1.0.0
+npm run bundle:generate -- 1.0.0
 npm run bundle:serve
 ```
 
-Generation and upload take a non-negative integer bundle version, a required native
-version (X.Y.Z), and an optional environment (dev by default, or prod).
+Before releasing a bundle, update `expo.extra.bundleVersion` in the root
+`app.json`. Both commands read this non-negative safe integer automatically.
+Pass the minimum compatible native version (X.Y.Z) and optionally the environment
+(dev by default, or prod).
+
+For example, if the app advances from 1.0.0 to 1.0.2 and bundles 20 through 22
+still work on 1.0.0, keep passing 1.0.0. If bundle 23 needs a native feature
+introduced in 1.1.0, pass 1.1.0. The manager never infers compatibility from
+`expo.version`.
+
 Both always build Android and iOS Hermes release bundles. Generation writes
 bundles, assets and latest.json under bundle-manager/public/<platform>/.
 Uploads use a fresh temporary build and leave those local versions unchanged.
@@ -30,8 +38,8 @@ of the React Native environment files.
 | prod | .env.production | BUNDLE_PROD_SERVER_URL | BUNDLE_PROD_ADMIN_TOKEN |
 
 ```sh
-npm run bundle:upload -- 20 1.0.0
-npm run bundle:upload -- 20 1.0.0 prod
+npm run bundle:upload -- 1.0.0
+npm run bundle:upload -- 1.0.0 prod
 ```
 
 Production requires HTTPS and a terminal. Check the displayed destination and
@@ -60,6 +68,10 @@ ios/assets/...
 
 The service generates and stores hashes. A 2xx response confirms the HTTP
 upload. Publication timing depends on the service.
+
+Failed requests exit with a nonzero status and print diagnostics to stdout.
+HTTP failures include the status and any response body, with JSON formatted
+for readability. Network failures include the underlying cause when available.
 
 ## Local server
 

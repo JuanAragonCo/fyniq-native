@@ -5,9 +5,10 @@ import { copyFileSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync,
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
-function fixture(t) {
+function fixture(t, bundleVersion = 20) {
   const root = mkdtempSync(join(tmpdir(), 'bundle-test-'));
   t.after(() => rmSync(root, { recursive: true, force: true }));
+  writeFileSync(join(root, 'app.json'), JSON.stringify({ expo: { version: '3.0.0', extra: { bundleVersion } } }));
   const manager = join(root, 'bundle-manager');
   mkdirSync(manager);
   for (const name of ['bundle.sh', 'bundle.mjs']) copyFileSync(join(import.meta.dirname, name), join(manager, name));
@@ -31,10 +32,12 @@ function fixture(t) {
     'if [ "$platform" = ios ] && [ -f fail ]; then exit 1; fi',
   ].join('\n'), { mode: 0o755 });
   writeFileSync(join(root, 'mock.mjs'), [
-    "import { writeFileSync } from 'node:fs';",
+    "import { writeFileSync, existsSync, readFileSync } from 'node:fs';",
     'globalThis.fetch = async (url, {method,headers,body}) => {',
     'writeFileSync("../request", JSON.stringify([url,method,headers.Authorization,body.get("version"),body.get("nativeVersion")]));',
     'writeFileSync("../archive.zip",Buffer.from(await body.get("file").arrayBuffer()));',
+    'if (existsSync("../offline")) throw new TypeError("fetch failed", {cause: new Error("ECONNREFUSED")});',
+    'if (existsSync("../error")) return new Response(readFileSync("../error"), {status:409});',
     'return new Response(null,{status:201}); };',
   ].join('\n'));
   const run = (...args) => spawnSync(join(manager, 'bundle.sh'), args, {
@@ -48,7 +51,7 @@ test('default upload sends both exports and restores local configuration', t => 
   const { root, run } = fixture(t);
   const local = join(root, '.env.local');
   writeFileSync(local, 'original');
-  const result = run('upload', '20', '1.0.0');
+  const result = run('upload', '1.0.0');
   assert.equal(result.status, 0, result.stderr);
   assert.equal(readFileSync(local, 'utf8'), 'original');
   assert.deepEqual(JSON.parse(readFileSync(join(root, 'request'))),
@@ -61,24 +64,56 @@ test('default upload sends both exports and restores local configuration', t => 
 });
 
 test('production generation uses app config and writes local metadata', t => {
-  const { root, run } = fixture(t);
-  const result = run('generate', '5', '2.0.0', 'prod');
+  const { root, run } = fixture(t, 5);
+  const result = run('generate', '2.0.0', 'prod');
   assert.equal(result.status, 0, result.stderr);
   const ios = join(root, 'bundle-manager/public/ios');
   assert.equal(readFileSync(join(ios, 'bundles/v5.ios.bundle'), 'utf8').trim(), 'prod');
-  assert.equal(JSON.parse(readFileSync(join(ios, 'latest.json'))).nativeVersion, '2.0.0');
+  const metadata = JSON.parse(readFileSync(join(ios, 'latest.json')));
+  assert.equal(metadata.version, 5);
+  assert.equal(metadata.nativeVersion, '2.0.0');
   assert.equal(existsSync(join(root, '.env.local')), false);
 });
 
 test('invalid arguments, unattended production and failed builds prevent upload', t => {
   const { root, run } = fixture(t);
+  assert.notEqual(run('upload').status, 0);
+  assert.notEqual(run('upload', '20', '1.0.0').status, 0);
   assert.notEqual(run('upload', '20').status, 0);
-  assert.notEqual(run('upload', '20', '1.0.0', 'qa').status, 0);
-  assert.match(run('upload', '20', '1.0.0', 'prod').stderr, /interactive/);
+  assert.notEqual(run('upload', '1.0.0', 'qa').status, 0);
+  assert.match(run('upload', '1.0.0', 'prod').stderr, /interactive/);
   writeFileSync(join(root, '.env.local'), 'original');
   writeFileSync(join(root, 'fail'), '');
-  assert.notEqual(run('upload', '20', '1.0.0').status, 0);
+  assert.notEqual(run('upload', '1.0.0').status, 0);
   assert.equal(existsSync(join(root, 'request')), false);
   assert.equal(readFileSync(join(root, '.env.local'), 'utf8'), 'original');
   assert.equal(existsSync(join(root, 'bundle-manager/public/.build-lock')), false);
+});
+
+test('invalid bundle versions fail before building', t => {
+  const { root, run } = fixture(t);
+  for (const bundleVersion of [undefined, -1, 1.5, '20', Number.MAX_SAFE_INTEGER + 1]) {
+    writeFileSync(join(root, 'app.json'), JSON.stringify({ expo: { extra: { bundleVersion } } }));
+    const result = run('upload', '1.0.0');
+    assert.equal(result.status, 1);
+    assert.match(result.stderr, /expo\.extra\.bundleVersion/);
+    assert.equal(existsSync(join(root, 'bundle-manager/public')), false);
+  }
+});
+
+test('failed uploads report details on stdout and redact the token', t => {
+  const { root, run } = fixture(t);
+  for (const [body, expected] of [
+    ['{"error":"duplicate"}', 'HTTP 409)\n{\n  "error": "duplicate"\n}'],
+    ['Rejected Bearer override', 'HTTP 409)\nRejected Bearer [redacted]'],
+    ['', 'Upload failed (HTTP 409)\n'],
+    [null, 'fetch failed: ECONNREFUSED'],
+  ]) {
+    writeFileSync(join(root, body === null ? 'offline' : 'error'), body ?? '');
+    const result = run('upload', '1.0.0');
+    assert.equal(result.status, 1);
+    assert.ok(result.stdout.includes(expected), result.stdout);
+    assert.doesNotMatch(result.stdout + result.stderr, /override|Upload successful/);
+    assert.doesNotMatch(result.stderr, /Upload failed/);
+  }
 });
