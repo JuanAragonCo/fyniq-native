@@ -37,4 +37,7 @@ yarn-error.*
 *.tsbuildinfo
 
 app-example
-bundle-test
+
+# Bundle manager
+/bundle-manager/public/
+/bundle-manager/.env

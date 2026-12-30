@@ -1,0 +1,11 @@
+{
+  "name": "fyniq-bundle-manager",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node server.mjs",
+    "generate": "./bundle.sh generate",
+    "upload": "./bundle.sh upload",
+    "test": "node --test bundle.test.mjs"
+  }
+}

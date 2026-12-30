@@ -7,7 +7,9 @@
     "reset-project": "node ./scripts/reset-project.js",
     "android": "expo run:android",
     "ios": "expo run:ios",
-    "bundle:test": "npm --prefix bundle-test run bundle",
+    "bundle:generate": "bundle-manager/bundle.sh generate",
+    "bundle:upload": "bundle-manager/bundle.sh upload",
+    "bundle:serve": "node bundle-manager/server.mjs",
     "web": "expo start --web",
     "lint": "expo lint",
     "test": "jest"
