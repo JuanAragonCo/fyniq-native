@@ -87,3 +87,26 @@ Set BUNDLE_TEST_RESPONSE_DELAY_MS=0 to disable the 500 ms download delay.
 
 Run `npm --prefix bundle-manager test` for isolated CLI tests with fake exports
 and mocked HTTP requests.
+
+## Signed native releases
+
+The iOS and Android updaters pin the same Ed25519 public key compiled into
+the app. Its OpenSSH fingerprint is
+`SHA256:4vcX376rqhdwRTxQTOtxPJoJPOG2ArXPntigBb8enlU`. Replacing the key
+requires a native release. Both clients expect `environment` to be `prod`.
+The local server above serves unsigned metadata, so its releases will fail
+verification.
+
+Sign the canonical UTF-8 JSON manifest excluding only `manifestSignature`.
+Each file signature covers `schema` (1), `environment`, `platform`, `keyId`,
+`version`, `nativeVersion`, `kind` (bundle or asset), byte `size`, and lowercase
+hex `sha256`. Include the exact relative `path` for assets and sign an empty
+string (`"path": ""`) for the bundle. Use Base64 for signatures and safe integers for JSON numbers.
+The signed `keyId` never selects a key.
+
+On a Mac with Xcode, Java and the Android Gradle dependencies cached after
+`./gradlew :app:compileDebugKotlin` in android, run
+`npm --prefix bundle-manager run test:native`. The tests generate ephemeral
+keys and compile temporary copies of both verifiers. No signing secret is
+needed. On release startup the clients recheck the saved manifest and files
+and fall back to the embedded bundle for unsigned or invalid installations.

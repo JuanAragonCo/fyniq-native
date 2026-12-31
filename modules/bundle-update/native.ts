@@ -4,7 +4,8 @@ import NativeBundleUpdater from './NativeBundleUpdater';
 export interface BundleUpdateNativeModule {
   getState(): Promise<{ slot: 'green' | 'blue' | 'embedded'; version: number }>;
   sha256(path: string): Promise<string>;
-  activate(slot: 'green' | 'blue', path: string, version: number): Promise<void>;
+  verifyManifest(manifestJson: string): Promise<void>;
+  activate(slot: 'green' | 'blue', path: string, manifestJson: string): Promise<void>;
 }
 
 export function requireBundleUpdater(): BundleUpdateNativeModule {

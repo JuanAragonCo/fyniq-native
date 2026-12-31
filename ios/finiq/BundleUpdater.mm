@@ -2,6 +2,22 @@
 #import <React/RCTReloadCommand.h>
 #import <FyniqSpec/FyniqSpec.h>
 
+// Expose only the Swift verifier's @objc entry point to this Objective-C++ module.
+@interface BundleSignatureVerifier : NSObject
++ (NSDictionary *)activeSlotState;
++ (nullable NSNumber *)verify:(NSString *)json slot:(nullable NSString *)slot
+                          uri:(nullable NSString *)uri error:(NSError **)error;
+@end
+
+static dispatch_queue_t verificationQueue() {
+  static dispatch_queue_t queue;
+  static dispatch_once_t once;
+  dispatch_once(&once, ^{
+    queue = dispatch_queue_create("fyniq.bundle.verification", DISPATCH_QUEUE_SERIAL);
+  });
+  return queue;
+}
+
 @interface BundleUpdater : NSObject <NativeBundleUpdaterSpec>
 @end
 
@@ -15,18 +31,9 @@ RCT_EXPORT_MODULE(NativeBundleUpdater)
 
 - (void)getState:(RCTPromiseResolveBlock)resolve reject:(RCTPromiseRejectBlock)reject
 {
-  NSLog(@"[BundleUpdate] ios.getState:start");
-  NSUserDefaults *defaults = NSUserDefaults.standardUserDefaults;
-  NSString *slot = [defaults stringForKey:@"bundleUpdate.activeSlot"];
-  NSString *path = slot ? [defaults stringForKey:[@"bundleUpdate.path." stringByAppendingString:slot]] : nil;
-  NSNumber *version = slot ? [defaults objectForKey:[@"bundleUpdate.version." stringByAppendingString:slot]] : nil;
-  if (path && slot && [NSFileManager.defaultManager fileExistsAtPath:path]) {
-    NSLog(@"[BundleUpdate] ios.getState:resolve slot=%@ version=%@ path=%@", slot, version ?: @0, path);
-    resolve(@{@"slot": slot, @"version": version ?: @0});
-  } else {
-    NSLog(@"[BundleUpdate] ios.getState:resolve embedded slot=%@ path=%@", slot ?: @"(nil)", path ?: @"(nil)");
-    resolve(@{@"slot": @"embedded", @"version": @0});
-  }
+  dispatch_async(verificationQueue(), ^{
+    resolve([BundleSignatureVerifier activeSlotState]);
+  });
 }
 
 - (void)sha256:(NSString *)uri resolve:(RCTPromiseResolveBlock)resolve reject:(RCTPromiseRejectBlock)reject
@@ -59,26 +66,39 @@ RCT_EXPORT_MODULE(NativeBundleUpdater)
   resolve(hash);
 }
 
-- (void)activate:(NSString *)slot path:(NSString *)uri version:(double)version resolve:(RCTPromiseResolveBlock)resolve reject:(RCTPromiseRejectBlock)reject
+- (void)verifyManifest:(NSString *)json resolve:(RCTPromiseResolveBlock)resolve reject:(RCTPromiseRejectBlock)reject
 {
-  NSString *path = [uri hasPrefix:@"file://"] ? [NSURL URLWithString:uri].path : uri;
-  NSLog(@"[BundleUpdate] ios.activate:start slot=%@ uri=%@ path=%@ version=%.0f", slot, uri, path, version);
-  if (![NSFileManager.defaultManager fileExistsAtPath:path]) {
-    NSLog(@"[BundleUpdate] ios.activate:missing-bundle path=%@", path);
-    reject(@"bundle_missing", @"Verified bundle file is missing", nil);
-    return;
-  }
-  NSUserDefaults *defaults = NSUserDefaults.standardUserDefaults;
-  [defaults setObject:path forKey:[@"bundleUpdate.path." stringByAppendingString:slot]];
-  [defaults setObject:@(version) forKey:[@"bundleUpdate.version." stringByAppendingString:slot]];
-  [defaults setObject:slot forKey:@"bundleUpdate.activeSlot"];
-  BOOL saved = [defaults synchronize];
-  NSLog(@"[BundleUpdate] ios.activate:state-saved success=%d slot=%@ version=%.0f", saved, slot, version);
-  resolve(nil);
-  NSLog(@"[BundleUpdate] ios.activate:promise-resolved; scheduling React reload");
-  dispatch_async(dispatch_get_main_queue(), ^{
-    NSLog(@"[BundleUpdate] ios.activate:reload-start");
-    RCTTriggerReloadCommandListeners(@"Activate downloaded JavaScript bundle");
+  dispatch_async(verificationQueue(), ^{
+    NSError *error = nil;
+    if (![BundleSignatureVerifier verify:json slot:nil uri:nil error:&error]) {
+      reject(error.domain, error.localizedDescription, error);
+      return;
+    }
+    resolve(nil);
+  });
+}
+
+- (void)activate:(NSString *)slot path:(NSString *)uri manifestJson:(NSString *)json resolve:(RCTPromiseResolveBlock)resolve reject:(RCTPromiseRejectBlock)reject
+{
+  dispatch_async(verificationQueue(), ^{
+    NSUserDefaults *defaults = NSUserDefaults.standardUserDefaults;
+    if ([slot isEqualToString:[defaults stringForKey:@"bundleUpdate.activeSlot"]]) {
+      reject(@"bundle_slot_invalid", @"Cannot replace the active slot", nil);
+      return;
+    }
+    NSError *error = nil;
+    NSNumber *version = [BundleSignatureVerifier verify:json slot:slot uri:uri error:&error];
+    if (!version) {
+      reject(error.domain, error.localizedDescription, error);
+      return;
+    }
+    [defaults setObject:[NSURL URLWithString:uri].path forKey:[@"bundleUpdate.path." stringByAppendingString:slot]];
+    [defaults setObject:version forKey:[@"bundleUpdate.version." stringByAppendingString:slot]];
+    [defaults setObject:slot forKey:@"bundleUpdate.activeSlot"];
+    resolve(nil);
+    dispatch_async(dispatch_get_main_queue(), ^{
+      RCTTriggerReloadCommandListeners(@"Activate downloaded JavaScript bundle");
+    });
   });
 }
 @end

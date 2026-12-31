@@ -9,6 +9,11 @@ import { logger } from '@/modules/common/services/logger.service';
 import { requireBundleUpdater } from './native';
 
 export interface LatestBundle {
+  environment: string;
+  platform: string;
+  keyId: string;
+  manifestSignature: string;
+  bundleSignature: string;
   version: number;
   nativeVersion: string;
   url: string;
@@ -18,6 +23,7 @@ export interface LatestBundle {
 }
 
 export interface BundleAsset {
+  signature: string;
   path: string;
   url: string;
   sha256: string;
@@ -53,12 +59,16 @@ function isLatestBundle(value: unknown): value is LatestBundle {
     const item = asset as Record<string, unknown>;
     return typeof item.path === 'string' && item.path.length > 0 && !item.path.startsWith('/')
       && item.path.split('/').every((segment) => segment.length > 0 && segment !== '.' && segment !== '..')
+      && !/[\\%?#\x00]/.test(item.path)
+      && typeof item.signature === 'string' && item.signature.length > 0
       && isDownloadUrl(item.url)
       && typeof item.sha256 === 'string' && /^[a-f\d]{64}$/i.test(item.sha256)
       && typeof item.size === 'number' && Number.isInteger(item.size) && item.size >= 0;
   };
   return typeof bundle.version === 'number' && Number.isInteger(bundle.version) && bundle.version >= 0
     && typeof bundle.nativeVersion === 'string' && bundle.nativeVersion.length > 0
+    && ['environment', 'platform', 'keyId', 'manifestSignature', 'bundleSignature']
+      .every(key => typeof bundle[key] === 'string' && bundle[key].length > 0)
     && isDownloadUrl(bundle.url)
     && typeof bundle.sha256 === 'string' && /^[a-f\d]{64}$/i.test(bundle.sha256)
     && typeof bundle.size === 'number' && Number.isInteger(bundle.size) && bundle.size > 0
@@ -128,13 +138,14 @@ export async function checkForBundleUpdate(): Promise<BundleUpdateResult> {
     throw new Error('The bundle update response is invalid.');
   }
 
+  const native = requireBundleUpdater();
+  await native.verifyManifest(JSON.stringify(raw));
   const nativeVersion = getVersion();
   if (compareVersions(nativeVersion, raw.nativeVersion) < 0) {
     logger.debug({ event: '[BundleUpdate] check:store-update-required', latestVersion: raw.version });
     return { kind: 'store', latest: raw };
   }
 
-  const native = requireBundleUpdater();
   const state = await native.getState();
   const installedVersion = state.slot === 'embedded'
     ? Number(Constants.expoConfig?.extra?.bundleVersion ?? 1)
@@ -144,8 +155,27 @@ export async function checkForBundleUpdate(): Promise<BundleUpdateResult> {
   return result;
 }
 
+let installing = false;
+
 export async function downloadAndActivateBundle(
   latest: LatestBundle,
+  onProgress: (progress: number, downloadedBytes: number, totalBytes: number) => void,
+): Promise<void> {
+  // Two installs would share the inactive slot and could delete each other's verified files.
+  if (installing) throw new Error('A bundle installation is already in progress.');
+  installing = true;
+  try {
+    const manifestJson = JSON.stringify(latest);
+    await requireBundleUpdater().verifyManifest(manifestJson);
+    await installVerifiedManifest(JSON.parse(manifestJson), manifestJson, onProgress);
+  } finally {
+    installing = false;
+  }
+}
+
+async function installVerifiedManifest(
+  latest: LatestBundle,
+  manifestJson: string,
   onProgress: (progress: number, downloadedBytes: number, totalBytes: number) => void,
 ): Promise<void> {
   logger.debug({ event: '[BundleUpdate] install:start', platform: Platform.OS, version: latest.version, assetCount: latest.assets.length });
@@ -222,7 +252,7 @@ export async function downloadAndActivateBundle(
     onProgress(1, totalBytes, totalBytes);
     await AsyncStorage.setItem(BUNDLE_UPDATE_SUCCESS_KEY, String(latest.version));
     try {
-      await native.activate(slot, path, latest.version);
+      await native.activate(slot, path, manifestJson);
       logger.debug({ event: '[BundleUpdate] install:complete', version: latest.version, slot });
     } catch (error) {
       await AsyncStorage.removeItem(BUNDLE_UPDATE_SUCCESS_KEY);
@@ -231,7 +261,10 @@ export async function downloadAndActivateBundle(
   } catch (error) {
     logger.debug({ event: '[BundleUpdate] install:failed', version: latest.version, error });
     try {
-      await FileSystem.deleteAsync(slotDirectory, { idempotent: true });
+      // Another activation may have claimed this slot while the download was running.
+      if ((await native.getState()).slot !== slot) {
+        await FileSystem.deleteAsync(slotDirectory, { idempotent: true });
+      }
     } catch (cleanupError) {
       logger.debug({ event: '[BundleUpdate] install:cleanup-failed', version: latest.version, cleanupError });
     }

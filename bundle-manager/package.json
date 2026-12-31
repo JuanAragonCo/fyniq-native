@@ -6,6 +6,7 @@
     "start": "node server.mjs",
     "generate": "./bundle.sh generate",
     "upload": "./bundle.sh upload",
-    "test": "node --test bundle.test.mjs"
+    "test": "node --test bundle.test.mjs",
+    "test:native": "node --test verify-native.test.mjs"
   }
 }
