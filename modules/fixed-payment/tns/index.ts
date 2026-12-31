@@ -14,6 +14,10 @@ export const fixedPaymentTns = {
 
 export const fixedPaymentCardTns = { 
   ...fixedPaymentTns,
-  isPayed: t.boolean('isPayed') 
+  payments: t.array(t.object({
+    id: t.string('id'),
+    amount: t.number('amount'),
+    paymentDate: t.date('paymentDate'),
+  }), { key: 'payments', defaultValue: [] }),
 }
 

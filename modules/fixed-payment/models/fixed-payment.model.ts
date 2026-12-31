@@ -13,5 +13,11 @@ export interface IFixedPaymentSummary {
 }
 
 export interface IFixedPayment extends IFixedPaymentSummary {
-  isPayed: boolean;
+  payments: FixedPaymentEntry[];
+}
+
+export interface FixedPaymentEntry {
+  id: string;
+  amount: number;
+  paymentDate: Dayjs;
 }

@@ -11,13 +11,13 @@ import dayjs from "dayjs";
 import { ICategory } from "@/modules/categories/models";
 import { LIST_CATEGORY_Q_KEY } from "@/modules/categories/const";
 import { EXP_PROFILE_Q_KEY } from "@/modules/profile/const";
-import { sortFixedPayments } from "@/modules/fixed-payment/utils/sort";
+let optimisticId = 0;
 
 export function useAddPaymentM() {
   const household = useGlobalState(s => s.selectedHousehold);
   const hhId = household?.id || null;
   const queryClient = useQueryClient();
-  const { mutateAsync } = useMutation({
+  const { mutate } = useMutation({
     mutationFn: (dto: Omit<IAddPaymentDTO, 'householdId'>) => paymentRepository.addPayment({ ...dto, householdId: hhId! }),
     onMutate({ amount, name, fixedPaymentId, paymentDate, categoryId }) {
       if (!hhId) return;
@@ -32,10 +32,10 @@ export function useAddPaymentM() {
 
 
       const newPayment: IPayment = {
-        id: 'mock-id',
+        id: `optimistic-${++optimisticId}`,
         name: name || null,
         amount,
-        paymentDate: dayjs(paymentDate) || null,
+        paymentDate: dayjs(paymentDate),
         fixedPayment: newFixedPayment || null,
         category: newCategory
 
@@ -57,13 +57,11 @@ export function useAddPaymentM() {
 
       if (fixedPayments?.length && fixedPaymentId) {
 
-        const newFixedPayments = fixedPayments.map(payment => ({
-          ...payment,
-          isPayed: payment.id === fixedPaymentId || payment.isPayed
-        } as IFixedPayment)).sort(sortFixedPayments);
-
-        queryClient.setQueryData(LIST_FIXED_PAYMENTS_QK(hhId!), newFixedPayments);
-
+        const { id, paymentDate } = newPayment;
+        const updated = fixedPayments.map(payment => payment.id === fixedPaymentId
+          ? { ...payment, payments: [...payment.payments, { id, amount, paymentDate }] }
+          : payment);
+        queryClient.setQueryData(LIST_FIXED_PAYMENTS_QK(hhId), updated);
       }
 
       const cRecentPayments: IPayment[] | undefined = queryClient.getQueryData(RECENT_PAYMENTS_QK(hhId!));
@@ -77,8 +75,14 @@ export function useAddPaymentM() {
       }
 
 
-      return currentSummary;
+      return { currentSummary, fixedPayments, cRecentPayments };
 
+    },
+    onError(_error, _dto, previous) {
+      if (!previous || !hhId) return;
+      if (previous.fixedPayments) queryClient.setQueryData(LIST_FIXED_PAYMENTS_QK(hhId), previous.fixedPayments);
+      if (previous.currentSummary) queryClient.setQueryData(HOUSEHOLD_SUMMARY_Q_KEY(hhId), previous.currentSummary);
+      if (previous.cRecentPayments) queryClient.setQueryData(RECENT_PAYMENTS_QK(hhId), previous.cRecentPayments);
     },
     onSettled() {
       queryClient.invalidateQueries({ queryKey: HOUSEHOLD_SUMMARY_Q_KEY(hhId!) })
@@ -90,6 +94,6 @@ export function useAddPaymentM() {
   });
 
   return {
-    addPayment: mutateAsync
+    addPayment: mutate
   }
 }

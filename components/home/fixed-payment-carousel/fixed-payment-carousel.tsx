@@ -6,6 +6,9 @@ import { CARD_H, CARD_W, FixedPaymentCard } from "./card/card";
 import { useListFixedPaymentsQ } from "@/modules/fixed-payment/hooks/query/list-payments";
 import { memo, useMemo } from "react";
 import { IFixedPayment } from "@/modules/fixed-payment/models";
+import type { IPayment } from "@/modules/payments/models";
+import { getCardStatus } from "@/modules/fixed-payment/utils/status";
+import { useAddPaymentM } from "@/modules/payments/hooks/mutations/add-payment";
 import dayjs from "dayjs";
 import CronExpressionParser from "cron-parser";
 import { useGlobalState } from "@/modules/common/state";
@@ -13,11 +16,13 @@ import { useGlobalState } from "@/modules/common/state";
 export const screenWidth = Dimensions.get('screen').width;
 
 interface FixedPaymentCarouselProps {
+  todayPayments: IPayment[];
   onAddPayment: (payment: IFixedPayment) => void;
 }
-function FixedPaymentCarouselComponent({ onAddPayment }: FixedPaymentCarouselProps) {
+function FixedPaymentCarouselComponent({ onAddPayment, todayPayments }: FixedPaymentCarouselProps) {
   const { t } = useTranslation('common', { keyPrefix: 'dashboard' });
   const { fixedPayments } = useListFixedPaymentsQ(null);
+  const { addPayment } = useAddPaymentM();
   const carouselHeight = 170
   const household = useGlobalState(s => s.selectedHousehold);
 
@@ -36,26 +41,15 @@ function FixedPaymentCarouselComponent({ onAddPayment }: FixedPaymentCarouselPro
 
       return {
         ...fixedPayment,
+        status: getCardStatus(fixedPayment, todayPayments, currentDate),
         dayCount
       }
     }).sort((a, b) => {
-        if (a.isPayed && !b.isPayed) return 1;
-        if (!a.isPayed && b.isPayed) return -1;
-
-        function leftTime(cron: string) {
-          const cronExpr = CronExpressionParser.parse(cron, {startDate: household!.lastExecution.toDate()});
-          const nextPayment = cronExpr.next();
-
-          return nextPayment.getTime() - Date.now();
-        }
-
-        const aDays = leftTime(a.cron);
-        const bDays = leftTime(b.cron);
-
-        return aDays - bDays;
+      const byStatus = Number(b.status === 'pending') - Number(a.status === 'pending');
+      return byStatus || a.dayCount - b.dayCount;
     })
 
-  }, [fixedPayments, household]);
+  }, [fixedPayments, household, todayPayments]);
 
   if (!fixedPayments?.length) return null;
 
@@ -74,7 +68,17 @@ function FixedPaymentCarouselComponent({ onAddPayment }: FixedPaymentCarouselPro
           <View 
             className="p-[8px]" 
           >
-            <FixedPaymentCard onPress={() => onAddPayment(item)} payment={item} />
+            <FixedPaymentCard
+              payment={item}
+              onPress={() => onAddPayment(item)}
+              onSkip={() => addPayment({
+                amount: 0,
+                fixedPaymentId: item.id,
+                name: item.name,
+                categoryId: item.category.id,
+                paymentDate: new Date(),
+              })}
+            />
           </View>
         )}
       />

@@ -105,7 +105,7 @@ export function HomePage() {
             <H3>{t('dashboard.salute', { firstName: profile.user.firstName })}</H3>
             <SummaryCard onHHChange={() => hhSelectRef.current?.expand()} includeFixed={includeFixed} onIncludeFixedChange={() => setIncludeFixed(s => !s)} summary={summary} />
           </View>
-          <FixedPaymentCarousel onAddPayment={handleAddPayment} />
+          <FixedPaymentCarousel todayPayments={summary.todayPayments} onAddPayment={handleAddPayment} />
           <RecentPayments hhId={selectedHousehold?.id || ''} includeFixed={includeFixed} />
           <View style={{ height: insets.bottom + 100, width: '100%' }} />
         </Animated.ScrollView>

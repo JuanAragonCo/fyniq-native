@@ -3,7 +3,8 @@ import { H4, P } from "@/components/common/ui/Typography";
 import { formatPrice } from "@/modules/common/utils/format";
 import { IFixedPayment } from "@/modules/fixed-payment/models";
 import Entypo from "@expo/vector-icons/Entypo";
-import { Linking, Pressable, View } from "react-native";
+import type { FixedPaymentStatus } from "@/modules/fixed-payment/utils/status";
+import { Alert, Linking, Pressable, View } from "react-native";
 import { CardToggle } from "./toggle";
 import { CategoryChip } from "@/components/common/category-chip";
 import { useTranslation } from "react-i18next";
@@ -12,7 +13,7 @@ import { useMemo } from "react";
 import Clipboard from "@react-native-clipboard/clipboard";
 import { notificationService } from "@/modules/common/services/notification.service";
 import { cn } from "@/lib/utils";
-import { awesome, feather, material } from "./icons-utils";
+import { awesome, feather } from "./icons-utils";
 import { fixedPaymentCardTheme as theme } from "./theme";
 import { useAppTheme } from "@/modules/common/theme/use-app-theme";
 import { themeColorValue } from "@/modules/common/theme/themes";
@@ -22,11 +23,13 @@ export const CARD_W = theme.size.width;
 export const CARD_H = theme.size.height;
 
 interface FixedPaymentCardProps {
-  payment: IFixedPayment & { dayCount: number };
+  payment: IFixedPayment & { dayCount: number; status: FixedPaymentStatus };
+  onSkip: () => void;
   onPress: () => void;
 }
 export function FixedPaymentCard({
-  payment: { category, name, amount, isPayed, dayCount, url, reference },
+  payment: { category, name, amount, status, dayCount, url, reference },
+  onSkip,
   onPress
 }: FixedPaymentCardProps) {
 
@@ -40,8 +43,19 @@ export function FixedPaymentCard({
     icon: themeColorValue(colors.foreground),
   };
 
+  const resolved = status !== 'pending';
   const items = useMemo(() => ([
-    isPayed ? null : { label: t('markAsPaid'), id: 'pay', icon: awesome('circle-check'), onPress },
+    {
+      label: t(status === 'paid' ? 'payAgain' : status === 'skipped' ? 'payNow' : 'markAsPaid'),
+      id: 'pay', icon: awesome('circle-check'), onPress,
+    },
+    resolved ? null : {
+      label: t('skipMonth'), id: 'skip', icon: feather('skip-forward'),
+      onPress: () => Alert.alert(t('skipMonth'), t('skipMessage', { name }), [
+        { text: t('cancel'), style: 'cancel' },
+        { text: t('skipPayment'), onPress: onSkip },
+      ]),
+    },
     url ? { label: t('goToWebsite'), id: 'open-link', onPress: () => Linking.openURL(url), icon: feather('external-link') } : null,
     reference ? {
       label: t('copyReference'), id: 'see-reference', icon: feather('copy'), onPress: () => {
@@ -50,11 +64,7 @@ export function FixedPaymentCard({
 
       }
     } : null,
-    isPayed && !url && !reference ? {label: 'Tell a joke', onPress: () => {
-      notificationService.success({text1: "Why should you knock on your refrigerator door?", text2: 'There may be salad dressing in there.'})
-
-    }, id: 'joke', icon: material('party-popper')} : null
-  ]), [url, reference, t, onPress, isPayed]);
+  ]), [url, reference, t, onPress, onSkip, name, resolved, status]);
 
   return (
     <Card
@@ -91,12 +101,12 @@ export function FixedPaymentCard({
         />
       </View>
       <View style={{ gap: theme.spacing.content }}>
-        <H4 numberOfLines={1} style={{ fontSize: theme.typography.name, lineHeight: theme.typography.nameLineHeight, color: isPayed ? theme.color.paid : cardColors.text }}>{name}</H4>
-        <P numberOfLines={1} className="font-bold" style={{ fontSize: theme.typography.amount, lineHeight: theme.typography.amountLineHeight, color: isPayed ? theme.color.paid : cardColors.text }}>
+        <H4 numberOfLines={1} style={{ fontSize: theme.typography.name, lineHeight: theme.typography.nameLineHeight, color: resolved ? theme.color.paid : cardColors.text }}>{name}</H4>
+        <P numberOfLines={1} className="font-bold" style={{ fontSize: theme.typography.amount, lineHeight: theme.typography.amountLineHeight, color: resolved ? theme.color.paid : cardColors.text }}>
           {formatPrice(amount)}
         </P>
         {reference && <P numberOfLines={1} style={{ fontSize: theme.typography.detail, lineHeight: theme.typography.detailLineHeight, color: cardColors.muted }}>Ref: {reference}</P>}
-        {!isPayed && (
+        {!resolved && (
             <P style={{ fontSize: theme.typography.detail, lineHeight: theme.typography.detailLineHeight, color: dayCount < 0 ? theme.color.overdue : cardColors.muted }}>
             {dayCount < 0
               ? t('expiredDays', { count: Math.abs(dayCount) })
@@ -114,11 +124,11 @@ export function FixedPaymentCard({
           paddingTop: theme.spacing.footerTop,
         }}
       >
-        <Pressable disabled={isPayed} onPress={onPress} className="flex-row items-center" style={{ gap: theme.spacing.action }}>
-          <P style={{ fontSize: theme.typography.detail, lineHeight: theme.typography.detailLineHeight, color: isPayed ? theme.color.paid : cardColors.muted }}>
-            {isPayed ? 'Paid' : t('markAsPaid')}
+        <Pressable disabled={resolved} onPress={onPress} className="flex-row items-center" style={{ gap: theme.spacing.action }}>
+          <P style={{ fontSize: theme.typography.detail, lineHeight: theme.typography.detailLineHeight, color: resolved ? theme.color.paid : cardColors.muted }}>
+            {t(status === 'pending' ? 'markAsPaid' : status)}
           </P>
-          <CardToggle value={isPayed} iconColor={cardColors.icon} paidColor={theme.color.paid} />
+          <CardToggle value={resolved} iconColor={cardColors.icon} paidColor={theme.color.paid} />
         </Pressable>
       </View>
     </Card>

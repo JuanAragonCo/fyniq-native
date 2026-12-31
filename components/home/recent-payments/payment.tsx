@@ -1,3 +1,4 @@
+import { isSkippedPayment } from "@/modules/fixed-payment/utils/status";
 import { useGPaymentState } from "@/components/common/payment-counter/state";
 import { P } from "@/components/common/ui/Typography";
 import { appStyle } from "@/modules/common/consts/style";
@@ -33,6 +34,7 @@ interface PaymentProps {
 }
 export function Payment({ payment, onDelete }: PaymentProps) {
   const { colors } = useAppTheme();
+  const skipped = isSkippedPayment(payment);
   const { t } = useTranslation('common', { keyPrefix: 'dashboard' })
   const offset = useSharedValue(0);
   const [cardH, setCardH] = useState(0);
@@ -155,8 +157,8 @@ export function Payment({ payment, onDelete }: PaymentProps) {
               {payment.paymentDate.format('DD MMM YYYY')}
             </P>
           </View>
-          <P className="font-bold text-foreground">
-            {formatPrice(payment.amount)}
+          <P className="font-bold text-foreground" style={skipped ? { color: themeColorValue(colors.mutedForeground) } : undefined}>
+            {skipped ? t('skipped') : formatPrice(payment.amount)}
           </P>
         </Animated.View>
         <View style={{ height: appStyle.spacing.card }} />

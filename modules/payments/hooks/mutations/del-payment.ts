@@ -1,3 +1,4 @@
+import type { IFixedPayment } from "@/modules/fixed-payment/models";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { paymentRepository } from "../../repositories/payment.repository";
 import { ALL_PAYMENTS_QK, RECENT_PAYMENTS_QK } from "../../const/query";
@@ -11,24 +12,36 @@ export function useDeletePaymentM() {
   const { mutateAsync } = useMutation({
     mutationFn: paymentRepository.deletePayment,
     onMutate({ id, hhId }) {
-      const payments = queryClient.getQueryData<IPayment[]>(RECENT_PAYMENTS_QK(hhId));
-
-      if (!payments) return
-      const paymentIndex = payments.findIndex(payment => payment.id === id);
-      if (paymentIndex === -1) return;
-
-      const payment = payments[paymentIndex];
-      payments.splice(paymentIndex, 1);
-      queryClient.setQueryData(RECENT_PAYMENTS_QK(hhId), payments);
-
+      const fixed = queryClient.getQueryData<IFixedPayment[]>(LIST_FIXED_PAYMENTS_QK(hhId));
+      const recent = queryClient.getQueryData<IPayment[]>(RECENT_PAYMENTS_QK(hhId));
       const summary = queryClient.getQueryData<IHouseholdSummary>(HOUSEHOLD_SUMMARY_Q_KEY(hhId));
-      if (!summary) return;
 
-      summary.nonFixedSpent -= !!payment.fixedPayment?.id ? 0 : payment.amount
-      summary.totalSpent -= payment.amount
-      summary.todayPayments = summary.todayPayments.filter(payment => payment.id !== id);
+      if (fixed) {
+        queryClient.setQueryData(LIST_FIXED_PAYMENTS_QK(hhId), fixed.map(item =>
+          item.payments.some(entry => entry.id === id)
+            ? { ...item, payments: item.payments.filter(entry => entry.id !== id) }
+            : item
+        ));
+      }
 
-      queryClient.setQueryData(HOUSEHOLD_SUMMARY_Q_KEY(hhId), summary)
+      const payment = recent?.find(item => item.id === id) ?? summary?.todayPayments.find(item => item.id === id);
+      if (recent && payment) {
+        queryClient.setQueryData(RECENT_PAYMENTS_QK(hhId), recent.filter(item => item.id !== id));
+      }
+      if (summary && payment) {
+        queryClient.setQueryData(HOUSEHOLD_SUMMARY_Q_KEY(hhId), {
+          ...summary,
+          nonFixedSpent: summary.nonFixedSpent - (payment.fixedPayment ? 0 : payment.amount),
+          totalSpent: summary.totalSpent - payment.amount,
+          todayPayments: summary.todayPayments.filter(item => item.id !== id),
+        });
+      }
+      return { fixed, recent, summary };
+    },
+    onError(_error, { hhId }, previous) {
+      if (previous?.fixed) queryClient.setQueryData(LIST_FIXED_PAYMENTS_QK(hhId), previous.fixed);
+      if (previous?.recent) queryClient.setQueryData(RECENT_PAYMENTS_QK(hhId), previous.recent);
+      if (previous?.summary) queryClient.setQueryData(HOUSEHOLD_SUMMARY_Q_KEY(hhId), previous.summary);
     },
     onSettled(_data, _error, { hhId }) {
       queryClient.invalidateQueries({ queryKey: RECENT_PAYMENTS_QK(hhId) })
