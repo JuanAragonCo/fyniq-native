@@ -7,7 +7,7 @@ export function useLeaveHouseholdM() {
   const client = useQueryClient();
   const { mutateAsync, isPending } = useMutation({
     mutationFn: householdRepository.leave,
-    onMutate({id}) {
+    onSuccess(_response, {id}) {
       const households = client.getQueryData<IHousehold[]>(HOUSEHOLDS_Q_KEY);
       if (!households) return;
 

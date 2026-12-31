@@ -7,7 +7,7 @@ export function useListExpendingLimitQ(householdId: string | null) {
   const hh = useGlobalState(s => s.selectedHousehold);
   const hhId = householdId || hh?.id || null;
 
-  const { data, error } = useQuery({
+  const { data, error, refetch, isPending } = useQuery({
     queryKey: LIST_EXPENDING_LIMIT_QK(hhId!),
     queryFn: () => expendingLimitRepo.list(hhId!),
     enabled: !!hhId
@@ -17,6 +17,7 @@ export function useListExpendingLimitQ(householdId: string | null) {
     console.log({error})
 
   return {
+    error, refetch, isPending,
     expendingLimits: data
   }
 

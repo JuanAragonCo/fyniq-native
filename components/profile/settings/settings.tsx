@@ -26,12 +26,12 @@ export function Settings({ onOpenTheme }: SettingsProps) {
           {
             label: t('preferences'),
             icon: InvoiceIcon,
-            onPress: () => router.navigate({
+            onPress: () => household ? router.navigate({
               pathname: '/auth/home/profile/household/[id]',
               params: {
-                id: household!.id
+                id: household.id
               }
-            })
+            }) : router.navigate('/auth/home/profile/household/list')
           },
           {
             label: t('payments'),

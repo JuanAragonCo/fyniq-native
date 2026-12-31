@@ -122,7 +122,7 @@ function getRequestErrorDetails(error: unknown) {
 }
 
 export async function checkForBundleUpdate(): Promise<BundleUpdateResult> {
-  if (Platform.OS !== 'android' && Platform.OS !== 'ios') {
+  if (!['android', 'ios'].includes(Platform.OS)) {
     return { kind: 'none' };
   }
   const endpoint = `/bundle/${Platform.OS}/latest`;

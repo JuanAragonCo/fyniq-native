@@ -2,7 +2,11 @@ export function buildCron(days: number[], hours = 9, minutes = 0) {
   if (!days.length) throw new Error("Days is an empty array");
 
   function getDate(day: number) {
-    let date = new Date()
+    const date = new Date();
+    // Use a month containing all 31 days so February cannot roll a selection into March.
+    if (day > new Date(date.getFullYear(), date.getMonth() + 1, 0).getDate()) {
+      date.setMonth(date.getMonth() + 1, 1);
+    }
     date.setDate(day);
     date.setHours(hours, minutes, 0 ,0);
 

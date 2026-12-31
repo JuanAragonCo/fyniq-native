@@ -5,9 +5,9 @@ import { useAppTheme } from '@/modules/common/theme/use-app-theme';
 
 export default function HomeLayout() {
   const { t } = useTranslation('common', { keyPrefix: 'common' });
-  const { colors } = useAppTheme();
+  const { colors, isDark } = useAppTheme();
   const foreground = themeColorValue(colors.foreground);
-  const tint = themeColorValue(colors.accentColor);
+  const tint = colors.accentColor;
 
   return (
     <NativeTabs
@@ -15,6 +15,11 @@ export default function HomeLayout() {
         color: foreground,
       }}
       tintColor={tint}
+      iconColor={{ default: foreground, selected: tint }}
+      indicatorColor={tint + '29'}
+      backgroundColor={themeColorValue(colors.background) + 'E6'}
+      blurEffect={isDark ? 'systemThinMaterialDark' : 'systemThinMaterialLight'}
+      shadowColor={colors.divider}
     >
       <NativeTabs.Trigger
         name="dashboard"

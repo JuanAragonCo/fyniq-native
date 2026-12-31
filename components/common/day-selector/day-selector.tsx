@@ -1,32 +1,30 @@
 import { Pressable, View } from "react-native";
 import { P } from "../ui/Typography";
-import { cn } from "@/lib/utils";
-
-const rows = Array.from({ length: 4 }).map((_, i) => {
-  const size = 8;
-  return Array.from({ length: size }).map((_, j) => {
-    return (i * size) + j + 1
-  })
-});
+import { useState } from "react";
 
 interface DaySelectorProps {
   value: number[];
   onChange: (val: number) => void;
 }
+
 export function DaySelector({ value, onChange }: DaySelectorProps) {
+  const [columns, setColumns] = useState(7);
   return (
-    <View>
-      {rows.map((row, i) => (
-        <View className="flex-row" key={i}>
-          {row.map(day => (
-            <Pressable onPress={() => onChange(day)} className="flex-1 h-size-controlNative" key={day}>
-              <View className={cn(["flex-1 m-xs items-center justify-center py-sm", value.includes(day) && "border rounded-xl border-primary"])}>
-                <P>{day === 32 ? '' : day}</P>
-              </View>
-            </Pressable>
-          ))}
-        </View>
-      ))}
+    <View className="flex-row flex-wrap" onLayout={({nativeEvent}) =>
+      setColumns(Math.max(1, Math.min(7, Math.floor(nativeEvent.layout.width / 44))))}>
+      {Array.from({length: 31}, (_, index) => {
+        const day = index + 1;
+        const selected = value.includes(day);
+        return (
+          <Pressable key={day} accessibilityRole="button" accessibilityState={{selected}}
+            onPress={() => onChange(day)} style={{width: `${100 / columns}%`, minHeight: 44}}
+            className="items-center justify-center">
+            <View className={selected ? "bg-primary rounded-xl items-center justify-center min-w-10 min-h-10" : ""}>
+              <P className={selected ? "text-primary-foreground" : ""}>{day}</P>
+            </View>
+          </Pressable>
+        );
+      })}
     </View>
   );
 }

@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { View, useColorScheme } from 'react-native';
+import { Appearance, Platform, View, useColorScheme } from 'react-native';
 import { vars } from 'nativewind';
 import { DarkTheme, DefaultTheme, ThemeProvider } from '@react-navigation/native';
 import * as SystemUI from 'expo-system-ui';
@@ -12,6 +12,13 @@ export function ThemeScope({ children }: { children: React.ReactNode }) {
   const themeId = useThemeState(state => state.themeId);
   const appearance = useThemeState(state => state.appearance);
   const { colors, isDark } = resolveTheme(themeId, appearance, systemScheme === 'dark');
+
+  // Native iOS glass follows the window appearance, independently of navigation colors.
+  useEffect(() => {
+    if (Platform.OS === 'ios') {
+      Appearance.setColorScheme(appearance === 'system' ? 'auto' : appearance);
+    }
+  }, [appearance]);
 
   useEffect(() => {
     SystemUI.setBackgroundColorAsync(themeColorValue(colors.backgroundDark)).catch(() => undefined);

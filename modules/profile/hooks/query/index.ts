@@ -2,7 +2,7 @@ import { useQuery } from '@tanstack/react-query';
 import { profileRepository } from '../../repositories/profile.repository';
 import { HttpError } from '@/modules/common/utils/errors';
 export function useProfileQ() {
-  const { data, isLoading } = useQuery({
+  const { data, isLoading, error, refetch } = useQuery({
     queryKey: ['profile'],
     queryFn: profileRepository.getUser,
     retry: (retries, error) => {
@@ -15,7 +15,7 @@ export function useProfileQ() {
   })
 
   return {
-    profile: data,
+    profile: data, error, refetch,
     isLoading
   }
 

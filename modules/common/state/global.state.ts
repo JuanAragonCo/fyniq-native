@@ -3,7 +3,7 @@ import { create } from "zustand";
 
 interface GlobalState {
   selectedHousehold: IHousehold | null;
-  setHousehold: (household: IHousehold) => void;
+  setHousehold: (household: IHousehold | null) => void;
 }
 
 export const useGlobalState = create<GlobalState>(set => ({

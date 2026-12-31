@@ -1,6 +1,7 @@
 import { Pressable, View } from "react-native";
 import { DetailedMenuItem } from "./types";
-import { Large, P } from "../../ui/Typography";
+import { Text } from "../../ui/Text";
+import { P } from "../../ui/Typography";
 import Entypo from "@expo/vector-icons/Entypo";
 import { useAppTheme } from "@/modules/common/theme/use-app-theme";
 import { themeColorValue } from "@/modules/common/theme/themes";
@@ -19,7 +20,7 @@ export function DetailedItem({ item: { icon: Icon, label, description1, descript
             <Icon color={themeColorValue(colors.mutedForeground)} />
           )}
           <View className="flex-1 px-card">
-            <Large className="font-bold">{label}</Large>
+            <Text className="text-value leading-value font-medium">{label}</Text>
             <P className="text-muted-foreground">{description1}</P>
             <P className="text-muted-foreground">{description2}</P>
           </View>

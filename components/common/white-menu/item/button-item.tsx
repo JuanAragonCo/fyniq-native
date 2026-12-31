@@ -1,6 +1,6 @@
 import { Pressable, View } from "react-native";
 import { ButtonMenuItem } from "./types";
-import { Large } from "../../ui/Typography";
+import { Text } from "../../ui/Text";
 import { useAppTheme } from "@/modules/common/theme/use-app-theme";
 import { cn } from "@/lib/utils";
 
@@ -14,9 +14,9 @@ export function ButtonItem({ item: { icon: Icon, label, onPress } }: ButtonItemP
       {({pressed}) => (
         <View className={cn("flex-row items-center p-card justify-center", pressed && 'bg-whiteCard')}>
           {Icon && <Icon color={colors.accentColor} />}
-          <Large className="text-accent font-bold px-sm">
+          <Text className="text-value leading-value font-medium text-accent px-sm">
             {label}
-          </Large>
+          </Text>
         </View>
       )}
     </Pressable>

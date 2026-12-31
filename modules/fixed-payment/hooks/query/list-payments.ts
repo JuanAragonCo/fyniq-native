@@ -7,7 +7,7 @@ export function useListFixedPaymentsQ(householdId: string | null) {
   const hh = useGlobalState(s => s.selectedHousehold);
   const hhId = householdId || hh?.id || null;
 
-  const { data, error } = useQuery({
+  const { data, error, refetch, isPending } = useQuery({
     queryKey: LIST_FIXED_PAYMENTS_QK(hhId!),
     queryFn: () => fixedPaymentRepository.list(hhId!),
     enabled: !!hhId
@@ -16,6 +16,7 @@ export function useListFixedPaymentsQ(householdId: string | null) {
   if (error) console.error({error})
 
   return {
+    error, refetch, isPending,
     fixedPayments: data
   }
 }

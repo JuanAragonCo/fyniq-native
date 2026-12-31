@@ -7,7 +7,7 @@ export function useModifyHouseholdM() {
   const client = useQueryClient();
   const { mutateAsync } = useMutation({
     mutationFn: householdRepository.modify,
-    onMutate(vars) {
+    onSuccess(_response, vars) {
       const households = client.getQueryData<IHousehold[]>(HOUSEHOLDS_Q_KEY)
       if (households?.length) {
         client.setQueryData(

@@ -7,7 +7,7 @@ import { HouseholdId } from "../../models/household.model";
 export function useHouseholdSummaryQ(defaultHousehold?: HouseholdId) {
   const household = useGlobalState(s => s.selectedHousehold);
   const hhId = defaultHousehold || household?.id || null;
-  const { data, error } = useQuery({
+  const { data, error, refetch, isPending } = useQuery({
     queryKey: HOUSEHOLD_SUMMARY_Q_KEY(hhId!),
     queryFn: () => householdRepository.summary(hhId!),
     enabled: !!hhId
@@ -18,6 +18,7 @@ export function useHouseholdSummaryQ(defaultHousehold?: HouseholdId) {
   }
 
   return {
+    error, refetch, isPending,
     summary: data
   }
 

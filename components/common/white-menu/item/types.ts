@@ -15,12 +15,15 @@ export interface ButtonMenuItem extends BaseMenuItem {
 
 export interface DisplayItem extends BaseMenuItem {
   display: string;
+  subtitle?: string;
+  initials?: string;
   onPress?: () => void;
   color?: string;
 }
 
 export interface DisplayColor extends BaseMenuItem {
   color: string;
+  single?: boolean;
   color2: string;
   label2: string;
   onPress?: () => void;
@@ -43,5 +46,5 @@ export function isDisplay(item: MenuItem): item is DisplayItem {
 
 export function isDisplayColor(item: MenuItem): item is DisplayColor {
   const labels = ["color", "color2", "label2"];
-  return labels.every(label => label in item && !!item[label as keyof MenuItem])
+  return labels.every(label => label in item)
 }

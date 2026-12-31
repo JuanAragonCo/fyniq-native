@@ -7,7 +7,7 @@ import { HouseholdId } from "@/modules/households/models/household.model";
 export function useListCategoryQ(defaultHHId: HouseholdId | null) {
   const household = useGlobalState(s => s.selectedHousehold);
   const hhId = defaultHHId || household?.id || null
-  const { data, error } = useQuery({
+  const { data, error, refetch, isPending } = useQuery({
     queryKey: LIST_CATEGORY_Q_KEY(hhId!),
     queryFn: () => categoryRepository.list(hhId!),
     enabled: !!hhId
@@ -17,6 +17,7 @@ export function useListCategoryQ(defaultHHId: HouseholdId | null) {
     console.error({category: error})
 
   return {
+    error, refetch, isPending,
     categories: data
   }
 }
