@@ -1,3 +1,4 @@
+import { useWalletReview, WalletReview } from "./wallet-review";
 import { H3 } from "../common/ui/Typography";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useHouseholdsQ } from "@/modules/households/hooks/queries";
@@ -44,24 +45,27 @@ export function HomePage() {
   const setPrePayment = useAddPaymentState(s => s.setPrePayment);
   const scrollProgress = useSharedValue(0);
   const params = useLocalSearchParams<{ amount?: string, name?: string }>();
-  const [processedPayments, setProcessedPayments] = useState([] as string[]);
+  const [sheet, setSheet] = useState<'payment' | 'household'>();
+  const ready = !!summary && !!households?.some(h => h.id === selectedHousehold?.id);
+  const review = useWalletReview(profile?.user.id, ready && !sheet && !params.amount);
 
   useEffect(() => {
-    const name = params['name']
-    const rawAmount = params['amount']
-    const amount = Number(rawAmount);
+    if (!review.draft) return;
+    setPrePayment(Number(review.draft.amount), review.draft.merchant);
+    setSheet('payment');
+    addPaymentRef.current?.expand();
+  }, [review.draft, setPrePayment]);
 
-    if (name && processedPayments.includes(name)) return;
-    if (!name || Number.isNaN(amount)) return;
-
-    setTimeout(() => {
-      setPrePayment(amount, name)
-      addPaymentRef.current?.expand()
-      setProcessedPayments(s => ([...s, name]));
-    }, 400)
-
-
-  }, [params, setPrePayment, setProcessedPayments, processedPayments]);
+  // Continue accepting existing universal links independently of Wallet captures.
+  useEffect(() => {
+    if (!ready || sheet || !params.amount) return;
+    const amount = Number(params.amount);
+    router.setParams({ amount: undefined, name: undefined });
+    if (!params.name || !Number.isFinite(amount) || amount <= 0) return;
+    setPrePayment(amount, params.name);
+    setSheet('payment');
+    addPaymentRef.current?.expand();
+  }, [ready, sheet, params.amount, params.name, router, setPrePayment]);
 
   const scrollHandler = useAnimatedScrollHandler((event) => {
     scrollProgress.value = event.contentOffset.y
@@ -69,7 +73,7 @@ export function HomePage() {
 
   const handleAddPayment = useCallback((fixedPayment: IFixedPayment | null) => {
     setNewPayment(fixedPayment);
-    addPaymentRef.current?.expand();
+    setSheet('payment');
     addPaymentRef.current?.expand();
     bigInputRef.current?.focus();
     showKeyboard('numeric')
@@ -103,7 +107,7 @@ export function HomePage() {
         <Animated.ScrollView contentContainerStyle={{ paddingTop: getHeaderHeight(insets.top) }} style={{ flex: 1 }} onScroll={scrollHandler}>
           <View className="p-card gap-card">
             <H3>{t('dashboard.salute', { firstName: profile.user.firstName })}</H3>
-            <SummaryCard onHHChange={() => hhSelectRef.current?.expand()} includeFixed={includeFixed} onIncludeFixedChange={() => setIncludeFixed(s => !s)} summary={summary} />
+            <SummaryCard onHHChange={() => { setSheet('household'); hhSelectRef.current?.expand(); }} includeFixed={includeFixed} onIncludeFixedChange={() => setIncludeFixed(s => !s)} summary={summary} />
           </View>
           <FixedPaymentCarousel todayPayments={summary.todayPayments} onAddPayment={handleAddPayment} />
           <RecentPayments hhId={selectedHousehold?.id || ''} includeFixed={includeFixed} />
@@ -113,8 +117,10 @@ export function HomePage() {
       <Pressable onPress={() => handleAddPayment(null)} className="w-size-fab h-size-fab rounded-full bg-accent absolute bottom-40 right-2 justify-center items-center">
         <EntypoIcon color={themeColorValue(colors.accentForeground)} size={28} name="plus" />
       </Pressable>
-      <AddPaymentSheet inputRef={bigInputRef} onClose={() => addPaymentRef.current?.close()} ref={addPaymentRef} />
-      <HouseholdSelect ref={hhSelectRef} onClose={() => hhSelectRef.current?.close()} />
+      {review.prompt && selectedHousehold && <WalletReview {...review.prompt} household={selectedHousehold.name} />}
+      <AddPaymentSheet walletExpense={review.draft} onSaved={review.onSaved}
+        onDismiss={() => { review.onClose(); setSheet(undefined); }} inputRef={bigInputRef} onClose={() => addPaymentRef.current?.close()} ref={addPaymentRef} />
+      <HouseholdSelect onDismiss={() => setSheet(undefined)} ref={hhSelectRef} onClose={() => hhSelectRef.current?.close()} />
     </View>
   );
 

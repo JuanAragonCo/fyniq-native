@@ -1,0 +1,65 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fyniq · Wallet review</title>
+<style>
+@font-face{font-family:Roboto;src:url('../assets/fonts/Roboto.ttf');font-weight:100 900}
+@font-face{font-family:Icons;src:url('../node_modules/@expo/vector-icons/build/vendor/react-native-vector-icons/Fonts/Ionicons.ttf')}
+*{box-sizing:border-box}
+body{margin:0;background:#e3eeed;color:hsl(184 36% 12%);font:15px/22px Roboto,sans-serif;display:flex;justify-content:center;flex-wrap:wrap;gap:24px;padding:32px 0;--accent:hsl(174 75% 28%);--tile:hsl(178 26% 89%);--muted:hsl(183 18% 38%)}
+article{width:min(402px,100vw)}
+h2{font-size:14px;margin:0 0 12px 4px;color:var(--muted)}
+main{background:#717b7a;padding-top:36px;border-radius:24px;overflow:hidden}
+section{background:hsl(178 36% 97%);border-radius:18px 18px 0 0;padding:12px 24px 22px}
+section:before{content:'';display:block;background:#9ba9a8;width:68px;height:5px;border-radius:3px;margin:0 auto 28px}
+header,aside,i,button,footer{display:flex;align-items:center}
+header{gap:16px}
+i{background:var(--tile);border-radius:17px;width:54px;height:54px;justify-content:center;color:var(--accent);font:31px Icons}
+small{display:block;font:bold 11px/14px Roboto;letter-spacing:1.2px;color:var(--accent);margin-bottom:4px}
+h1{font:bold 24px/30px Roboto;margin:0}
+p{margin:28px 0 23px;color:var(--muted);min-height:44px}
+aside{background:var(--tile);height:64px;border-radius:16px;padding:0 18px;margin-bottom:22px}
+aside div,button{font:bold 16px/22px Roboto}
+aside div{flex:1}
+aside div+div{padding-left:20px;border-left:1px solid #c7d9d8}
+aside small{font-size:12px;line-height:16px;letter-spacing:.5px;color:var(--muted)}
+button,footer{justify-content:center;width:100%;border:none}
+button{border-radius:16px;background:var(--accent);color:white;height:56px}
+footer,button.secondary{height:44px;margin-top:4px;background:none;color:var(--muted);font:13px Roboto}
+button.secondary{font:bold 15px Roboto;color:var(--accent)}
+@media(max-width:827px){article:first-child{display:none}}
+.transaction{text-align:center;margin:22px 0 24px}
+.transaction strong{display:block;font:bold 36px/42px Roboto;letter-spacing:-.7px}
+.transaction span{display:block;font:500 16px/22px Roboto;margin-top:4px}
+p{min-height:0}
+
+.transaction{margin:28px 0}
+.transaction strong{font-size:36px;line-height:44px;letter-spacing:0;color:var(--accent)}
+.transaction span{font:600 18px/24px Roboto}
+time{display:block;font:14px/20px Roboto;margin-top:4px;color:var(--muted)}
+p{margin:16px 0 0}
+button.secondary{color:var(--muted);font-weight:500}
+.dark{--accent:hsl(174 68% 68%);--muted:hsl(178 18% 72%);--tile:hsl(184 22% 22%)}
+.dark section{color:hsl(176 35% 96%);background:hsl(184 34% 13%)}
+.dark main{background:#0b1516}
+.dark button:first-of-type{color:hsl(184 45% 12%)}
+section:before{background:var(--muted);width:64px;height:4px}
+</style>
+<article class="light">
+<h2>Wallet review · Light</h2>
+<main><section>
+<header><i>&#63013;</i><h1><small>APPLE WALLET · 1 OF 3</small>Add this expense?</h1></header>
+<div class="transaction"><strong>$15.000</strong><span>Starbucks</span><time>1 January 2027</time><p>Add to household Casa</p></div>
+<button>Add expense</button>
+<button class="secondary">Ignore this payment</button>
+</section></main>
+</article>
+<article class="dark">
+<h2>Wallet review · Dark</h2>
+<main><section>
+<header><i>&#63013;</i><h1><small>APPLE WALLET · 1 OF 3</small>Add this expense?</h1></header>
+<div class="transaction"><strong>$15.000</strong><span>Starbucks</span><time>1 January 2027</time><p>Add to household Casa</p></div>
+<button>Add expense</button>
+<button class="secondary">Ignore this payment</button>
+</section></main>
+</article>

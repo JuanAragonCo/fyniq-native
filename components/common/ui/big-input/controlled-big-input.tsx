@@ -9,7 +9,7 @@ const transformer = {
       return formatPrice(value);
     },
     outFn(value: string) {
-      const nums = value.replace(/\D/g, "");
+      const nums = value.replace(/[^0-9,]/g, "").replace(",", ".");
       const nVal = Number(nums)
       return Number.isNaN(nVal) ? undefined : nVal;
     }

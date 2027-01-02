@@ -1,6 +1,6 @@
 import BottomSheet, { BottomSheetView } from '@gorhom/bottom-sheet';
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { AppState, Linking, Platform, Pressable, View, type TextStyle } from 'react-native';
+import { AppState, Linking, Platform, Pressable, View } from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { CommonSheet } from '@/components/common/common-sheet';
@@ -9,21 +9,10 @@ import { useAppTheme } from '@/modules/common/theme/use-app-theme';
 import { themeColorValue } from '@/modules/common/theme/themes';
 import { notificationService } from '@/modules/common/services/notification.service';
 import { logger } from '@/modules/common/services/logger.service';
-import { appStyle } from '@/modules/common/consts/style';
+import { appStyle, typographyStyle } from '@/modules/common/consts/style';
 import { BUNDLE_UPDATE_SUCCESS_KEY, checkForBundleUpdate, downloadAndActivateBundle, LatestBundle } from './update';
 
 type UpdateState = { type: 'bundle'; latest: LatestBundle } | { type: 'store'; latest: LatestBundle } | null;
-
-const typographyStyle = (variant: keyof typeof appStyle.typography): TextStyle => {
-  const { size, lineHeight, weight, letterSpacing } = appStyle.typography[variant];
-  return {
-    fontFamily: appStyle.fontFamily,
-    fontSize: size,
-    lineHeight,
-    fontWeight: weight as TextStyle['fontWeight'],
-    ...(letterSpacing === undefined ? {} : { letterSpacing }),
-  };
-};
 
 export function BundleUpdateManager() {
   const sheet = useRef<BottomSheet>(null);

@@ -116,7 +116,22 @@ use(
           invalidEmailError: 'Enter a valid email address',
           emptyPasswordError: 'Enter your password'
         },
+        wallet: {
+          title: 'Add this expense?',
+          savedTitle: 'Payment saved',
+          source: 'APPLE WALLET',
+          progress: 'APPLE WALLET · {{position}} OF {{count}}',
+          destination: 'Add to household {{household}}',
+          unknown: 'Unknown merchant',
+          create: 'Add expense',
+          ignore: 'Ignore this payment',
+          error: 'Could not remove this expense. Try again.',
+          saved: 'Payment saved. Retry removing it from Wallet review.',
+          retry: 'Retry removal'
+        },
         paymentCard: {
+          saveFailed: 'Could not save the payment. Try again.',
+          saving: 'Saving…',
           paymentName: 'Pago',
           registerMovement: 'Register movement',
           amount: '{{amount, currency(USD)}}',

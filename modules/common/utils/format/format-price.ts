@@ -1,7 +1,7 @@
 export function formatPrice(value: number) {
   const partSize = 3;
 
-  const sValue = String(value);
+  const [sValue, fraction] = String(value).split('.');
   const leftParts = Math.ceil(sValue.length / partSize) - 1;
   const parts = [];
   const len = sValue.length;
@@ -17,10 +17,10 @@ export function formatPrice(value: number) {
     parts.push(sValue.slice(start, end))
   }
 
-  return "$" + parts.join('.');
+  return "$" + parts.join('.') + (fraction ? ',' + fraction.padEnd(2, '0') : '');
 }
 
-export const PRICE_REGEX = /^\$[\d\.]+$/
+export const PRICE_REGEX = /^\$[\d\.]+(?:,\d+)?$/
 
 export class InvalidPriceError extends Error {
   constructor() {
@@ -30,6 +30,6 @@ export class InvalidPriceError extends Error {
 
 export function numberFromPrice(value: string) {
   if (!PRICE_REGEX.test(value)) throw new InvalidPriceError();
-  const onlyNumbers = value.replace(/\D/g, '')
+  const onlyNumbers = value.slice(1).replace(/\./g, '').replace(',', '.')
   return Number(onlyNumbers)
 }

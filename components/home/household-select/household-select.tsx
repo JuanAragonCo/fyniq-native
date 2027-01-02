@@ -12,10 +12,11 @@ import { useTranslation } from "react-i18next";
 import { View } from "react-native";
 
 interface HouseholdSelectProps {
+  onDismiss?: () => void;
   onClose: () => void;
 }
 
-export const HouseholdSelect = forwardRef<BottomSheet, HouseholdSelectProps>(function HouseholdSelect({ onClose }, ref) {
+export const HouseholdSelect = forwardRef<BottomSheet, HouseholdSelectProps>(function HouseholdSelect({ onClose, onDismiss }, ref) {
   const { t } = useTranslation('common', { keyPrefix: 'dashboard' })
   const { households } = useHouseholdsQ();
   const setHousehold = useGlobalState(s => s.setHousehold);
@@ -27,7 +28,7 @@ export const HouseholdSelect = forwardRef<BottomSheet, HouseholdSelectProps>(fun
 
 
   return (
-    <CommonSheet ref={ref}>
+    <CommonSheet ref={ref} onDismiss={onDismiss}>
       <BottomSheetScrollView>
         <SheetHeader onClose={onClose} title={t('selectHousehold')} />
         <View className="p-card gap-sm">

@@ -1,3 +1,4 @@
+import { wallet } from "@/modules/payments/wallet";
 import { IStorage } from "@/modules/common/model";
 import { IAuthRepository, INotificationRepository, LoginDTO, LogoutDTO } from "../models";
 import { authRepository } from "../repository";
@@ -68,6 +69,7 @@ export class AuthService {
   }
 
   logOut: (dto: LogoutDTO) => Promise<void> = async (dto) => {
+    wallet?.setOwner("")
     await this.lStorage.setItem(TOKEN_KEY, "")
     await this.lStorage.setItem(REFRESH_TOKEN_KEY, "")
     dto.cleanState();

@@ -1,3 +1,4 @@
+import { describe, expect, it } from "@jest/globals";
 import { formatPrice, InvalidPriceError, numberFromPrice } from "../format-price"
 
 describe("format price", () => {
@@ -24,6 +25,11 @@ describe("format price", () => {
   it('formats zero', () => {
     const result = formatPrice(0);
     expect(result).toBe('$0');
+  })
+
+  it('preserves fractional Wallet amounts', () => {
+    expect(formatPrice(1234.5)).toBe('$1.234,50');
+    expect(numberFromPrice('$1.234,50')).toBe(1234.5);
   })
 
   describe('Number from price', () => {

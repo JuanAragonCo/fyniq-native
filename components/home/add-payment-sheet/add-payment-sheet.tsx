@@ -7,7 +7,8 @@ import { KeyboardView } from "@/modules/common/hooks/use-keyboard/view";
 import { useAddPaymentM } from "@/modules/payments/hooks/mutations/add-payment";
 import BottomSheet, { BottomSheetView } from "@gorhom/bottom-sheet";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { forwardRef, RefObject, useEffect } from "react";
+import type { WalletExpense } from "@/modules/payments/wallet";
+import { forwardRef, RefObject, useEffect, useRef, useState } from "react";
 import { useForm } from "react-hook-form";
 import { useTranslation } from "react-i18next";
 import { Keyboard, View } from "react-native";
@@ -27,13 +28,19 @@ const schema = z.object({
 
 interface AddPaymentSheetProps {
   onClose: () => void;
+  onDismiss: () => void;
+  walletExpense?: WalletExpense;
+  onSaved: (row: WalletExpense) => Promise<void>;
   inputRef?: RefObject<BigInputFns | null>
 }
 
-export const AddPaymentSheet = forwardRef<BottomSheet, AddPaymentSheetProps>(function AddPaymentSheet({ onClose, inputRef }, ref) {
+export const AddPaymentSheet = forwardRef<BottomSheet, AddPaymentSheetProps>(function AddPaymentSheet({ onClose, inputRef, onDismiss, walletExpense, onSaved }, ref) {
   const insets = useSafeAreaInsets();
   const { t } = useTranslation('common', { keyPrefix: 'paymentCard' });
-  const { addPayment } = useAddPaymentM();
+  const { addPayment, addPaymentAsync } = useAddPaymentM();
+  const submitting = useRef(false);
+  const [saving, setSaving] = useState(false);
+  const [failed, setFailed] = useState(false);
   const { control, handleSubmit, reset, formState: { errors }, setValue } = useForm({
     defaultValues: {
       amount: 0,
@@ -49,14 +56,31 @@ export const AddPaymentSheet = forwardRef<BottomSheet, AddPaymentSheetProps>(fun
     setValue('name', defaultPayment?.name || '')
   }, [defaultPayment, setValue]);
 
-  const onSubmit = (categoryId: ICategory['id']) => (data: z.infer<typeof schema>) => {
-    addPayment({
+  const onSubmit = (categoryId: ICategory['id']) => async (data: z.infer<typeof schema>) => {
+    if (submitting.current) return;
+    const payment = {
       name: data.name || undefined,
       amount: data.amount,
       categoryId: categoryId,
-      paymentDate: new Date(),
+      paymentDate: walletExpense ? new Date(walletExpense.capturedAt) : new Date(),
       fixedPaymentId: defaultPayment?.id || undefined
-    });
+    };
+    if (walletExpense) {
+      submitting.current = true;
+      setSaving(true);
+      setFailed(false);
+      try {
+        await addPaymentAsync(payment);
+      } catch {
+        submitting.current = false;
+        setFailed(true);
+        setSaving(false);
+        return;
+      }
+      await onSaved(walletExpense);
+    } else {
+      addPayment(payment);
+    }
     reset();
     handleClose();
 
@@ -65,6 +89,10 @@ export const AddPaymentSheet = forwardRef<BottomSheet, AddPaymentSheetProps>(fun
   const handleCategoryPress = (categoryId: ICategory['id']) => handleSubmit(onSubmit(categoryId), console.log)();
 
   const handleCloseEvent = () => {
+    submitting.current = false;
+    setSaving(false);
+    setFailed(false);
+    onDismiss();
     Keyboard.dismiss();
   }
 
@@ -75,11 +103,11 @@ export const AddPaymentSheet = forwardRef<BottomSheet, AddPaymentSheetProps>(fun
   }
 
   return (
-    <BottomSheet onClose={handleCloseEvent} backgroundComponent={SheetBackground} index={-1} backdropComponent={SheetBackdrop} ref={ref}>
+    <BottomSheet onClose={handleCloseEvent} backgroundComponent={SheetBackground} index={-1} backdropComponent={saving ? undefined : SheetBackdrop} ref={ref}>
       <BottomSheetView className="bg-idk py-card">
         <SheetHeader
           title={t('registerMovement')}
-          onClose={onClose}
+          onClose={saving ? () => {} : onClose}
         />
         <View className="px-card py-sm gap-sm">
           <CBigInput
@@ -100,7 +128,8 @@ export const AddPaymentSheet = forwardRef<BottomSheet, AddPaymentSheetProps>(fun
             name="name"
           />
         </View>
-        {!!defaultPayment?.category ? (
+        {failed && <Text accessibilityRole="alert" className="px-card text-destructive">{t('saveFailed')}</Text>}
+        {saving ? <Text className="text-center">{t('saving')}</Text> : !!defaultPayment?.category ? (
           <View className="flex-row items-center px-card">
             <View className="flex-1 justify-center items-start">
               <CategoryChip color={defaultPayment.category.color || "red"}>{defaultPayment.category.name}</CategoryChip>

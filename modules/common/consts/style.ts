@@ -1,3 +1,4 @@
+import type { TextStyle } from 'react-native';
 import styleValues from './style-values.json';
 
 type TypographyToken = {
@@ -29,3 +30,14 @@ type AppStyle = {
 
 /** Shared visual values used by NativeWind and app components. */
 export const appStyle = styleValues as AppStyle;
+
+export const typographyStyle = (variant: keyof typeof appStyle.typography): TextStyle => {
+  const { size, lineHeight, weight, letterSpacing } = appStyle.typography[variant];
+  return {
+    fontFamily: appStyle.fontFamily,
+    fontSize: size,
+    lineHeight,
+    fontWeight: weight as TextStyle['fontWeight'],
+    ...(letterSpacing === undefined ? {} : { letterSpacing }),
+  };
+};

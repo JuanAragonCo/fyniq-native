@@ -17,7 +17,7 @@ export function useAddPaymentM() {
   const household = useGlobalState(s => s.selectedHousehold);
   const hhId = household?.id || null;
   const queryClient = useQueryClient();
-  const { mutate } = useMutation({
+  const { mutate, mutateAsync } = useMutation({
     mutationFn: (dto: Omit<IAddPaymentDTO, 'householdId'>) => paymentRepository.addPayment({ ...dto, householdId: hhId! }),
     onMutate({ amount, name, fixedPaymentId, paymentDate, categoryId }) {
       if (!hhId) return;
@@ -94,6 +94,7 @@ export function useAddPaymentM() {
   });
 
   return {
-    addPayment: mutate
+    addPayment: mutate,
+    addPaymentAsync: mutateAsync
   }
 }
