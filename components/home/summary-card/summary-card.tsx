@@ -2,7 +2,7 @@ import { Card } from "@/components/common/card";
 import { StepBar } from "@/components/common/step-bar/step-bar";
 import { ExtraLarge, P, Small } from "@/components/common/ui/Typography";
 import { useGlobalState } from "@/modules/common/state";
-import { buildSections } from "@/modules/common/utils/build-section";
+import { getSummaryLimits } from "./summary-limits";
 import { formatPrice } from "@/modules/common/utils/format";
 import { useListExpendingLimitQ } from "@/modules/expending-limit/hooks/query/list-expending-limit";
 import { IHouseholdSummary } from "@/modules/households/models/household-summary.model";
@@ -35,13 +35,16 @@ export function SummaryCard({ summary, includeFixed, onIncludeFixedChange, onHHC
 
   const spent = includeFixed ? summary.totalSpent : summary.nonFixedSpent;
   const lastPayment = summary.lastPayment;
-  const sortedLimits = useMemo(() => [...(expendingLimits || [])].sort((a, b) => a.amount - b.amount), [expendingLimits]);
-  const nextLimit = sortedLimits.find(limit => limit.amount > spent);
-  const remaining = nextLimit ? nextLimit.amount - spent : spent - (sortedLimits[sortedLimits.length - 1]?.amount || 0);
-  const amountLabel = showRemaining
+  const { sections, min, max, nextLimit, remaining } = useMemo(
+    () => getSummaryLimits(expendingLimits ?? [], spent, summary.nonFixedSpent),
+    [expendingLimits, spent, summary.nonFixedSpent]
+  );
+  const hasLimits = sections.length > 0;
+  const displayRemaining = hasLimits && showRemaining;
+  const amountLabel = displayRemaining
     ? (nextLimit ? t('remainingToLimit') : t('overspent'))
     : t('totalSpent');
-  const amount = showRemaining ? remaining : spent;
+  const amount = displayRemaining ? remaining : spent;
   const optionItems = useMemo(() => ([
     {
       id: 'include-fixed',
@@ -49,15 +52,13 @@ export function SummaryCard({ summary, includeFixed, onIncludeFixedChange, onHHC
       icon: feather('repeat'),
       onPress: onIncludeFixedChange
     },
-    {
+    ...(hasLimits ? [{
       id: 'remaining-to-limit',
       label: showRemaining ? t('showTotalSpent') : t('showRemainingToLimit'),
       icon: feather('target'),
       onPress: () => setShowRemaining(value => !value)
-    }
-  ]), [includeFixed, onIncludeFixedChange, showRemaining, t]);
-
-  const [sections, min, max] = useMemo(() => buildSections([...sortedLimits], spent), [spent, sortedLimits])
+    }] : [])
+  ]), [hasLimits, includeFixed, onIncludeFixedChange, showRemaining, t]);
 
   const todayTotal = useMemo(() => {
     return summary.todayPayments.reduce((count, payment) => count + payment.amount, 0);

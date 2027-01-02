@@ -4,7 +4,7 @@
     "slug": "households",
     "version": "1.0.0",
     "extra": {
-      "bundleVersion": 1
+      "bundleVersion": 2
     },
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
