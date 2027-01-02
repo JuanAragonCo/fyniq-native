@@ -45,13 +45,13 @@ export function SummaryCard({ summary, includeFixed, onIncludeFixedChange, onHHC
   const optionItems = useMemo(() => ([
     {
       id: 'include-fixed',
-      label: includeFixed ? t('includeFixedOn') : t('includeFixedOff'),
+      label: includeFixed ? t('includeFixedOff') : t('includeFixedOn'),
       icon: feather('repeat'),
       onPress: onIncludeFixedChange
     },
     {
       id: 'remaining-to-limit',
-      label: showRemaining ? t('showRemainingToLimit') : t('showTotalSpent'),
+      label: showRemaining ? t('showTotalSpent') : t('showRemainingToLimit'),
       icon: feather('target'),
       onPress: () => setShowRemaining(value => !value)
     }

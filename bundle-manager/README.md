@@ -90,8 +90,9 @@ and mocked HTTP requests.
 
 ## Signed native releases
 
-The iOS and Android updaters pin the same Ed25519 public key compiled into
-the app. Its OpenSSH fingerprint is
+The iOS `Fyniq` target pins the production Ed25519 key with OpenSSH fingerprint
+`SHA256:V6aHruxiQb1LS8enAIpyaV1JhqZWnEgB27SdxtFzl0A`. The iOS `finiq-dev`
+target (`FYNIQ_DEV`) and Android retain the development key with fingerprint
 `SHA256:4vcX376rqhdwRTxQTOtxPJoJPOG2ArXPntigBb8enlU`. Replacing the key
 requires a native release. Both clients expect `environment` to be `prod`.
 The local server above serves unsigned metadata, so its releases will fail

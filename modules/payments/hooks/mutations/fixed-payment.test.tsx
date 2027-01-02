@@ -1,3 +1,5 @@
+import { HOUSEHOLD_SUMMARY_Q_KEY } from "@/modules/households/const";
+import type { IHouseholdSummary } from "@/modules/households/models/household-summary.model";
 import { expect, it, jest } from "@jest/globals";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { act, renderHook, waitFor } from "@testing-library/react-native";
@@ -72,4 +74,23 @@ it("uses linked payments later today even when the fixed list omits them", () =>
   expect(getCardStatus({ ...fixed, payments: [skip] }, [today], now)).toBe("paid");
   expect(getCardStatus({ ...fixed, id: "other" }, [today], now)).toBe("pending");
   expect(getCardStatus(fixed, [today], now.add(1, "day"))).toBe("pending");
+});
+
+it("keeps skips in today's history without replacing the last payment", async () => {
+  const client = new QueryClient({ defaultOptions: { mutations: { gcTime: Infinity } } });
+  const key = HOUSEHOLD_SUMMARY_Q_KEY("home");
+  client.setQueryData(key, { lastPayment: null, todayPayments: [], totalSpent: 0, nonFixedSpent: 0 });
+  const { result } = renderHook(useAddPaymentM, {
+    wrapper: ({ children }: { children: ReactNode }) =>
+      <QueryClientProvider client={client}>{children}</QueryClientProvider>,
+  });
+  for (const [amount, expected] of [[0, null], [20, 20], [0, 20]] as const) {
+    await act(async () => {
+      result.current.addPayment({ fixedPaymentId: fixed.id, categoryId: fixed.category.id, amount });
+    });
+    const summary = client.getQueryData<IHouseholdSummary>(key)!;
+    expect(summary.lastPayment?.amount ?? null).toBe(expected);
+  }
+  expect(client.getQueryData<IHouseholdSummary>(key)?.todayPayments.map(p => p.amount)).toEqual([0, 20, 0]);
+  client.clear();
 });

@@ -12,6 +12,8 @@ const { publicKey, privateKey } = generateKeyPairSync('ed25519');
 const point = publicKey.export({ format: 'der', type: 'spki' }).subarray(-32).toString('base64');
 const sshKey = 'AAAAC3NzaC1lZDI1NTE5AAAAIPRy9rdbMdwk3H/lrEhdWJsqk8pS/3N8kTDYMELsHMw2';
 const pinned = Buffer.from(sshKey, 'base64').subarray(-32).toString('base64');
+const prodSSHKey = 'AAAAC3NzaC1lZDI1NTE5AAAAIKuLLt4itiZjPkHxiSUykn+f2rIzTGr8XP7Ewz7oOrAJ';
+const prodPinned = Buffer.from(prodSSHKey, 'base64').subarray(-32).toString('base64');
 const wrongKey = generateKeyPairSync('ed25519').privateKey;
 const canonical = value => JSON.stringify(value, (_, v) => v && typeof v === 'object' && !Array.isArray(v)
   ? Object.fromEntries(Object.keys(v).sort().map(k => [k, v[k]])) : v);
@@ -54,7 +56,11 @@ function fixtures(dir, platform) {
   return Object.keys(cases);
 }
 
-for (const platform of ['ios', 'android']) test(platform + ' signed release verification', () => {
+for (const [platform, target, expectedKey] of [
+  ['ios', 'Fyniq', prodPinned],
+  ['ios', 'finiq-dev', pinned],
+  ['android', 'android', pinned],
+]) test(platform + ' signed release verification ' + target, () => {
   const dir = realpathSync(mkdtempSync(join(tmpdir(), 'fyniq-verifier-')));
   const run = (cmd, ...args) => execFileSync(cmd, args, { cwd: dir, encoding: 'utf8' });
   try {
@@ -63,8 +69,8 @@ for (const platform of ['ios', 'android']) test(platform + ' signed release veri
     const filename = ios ? 'BundleSignatureVerifier.swift' : 'BundleSignatureVerifier.kt';
     const source = readFileSync(new URL('../' + (ios ? 'ios/finiq/' :
       'android/app/src/main/java/com/anonymous/households/') + filename, import.meta.url), 'utf8');
-    assert.ok(source.includes(pinned));
-    writeFileSync(join(dir, filename), source.replace(pinned, point));
+    assert.ok(source.includes(expectedKey));
+    writeFileSync(join(dir, filename), source.replace(expectedKey, point));
     let result;
     if (ios) {
       writeFileSync(join(dir, 'main.swift'), `
@@ -86,7 +92,7 @@ for name in CommandLine.arguments.dropFirst() {
   if preflight == 4 { print("preflight " + name) }
   if (try? BundleSignatureVerifier.verify(json, root: root, nativeVersion: "1.0.0")) == 4 { print(name) }
 }`);
-      run('swiftc', '-module-cache-path', 'cache', filename, 'main.swift', '-o', 'verify');
+      run('swiftc', ...(target === 'finiq-dev' ? ['-D', 'FYNIQ_DEV'] : []), '-module-cache-path', 'cache', filename, 'main.swift', '-o', 'verify');
       result = run('./verify', ...cases);
     } else {
       const gradle = process.env.GRADLE_USER_HOME || join(homedir(), '.gradle');

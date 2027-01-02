@@ -79,7 +79,7 @@ Use stable transaction IDs matching history and deletion, numeric amounts, and I
 | --- | --- |
 | `GET /payments/recent/{householdId}` | Include skips and repeat payments as individual rows in the recent array. |
 | `GET /payments/{householdId}` | Preserve the paginated response with `data`, `nextCursor` and `hasMore`. Include zero rows when filtering by `fixedPaymentId`. |
-| `GET /households/summary/{householdId}?tzOffset=…` | Count each positive payment once in `amountSpent`. Skips contribute zero. Neither type changes `nonFixedSpent`. Preserve the payment shape in `todayPayments` and `lastPayment` when present. |
+| `GET /households/summary/{householdId}?tzOffset=…` | Count each positive payment once in `amountSpent`. Skips contribute zero. Neither type changes `nonFixedSpent`. Include skips in `todayPayments`. Return the latest positive transaction in `lastPayment`, or null if none exists. |
 
 For linked transactions, return the existing nested `fixedPayment` summary, including its category. The app identifies a skipped history row by `amount === 0` and a non-null `fixedPayment` object. Returning only `fixedPaymentId` would display a numeric zero. The nested summary does not need its own payments array.
 

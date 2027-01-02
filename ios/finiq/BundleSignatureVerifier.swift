@@ -4,8 +4,13 @@ import Foundation
 @objc(BundleSignatureVerifier)
 final class BundleSignatureVerifier: NSObject {
   private typealias Object = [String: Any]
-  // Raw Ed25519 point from the OpenSSH fyniq-bundle-dev key. keyId is signed metadata only.
-  private static let key = Data(base64Encoded: "9HL2t1sx3CTcf+WsSF1YmyqTylL/c3yRMNgwQuwczDY=")
+  // Pin one raw Ed25519 public key per target. keyId is signed metadata only.
+  #if FYNIQ_DEV
+  private static let publicKeyBase64 = "9HL2t1sx3CTcf+WsSF1YmyqTylL/c3yRMNgwQuwczDY="
+  #else
+  private static let publicKeyBase64 = "q4su3iK2JmM+QfGJJTKSf5/asjNMavxc/sTDPug6sAk="
+  #endif
+  private static let key = Data(base64Encoded: publicKeyBase64)
     .flatMap { try? Curve25519.Signing.PublicKey(rawRepresentation: $0) }
 
   private static func failure(_ code: String) -> NSError {
